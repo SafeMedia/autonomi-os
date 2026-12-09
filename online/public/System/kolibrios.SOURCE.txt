@@ -1,0 +1,81 @@
+KolibriOS image (KolibriOS.img): where the source is
+====================================================
+
+Not legal advice. This file is meant to meet the source terms of the GNU
+General Public License, version 2, for the programs inside the KolibriOS
+image, as far as can be told without a lawyer. The license text, and the
+notices of the parts of the image under other terms, are in
+kolibrios.LICENSES.txt beside this file.
+
+The image is the KolibriOS of Virtual x86's Open systems catalog:
+KolibriOS's English nightly build of 17 November 2026, version
+0.7.7.0+9261-g8d5545ae, made and published by the KolibriOS project at
+https://builds.kolibrios.org/ci/0.7.7.0-9261-g8d5545ae/en_US/ as
+kolibrios-0.7.7.0-9261-g8d5545ae-en_US.img (its checksum file names it).
+Autonomi OS ships no copy of it and changes nothing in it: Virtual x86
+downloads it, as it is, from the Autonomi network into your disk-image
+folder the first time it boots, and saves it there as KolibriOS.img. It
+is a 1.44 MB floppy image, 1,474,560 bytes, SHA-256
+b51a543d16d26784b72eda86ede4392d3125b38a6621f9503efe1ab9028cda8a, and
+boots to KolibriOS's desktop in Virtual x86 (v86), from the floppy.
+Autonomi address of the image: 56a569c4bc2a29640795e604ab52c993cd471a19a81af0588cb5b21f620c789a
+KolibriOS: https://kolibrios.org/
+
+The source archive: the source of the image is published as one archive
+on the Autonomi network, at the address given here:
+
+Archive: kolibrios-0.7.7.0-9261-g8d5545ae-source.tar.xz
+SHA-256 of the archive: 5ebe8719daaa3e1e85fa1aba0327471fac6c739c197534627d3fc42856f1b327
+Autonomi address of the source archive: 72390c6b912c37569a6bb88fabbdc61f9dcbcf7538a2f511675c0bed1bc447dc
+
+It is 13,972,852 bytes (13.3 MiB), a tar archive compressed with xz
+(97,730,560 bytes unpacked, SHA-256 of the tar
+b39c9ecb8a2a751a67d51796d4213ee77a823ec759d0fa417951405aa8c9e42e). It
+holds the KolibriOS repository at the commit the image was built from,
+
+  8d5545ae78b17a01ba5580f8ea35e7a8e899e357 (17 November 2026)
+  https://git.kolibrios.org/KolibriOS/kolibrios
+  mirror: https://github.com/KolibriOS/kolibrios
+
+with its submodules (the C-- programs, the C-- compiler, the Oberon-07
+compiler) at their pinned commits, less the parts that only the Live CD,
+the hard-disk images and the other languages use; the build recipe (the
+project's .gitea/workflows/build.yaml, the tup files, the build server's
+log of this build); a table naming, for each of the image's 275 files,
+the folder it is built from; and a README.txt that says what is where,
+how the image is built, and which few files the build copies as they
+are.
+
+The OS's App Store downloads it: open the App Store and press Download
+under Source code.
+
+What is in the image, and its source:
+
+1. The kernel, KERNEL.MNT (GPL-2.0, from MenuetOS, Copyright (C)
+   2000-2004 Ville Mikael Turjanmaa, and the KolibriOS team): built with
+   fasm 1.73.34 from kernel/trunk at that commit, then compressed with
+   the project's kerpack.
+
+2. Its programs, drivers, libraries and skin: about 270 files, built from
+   programs/, drivers/ and skins/ at that commit with fasm, kos32-gcc,
+   kos32-tcc, the C-- compiler and the Oberon-07 compiler, most of them
+   compressed with kpack. The project distributes them all under the
+   GPL-2.0 (COPYING.TXT); of their 212 source folders, 73 say GPL in
+   their files, 4 LGPL, 2 BSD, 1 public domain, and the rest carry a
+   copyright line or no statement and rest on COPYING.TXT. The
+   Oberon-07 compiler is BSD-2-Clause; menuetlibc, linked into
+   GAMES/REVERSI, is DJGPP's C library (under the GNU Library General
+   Public License, version 2, and DJGPP's terms); DEVELOP/FASM, the
+   flat assembler 1.73, is under its author's license.
+
+3. Files the build copies into the image as they are (the README.txt
+   lists them): three small binaries whose source is not in the
+   repository at this commit, LIB/KMENU.OBJ (6,948 bytes), NETWORK/KNMAP
+   (726 bytes) and GAMES/DESCENT (3,828 bytes); three prebuilt binaries
+   whose source is in the archive (LIB/PIXLIB.OBJ, MEDIA/AC97SND,
+   DEVELOP/BACKY); the bitmap font FONTS/TAHOMA.KF, for which no origin
+   or license is stated; and the settings, icons, wallpaper, sounds and
+   texts of the KolibriOS tree, which state no separate license.
+
+If the addresses above stop working, the source archive holds a copy of
+everything named here but the repository's history.

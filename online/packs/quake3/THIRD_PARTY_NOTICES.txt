@@ -1,0 +1,49 @@
+Quake III Arena pack: notices
+=============================
+
+The game and its files are not covered here:
+
+- Quake3Game.pk3 holds id Software's game data: the maps, models,
+  textures and sounds of the 1999 Quake III Arena demo. Its compiled game
+  code (vm/*.qvm) and bot files are dated 2019; where they come from is not
+  identified.
+- Quake3Game.js is the game engine compiled to JavaScript, from
+  https://github.com/lrusso/Quake3, which states no licence. The engine
+  descends from the Quake III Arena source code that id Software released
+  under the GNU General Public License, version 2; the source of this
+  build is not identified.
+- icon.webp shows the game's logo.
+
+Autonomi OS does not publish this pack. It is prepared so that the
+copyright holder can sign it with their own key and publish it.
+
+==============================================================================
+The pack's own files
+==============================================================================
+
+manifest.json, index.html and adapter.js were written for Autonomi OS. They
+come from the Autonomi OS repository, whose licence covers them; here it is,
+word for word:
+
+MIT License
+
+Copyright (c) 2025 Dustin Brett
+Copyright (c) 2025 Safemedia
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

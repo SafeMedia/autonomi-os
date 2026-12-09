@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Quake III Arena</title>
+    <style>
+      html,
+      body {
+        background: #000;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        width: 100%;
+      }
+
+      body {
+        display: flex;
+        place-content: center;
+        place-items: center;
+      }
+
+      canvas {
+        background-color: #000;
+        display: block;
+        height: 100%;
+        object-fit: contain;
+        outline: none;
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="canvas" tabindex="-1" role="img" aria-label="Screen"></canvas>
+    <script>
+      (function () {
+        var ASPECT_RATIO = 4 / 3;
+        var RESIZE_DELAY = 250;
+        var canvas = document.getElementById("canvas");
+        var getContext = HTMLCanvasElement.prototype.getContext;
+        var resizeTimeout;
+
+        HTMLCanvasElement.prototype.getContext = function (type, options) {
+          if (type === "webgl" || type === "webgl2") {
+            options = Object.assign(options || {}, {
+              desynchronized: false,
+              preserveDrawingBuffer: true,
+            });
+          }
+
+          return getContext.call(this, type, options);
+        };
+
+        var getGamepads = navigator.getGamepads;
+
+        if (typeof getGamepads === "function") {
+          navigator.getGamepads = function () {
+            try {
+              return getGamepads.apply(navigator, arguments);
+            } catch (error) {
+              return [];
+            }
+          };
+        }
+
+        var requestPointerLock = Element.prototype.requestPointerLock;
+
+        if (typeof requestPointerLock === "function") {
+          Element.prototype.requestPointerLock = function () {
+            try {
+              var request = requestPointerLock.apply(this, arguments);
+
+              if (request && typeof request.catch === "function")
+                request.catch(function () {});
+
+              return request;
+            } catch (error) {
+              return undefined;
+            }
+          };
+        }
+
+        Object.defineProperty(window, "parent", {
+          configurable: true,
+          enumerable: true,
+          value: window,
+          writable: true,
+        });
+
+        var PROGRAM_FILES = /^(?:\.?\/)?Program(?: |%20)Files\/Quake3\//;
+        var open = XMLHttpRequest.prototype.open;
+
+        XMLHttpRequest.prototype.open = function (method, url) {
+          var args = Array.prototype.slice.call(arguments);
+
+          if (PROGRAM_FILES.test(String(url)) && window.os && window.os.loader)
+            args[1] = window.os.loader.locateFile(String(url));
+
+          return open.apply(this, args);
+        };
+
+        var fitCanvas = function () {
+          var rect = document.body.getBoundingClientRect();
+          var width = Math.floor(
+            Math.min(rect.width, rect.height * ASPECT_RATIO)
+          );
+          var height = Math.floor(width / ASPECT_RATIO);
+
+          if (width <= 0 || height <= 0) return;
+          if (canvas.width === width && canvas.height === height) return;
+
+          if (typeof window.Module.setCanvasSize === "function") {
+            window.Module.setCanvasSize(width, height);
+          } else {
+            canvas.width = width;
+            canvas.height = height;
+          }
+        };
+
+        canvas.addEventListener("contextmenu", function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+        });
+        window.addEventListener("click", function () {
+          canvas.focus({ preventScroll: true });
+        });
+        window.addEventListener("resize", function () {
+          window.clearTimeout(resizeTimeout);
+          resizeTimeout = window.setTimeout(fitCanvas, RESIZE_DELAY);
+        });
+
+        window.Module = {
+          canvas: canvas,
+          elementPointerLock: true,
+          print: function (text) {
+            console.debug(String(text));
+          },
+          printErr: function (text) {
+            console.debug(String(text));
+          },
+          viewport: document.body,
+        };
+        fitCanvas();
+      })();
+    </script>
+    <script src="Quake3Game.js"></script>
+  </body>
+</html>

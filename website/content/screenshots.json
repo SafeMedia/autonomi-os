@@ -1,0 +1,20 @@
+{
+  "decentralized-os": { "name": "Autonomi OS", "alt": "The Autonomi OS desktop with the Autonomi Browser and File Explorer open" },
+  "app-store": { "name": "App Store", "alt": "The App Store in Autonomi OS, listing apps that come as signed packs" },
+  "autotube": { "name": "AutoTube", "alt": "AutoTube in Autonomi OS, showing the videos of its catalog" },
+  "automusic": { "name": "AutoMusic", "alt": "AutoMusic in Autonomi OS, showing the albums of Free music" },
+  "x86-kolibrios": { "name": "Virtual x86 · KolibriOS", "alt": "KolibriOS running in Virtual x86 inside Autonomi OS" },
+  "flash-player": { "name": "Flash Player", "alt": "The Flash Player in Autonomi OS with its library of Flash movies and games" },
+  "emulator-roms": { "name": "Emulator", "alt": "The Emulator in Autonomi OS with its library of homebrew games" },
+  "boxedwine": { "name": "BoxedWine", "alt": "BoxedWine in Autonomi OS running a Windows program" },
+  "games-library": { "name": "Games", "alt": "A game installed from the App Store, running in Autonomi OS" },
+  "autonomi-browser": { "name": "Autonomi Browser", "alt": "The Autonomi Browser in Autonomi OS on its AutoSearch home page" },
+  "website-builder": { "name": "Site Maker", "alt": "Site Maker in the Autonomi Browser, editing a page of a website" },
+  "pdf-reader": { "name": "PDF", "alt": "The PDF viewer in Autonomi OS with the books of Open library" },
+  "wallet": { "name": "Wallet", "alt": "Autonomi OS showing the price of an upload, with Pay and Cancel" },
+  "files-anywhere": { "name": "OS snapshot", "alt": "The OS snapshot window in Autonomi OS, restoring files from the network" },
+  "upload": { "name": "Add file to Autonomi", "alt": "The Add file to Autonomi window in Autonomi OS" },
+  "local-ai": { "name": "Ant", "alt": "Ant, the helper of Autonomi OS, answering a question" },
+  "db-viewer": { "name": "DBViewer", "alt": "DBViewer in Autonomi OS showing a table of the sample database" },
+  "catalog-crafter": { "name": "Catalog Crafter", "alt": "The Catalog Crafter in Autonomi OS editing a catalog" }
+}

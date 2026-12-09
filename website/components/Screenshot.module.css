@@ -1,0 +1,46 @@
+.frame {
+  position: relative;
+  margin: 0;
+  padding: 8px;
+  background: var(--bg-3);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius-shot) + 8px);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(34, 211, 238, 0.14), transparent 22%);
+}
+
+.frame::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(34, 211, 238, 0.6), transparent);
+}
+
+.frame:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glow);
+}
+
+.img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-shot);
+  border: 1px solid var(--line);
+  object-fit: cover;
+  background: var(--bg-2);
+}

@@ -1,0 +1,15 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Settings: a gear of eight teeth, its hub ringed in a lighter metal, open in the middle -->
+<path d="M13.29 5.13L13.59 1.6A14.6 14.6 0 0 1 18.41 1.6L18.71 5.13A11.2 11.2 0 0 1 21.77 6.4L24.48 4.11A14.6 14.6 0 0 1 27.89 7.52L25.6 10.23A11.2 11.2 0 0 1 26.87 13.29L30.4 13.59A14.6 14.6 0 0 1 30.4 18.41L26.87 18.71A11.2 11.2 0 0 1 25.6 21.77L27.89 24.48A14.6 14.6 0 0 1 24.48 27.89L21.77 25.6A11.2 11.2 0 0 1 18.71 26.87L18.41 30.4A14.6 14.6 0 0 1 13.59 30.4L13.29 26.87A11.2 11.2 0 0 1 10.23 25.6L7.52 27.89A14.6 14.6 0 0 1 4.11 24.48L6.4 21.77A11.2 11.2 0 0 1 5.13 18.71L1.6 18.41A14.6 14.6 0 0 1 1.6 13.59L5.13 13.29A11.2 11.2 0 0 1 6.4 10.23L4.11 7.52A14.6 14.6 0 0 1 7.52 4.11L10.23 6.4A11.2 11.2 0 0 1 13.29 5.13ZM20.4 16A4.4 4.4 0 1 0 11.6 16A4.4 4.4 0 1 0 20.4 16Z" fill="url(#body)" fill-rule="evenodd" stroke="#3E4C61" stroke-width=".6" stroke-linejoin="round"/>
+<path d="M23.6 16A7.6 7.6 0 1 0 8.4 16A7.6 7.6 0 1 0 23.6 16ZM20.4 16A4.4 4.4 0 1 0 11.6 16A4.4 4.4 0 1 0 20.4 16Z" fill="url(#hub)" fill-rule="evenodd" stroke="#3E4C61" stroke-width=".5"/>
+<defs>
+<linearGradient id="body" x1="6" y1="2" x2="26" y2="30" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A9B7C9"/>
+<stop offset="1" stop-color="#4F6079"/>
+</linearGradient>
+<linearGradient id="hub" x1="10" y1="9" x2="22" y2="23" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F4F7FA"/>
+<stop offset="1" stop-color="#B9C4D3"/>
+</linearGradient>
+</defs>
+</svg>

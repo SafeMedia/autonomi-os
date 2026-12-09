@@ -1,0 +1,65 @@
+Vim (vim.js): where the source is
+=================================
+
+Not legal advice. This file is meant to meet the source terms of the Vim
+licence and, for anything under the GNU General Public License (GPL), of
+the GPL version 2, as far as can be told without a lawyer. As far as can
+be told, no GPL-only code is in this pack (see LICENSE.txt, part 4); the
+Vim licence asks that its text travel with Vim and that the contact
+details of whoever modified Vim are kept (both are in LICENSE.txt).
+
+The source archive: all the source named below is also published as one
+archive on the Autonomi network, at the address given here:
+
+Archive: vim-source.zip
+SHA-256 of the archive: 5595e7967e6b7f0d1b2eb2ca31334fcaf158b4ed903c4006704d6c3b731d9872
+Autonomi address of the source archive: f37300b5c85f45feea206111d5b3e19a7a86a9beaaa982bb06822a3d4c996c0f
+
+It holds vim.js at commit 14190cb9, daedalOS's changed vim.js (part 2
+below) and this pack's own files, with a README.txt that says what is
+where. It is made by scripts/buildSources.js in the Autonomi OS source
+code (yarn build:sources), which gives the same bytes every time.
+
+What is in this pack, and its source:
+
+1. vim.js.mem and the compiled program in vim.js
+
+   Built files: the "emterpreter" build that vim.js published on its
+   gh-pages branch:
+     https://github.com/coolwanglu/vim.js/tree/gh-pages/emterpreter
+   vim.js.mem in this pack is byte for byte that branch's
+   emterpreter/vim.js.mem (SHA-256
+   3eaf69d82d60bc2c4e24b82b0ef40465c00ba831262ccd333e29313a974e7c1a).
+
+   Source: vim.js by Lu Wang, master branch, commit
+   14190cb9ce8bb61d8e67fb90b1e36eb7e779deac ("suppot node-webkit",
+   26 January 2015):
+     https://github.com/coolwanglu/vim.js/tree/14190cb9ce8bb61d8e67fb90b1e36eb7e779deac
+     https://github.com/coolwanglu/vim.js/archive/14190cb9ce8bb61d8e67fb90b1e36eb7e779deac.tar.gz
+   The program says it was compiled on 26 January 2015 and contains a
+   function (vimjs_prepare_exit) that this commit added; vim.js's later
+   commits of that day only add built files and edit the README.
+
+   It is Vim 7.4 with patches 1 to 103 (src/version.c in that commit),
+   changed for the web by Lu Wang. Vim's own source is at
+   https://github.com/vim/vim (tag v7.4.103).
+
+   Build settings: build.sh in that commit links the program with
+   Emscripten's "Asyncify"; this build uses Emscripten's "emterpreter"
+   instead, with the options vim.js committed to build.sh on 5 March 2015
+   (commit 58414fb7faa8d2ad196ec8ae71f3b6660f00189a):
+     -s EMTERPRETIFY=1 -s EMTERPRETIFY_ASYNC=1
+
+2. The rest of vim.js
+
+   daedalOS (https://github.com/DustinBrett/daedalOS) wrapped the
+   JavaScript of that build in a function (window.VimWrapperModule.init)
+   and renamed its Module object to VimModule; the compiled program in it
+   is the same code, laid out differently. The file in this pack is plain,
+   readable JavaScript, which is its source form.
+
+3. The pack's own files (manifest.json, index.html, adapter.js) are source
+   code as they stand.
+
+If the GitHub addresses above stop working, the source archive holds a
+complete copy of the source named here, as it was at the commits named.

@@ -1,0 +1,18 @@
+{
+  "sdk": 1,
+  "id": "example.hello",
+  "name": "Hello",
+  "version": "1.0.0",
+  "publisher": "Your name",
+  "entry": "index.html",
+  "icon": "icon.svg",
+  "permissions": [
+    {
+      "key": "storage",
+      "reason": "Remembers how often you clicked, on this computer."
+    }
+  ],
+  "window": {
+    "defaultSize": { "width": 440, "height": 320 }
+  }
+}

@@ -1,0 +1,47 @@
+DX-Ball pack: changes to the game's own files
+=============================================
+
+The game's files are those in apps/DX-Ball of the Autonomi OS repository
+(public/Program Files/DX-Ball until 2026-10-04, as daedalOS shipped them).
+For the pack only game.js was changed, in two lines; every other file is
+unchanged. adapter.js, index.html and manifest.json were written for the
+pack. (The adapter also paces the game's animation frames to sixty a
+second, since 2026-11-11: the game moves everything a fixed step a frame,
+so on a faster display it ran faster. That is the adapter's doing, not a
+change to the game's files.)
+
+1. Where the game finds its files (game.js, line 2)
+
+   Was:  basePath: "/Program Files/DX-Ball",
+   Now:  basePath: ".",
+
+   The game builds the paths of its pictures, sounds, fonts and level file
+   from basePath. In the pack every file is found relative to the pack, and
+   the OS's /Program Files folder no longer holds the game.
+
+2. How the game reads its level file (game.js, line 1260)
+
+   Was:  file = _0x56c3x13(window.DXBall.basePath + "/default.bds"),
+   Now:  file = window.DXBall.levels ?? _0x56c3x13(window.DXBall.basePath + "/default.bds"),
+
+   _0x56c3x13 reads default.bds with a synchronous XMLHttpRequest, which an
+   app frame cannot be served: the OS's loader answers requests for pack
+   files only when they are asynchronous. adapter.js reads default.bds from
+   the pack before the game starts, one character per byte (the codes the
+   game reads with charCodeAt), and hands it over as window.DXBall.levels,
+   so the game never makes that request. Without the adapter, outside the
+   OS, the game reads the file as before.
+
+Not changed, and why the game still works:
+
+- Pictures: the game draws images/*.png on its canvas, and its shadow effect
+  (when a ball is lost) reads the canvas back with getImageData. In the app
+  frame's opaque origin a picture loaded from an outside address would make
+  the canvas unreadable. The OS's loader hands every pack file to the game as
+  a blob: URL made inside the frame, which belongs to the frame's own origin,
+  so the canvas stays readable.
+- Fonts: the game reads its *.sbk fonts with asynchronous requests, which the
+  loader serves.
+- High scores: the OS window kept the table in the file
+  /Program Files/DX-Ball/dx-ball.sav; adapter.js keeps it in the app's own
+  storage (localStorage) instead.

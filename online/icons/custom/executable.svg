@@ -1,0 +1,20 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="2" y="4" width="28" height="24" rx="3" fill="url(#body)"/>
+<path d="M2 7C2 5.34315 3.34315 4 5 4H27C28.6569 4 30 5.34315 30 7V11H2V7Z" fill="url(#title)"/>
+<circle cx="25.5" cy="7.5" r="1.3" fill="#fff"/>
+<circle cx="21.5" cy="7.5" r="1.3" fill="#fff" fill-opacity=".65"/>
+<rect x="5.5" y="14.5" width="9" height="9" rx="1.6" fill="#B4ACBC"/>
+<rect x="17" y="14.8" width="9.5" height="1.7" rx=".85" fill="#998EA4"/>
+<rect x="17" y="18.1" width="9.5" height="1.7" rx=".85" fill="#998EA4"/>
+<rect x="17" y="21.4" width="6" height="1.7" rx=".85" fill="#998EA4"/>
+<defs>
+<linearGradient id="title" x1="16" y1="4" x2="16" y2="11" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5FB2FF"/>
+<stop offset="1" stop-color="#2F7FE6"/>
+</linearGradient>
+<linearGradient id="body" x1="16" y1="11" x2="16" y2="28" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F7F4FB"/>
+<stop offset="1" stop-color="#DDD6E8"/>
+</linearGradient>
+</defs>
+</svg>

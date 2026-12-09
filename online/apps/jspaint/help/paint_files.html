@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>Open, save and wallpaper</title>
+	<link href="coUA.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+	<h1>Open, save and wallpaper</h1>
+	<h2>A new picture</h2>
+	<p><b>File &gt; New</b> starts an empty picture. If the current picture has unsaved changes, Paint asks whether to save them first. The new picture has the size set in <b>Image &gt; Attributes</b>.</p>
+	<h2>Opening a file</h2>
+	<p><b>File &gt; Open</b> (<kbd>Ctrl+O</kbd>) asks Autonomi OS for a file. Paint opens PNG, WebP, GIF, TIFF, JPEG and BMP pictures. It can also open an SVG drawing and the first page of a PDF, which it turns into pixels at their natural size. Pasting a picture from the clipboard (<kbd>Ctrl+V</kbd>) puts it on the canvas as a selection.</p>
+	<p><b>Edit &gt; Paste From</b> inserts a picture file into the current picture as a selection, without replacing what is there.</p>
+	<h2>Saving</h2>
+	<p><b>File &gt; Save</b> (<kbd>Ctrl+S</kbd>) writes the picture back to the file it came from. For a new picture, and for <b>File &gt; Save As</b> (<kbd>Ctrl+Shift+S</kbd>), Paint first asks for a name and a format, then Autonomi OS asks where to put the file.</p>
+	<p>The formats are PNG, WebP, GIF, TIFF, JPEG and four kinds of BMP (24-bit, 256 colors, 16 colors and monochrome). PNG keeps every color and any transparent pixels and is the safe choice. JPEG blurs sharp edges a little each time you save. GIF and the smaller BMP kinds reduce the picture to a limited set of colors.</p>
+	<p><b>Edit &gt; Copy To</b> saves only the selected part of the picture as a new file.</p>
+	<h2>Autosave</h2>
+	<p>Paint keeps a copy of the picture you are working on in the app's own storage, so it is still there when you open Paint again. <b>File &gt; Manage Storage</b> lists these copies and lets you delete them.</p>
+	<h2>Wallpaper</h2>
+	<p><b>File &gt; Set As Wallpaper (Tiled)</b> and <b>Set As Wallpaper (Centered)</b> make the picture the desktop background of Autonomi OS, repeated across the screen or placed once in the middle.</p>
+	<h2>Printing</h2>
+	<p><b>File &gt; Print</b> (<kbd>Ctrl+P</kbd>) and <b>Print Preview</b> hand the picture to the browser's print dialog, when the browser allows printing from an app window.</p>
+	<div class="note"><b>File &gt; Load From URL</b> and <b>Upload To Imgur</b> need the internet, which apps in Autonomi OS do not have. They show an error instead.</div>
+</body>
+</html>

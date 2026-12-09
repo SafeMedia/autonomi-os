@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Monaco Editor</title>
+    <link
+      rel="stylesheet"
+      data-name="vs/editor/editor.main"
+      href="vs/editor/editor.main.css"
+    />
+    <style>
+      html,
+      body {
+        background: #1e1e1e;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        width: 100%;
+      }
+
+      #editor {
+        height: 100%;
+        width: 100%;
+      }
+
+      #message {
+        box-sizing: border-box;
+        color: #f48771;
+        font-family: sans-serif;
+        font-size: 13px;
+        left: 0;
+        margin: 0;
+        padding: 12px;
+        position: absolute;
+        top: 0;
+        width: 100%;
+      }
+
+      #message[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="editor"></div>
+    <p id="message" role="alert" hidden></p>
+    <script src="vs/loader.js"></script>
+    <script>
+      if (
+        typeof require === "function" &&
+        typeof require.config === "function"
+      ) {
+        require.config({ paths: { vs: "vs" } });
+      }
+      window.MonacoEnvironment = {
+        getWorkerUrl: () => "vs/base/worker/workerMain.js",
+      };
+    </script>
+  </body>
+</html>

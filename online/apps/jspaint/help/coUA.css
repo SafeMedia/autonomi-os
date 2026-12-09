@@ -1,0 +1,73 @@
+/* Style sheet of the Paint help pages, written for Autonomi OS (2026-10-05, MIT License). */
+
+/* The theme's scrollbar and selection colours (JS Paint's own os-gui, MIT) */
+@import "../lib/os-gui/windows-98.css";
+
+body {
+	background: #ffffff;
+	color: var(--WindowText, #000000);
+	font: 12px/1.5 Verdana, Arial, Helvetica, sans-serif;
+	margin: 12px 16px 20px;
+}
+
+h1 {
+	font-size: 15px;
+	margin: 0 0 10px;
+}
+
+h2 {
+	font-size: 13px;
+	margin: 18px 0 6px;
+}
+
+p {
+	margin: 0 0 8px;
+}
+
+ol,
+ul {
+	margin: 4px 0 10px;
+	padding-left: 24px;
+}
+
+li {
+	margin-bottom: 5px;
+}
+
+img.tool {
+	vertical-align: middle;
+	margin: 0 2px;
+}
+
+kbd {
+	background: #f4f4f4;
+	border: 1px solid #888888;
+	border-bottom-width: 2px;
+	border-radius: 2px;
+	font: 11px Verdana, Arial, Helvetica, sans-serif;
+	padding: 0 3px;
+	white-space: nowrap;
+}
+
+table {
+	border-collapse: collapse;
+	margin: 6px 0 12px;
+}
+
+th,
+td {
+	padding: 3px 12px 3px 0;
+	text-align: left;
+	vertical-align: top;
+}
+
+th {
+	border-bottom: 1px solid #999999;
+}
+
+.note {
+	background: #f3f3f3;
+	border-left: 3px solid #999999;
+	margin: 12px 0;
+	padding: 6px 10px;
+}

@@ -1,0 +1,26 @@
+{
+  "sdk": 1,
+  "id": "autonomi-demo",
+  "name": "Autonomi Demo",
+  "version": "1.0.0",
+  "publisher": "Autonomi OS (development)",
+  "entry": "index.html",
+  "icon": "icon.webp",
+  "permissions": [
+    {
+      "key": "autonomi.read",
+      "reason": "Reads the file at the address you type: its size and type, or all of it to show or play."
+    },
+    {
+      "key": "autonomi.upload",
+      "reason": "Uploads the file you choose, once you have agreed to the price the OS shows you."
+    },
+    {
+      "key": "links",
+      "reason": "Opens the address you type in the Autonomi Browser."
+    }
+  ],
+  "window": {
+    "defaultSize": { "width": 560, "height": 560 }
+  }
+}

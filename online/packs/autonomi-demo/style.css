@@ -1,0 +1,84 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #fff;
+  color: #1b1b1f;
+  font:
+    13px/1.4 system-ui,
+    sans-serif;
+  margin: 0;
+}
+
+main {
+  display: grid;
+  gap: 8px;
+  padding: 12px 16px 16px;
+}
+
+h1 {
+  font-size: 18px;
+  margin: 0;
+}
+
+h2 {
+  font-size: 14px;
+  margin: 8px 0 4px;
+}
+
+.note {
+  color: #555;
+  margin: 0;
+}
+
+section {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  display: grid;
+  gap: 6px;
+  padding: 8px 10px 10px;
+}
+
+input:not([type="file"]) {
+  font:
+    12px ui-monospace,
+    monospace;
+  padding: 4px 6px;
+  width: 100%;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+button {
+  font: inherit;
+  padding: 3px 10px;
+}
+
+#summary {
+  margin: 0;
+  min-height: 1.4em;
+  overflow-wrap: anywhere;
+}
+
+video,
+img {
+  background: #000;
+  max-height: 240px;
+  max-width: 100%;
+}
+
+#log {
+  color: #444;
+  font:
+    12px ui-monospace,
+    monospace;
+  margin: 0;
+  max-height: 140px;
+  overflow: auto;
+  padding-left: 24px;
+}

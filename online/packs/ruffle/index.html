@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Flash Player</title>
+    <style>
+      html,
+      body {
+        background: #000;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        width: 100%;
+      }
+
+      body {
+        color: #e2e8f0;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        font-size: 13px;
+      }
+
+      ruffle-player {
+        display: block;
+        height: calc(100% - 30px);
+        width: 100%;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      button {
+        background: rgb(255 255 255 / 6%);
+        border: 1px solid rgb(255 255 255 / 14%);
+        border-radius: 6px;
+        color: inherit;
+        cursor: pointer;
+        font: inherit;
+        font-size: 12px;
+        padding: 6px 10px;
+        white-space: nowrap;
+      }
+
+      button:hover:not(:disabled) {
+        background: rgb(255 255 255 / 12%);
+      }
+
+      button:disabled {
+        cursor: default;
+        opacity: 50%;
+      }
+
+      button:focus-visible,
+      input:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid #ffad33;
+        outline-offset: 1px;
+      }
+
+      #playbar {
+        align-items: center;
+        background: #0b1020;
+        border-bottom: 1px solid rgb(255 255 255 / 12%);
+        box-sizing: border-box;
+        display: flex;
+        gap: 10px;
+        height: 30px;
+        padding: 0 8px;
+      }
+
+      #playbar button {
+        padding: 3px 8px;
+      }
+
+      #playbar span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      #message {
+        background:
+          radial-gradient(
+            ellipse at top left,
+            rgb(255 173 51 / 18%),
+            transparent 55%
+          ),
+          linear-gradient(160deg, #0b1020, #160d1e);
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+
+      .bar {
+        align-items: center;
+        border-bottom: 1px solid rgb(255 255 255 / 10%);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 14px;
+      }
+
+      .bar h1 {
+        font-size: 15px;
+        margin: 0 auto 0 0;
+      }
+
+      .bar .tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: flex-end;
+        margin-left: auto;
+      }
+
+      .screen {
+        flex: 1;
+        overflow-y: auto;
+        padding: 14px;
+      }
+
+      .screen h2 {
+        color: #a5b4c8;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        margin: 0 0 10px;
+        text-transform: uppercase;
+      }
+
+      .screen section {
+        margin-bottom: 18px;
+      }
+
+      .shelf-head {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 0 0 10px;
+      }
+
+      .from-link {
+        align-items: center;
+        color: #8a99ad;
+        display: flex;
+        flex-wrap: wrap;
+        font-size: 11px;
+        gap: 8px;
+      }
+
+      .screen .shelf-head h2 {
+        margin: 0;
+      }
+
+      .shelf-head button,
+      #hidden-catalogs button {
+        font-size: 11px;
+        padding: 2px 8px;
+      }
+
+      .tiles {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      }
+
+      .tile {
+        background: none;
+        border: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 0;
+        position: relative;
+        text-align: left;
+      }
+
+      .tile:hover:not(:disabled) {
+        background: none;
+      }
+
+      .tile .cover {
+        align-items: flex-end;
+        aspect-ratio: 4 / 3;
+        border: 1px solid rgb(255 255 255 / 10%);
+        border-radius: 8px;
+        box-shadow: 0 6px 16px rgb(0 0 0 / 40%);
+        display: flex;
+        overflow: hidden;
+        padding: 8px;
+        position: relative;
+        transition: transform 0.15s ease;
+      }
+
+      .tile:hover .cover {
+        transform: translateY(-2px);
+      }
+
+      .cover img {
+        height: 100%;
+        inset: 0;
+        object-fit: cover;
+        position: absolute;
+        width: 100%;
+      }
+
+      .cover .letter {
+        font-size: 40px;
+        font-weight: 800;
+        inset: 0;
+        opacity: 35%;
+        place-content: center;
+        position: absolute;
+        text-align: center;
+      }
+
+      .tile .kind {
+        background: rgb(0 0 0 / 55%);
+        border-radius: 4px;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        padding: 2px 6px;
+        position: relative;
+        text-transform: uppercase;
+      }
+
+      .tile .name {
+        font-size: 12px;
+        font-weight: 600;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .tile .from {
+        color: #8a99ad;
+        font-size: 11px;
+      }
+
+      .upload {
+        font-size: 11px;
+        padding: 2px 6px;
+        position: absolute;
+        right: 6px;
+        top: 6px;
+      }
+
+      .empty {
+        color: #8a99ad;
+        line-height: 18px;
+        margin: 0;
+      }
+
+      .setup {
+        margin: 40px auto;
+        max-width: 440px;
+      }
+
+      .setup p {
+        line-height: 18px;
+      }
+
+      #shelves:not(:empty) + .setup {
+        margin: 0 0 18px;
+        max-width: 560px;
+      }
+
+      #hidden-catalogs {
+        color: #8a99ad;
+        font-size: 12px;
+        margin-bottom: 18px;
+      }
+
+      #hidden-catalogs summary {
+        cursor: pointer;
+        width: fit-content;
+      }
+
+      #hidden-catalogs ul {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        list-style: none;
+        margin: 8px 0 0;
+        padding: 0;
+      }
+
+      #hidden-catalogs li {
+        align-items: center;
+        color: #e2e8f0;
+        display: flex;
+        gap: 8px;
+      }
+
+      #catalogs:focus {
+        outline: none;
+      }
+
+      .catalogs ul {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .catalogs li {
+        align-items: center;
+        background: rgb(255 255 255 / 4%);
+        border: 1px solid rgb(255 255 255 / 10%);
+        border-radius: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        padding: 8px 12px;
+      }
+
+      .catalogs .text {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 160px;
+      }
+
+      .catalogs .name {
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .catalogs .where {
+        color: #8a99ad;
+        font-size: 11px;
+        overflow-wrap: anywhere;
+      }
+
+      .catalogs .actions,
+      .catalogs .question {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .catalogs .actions button,
+      .catalogs .question button {
+        font-size: 11px;
+        padding: 2px 8px;
+      }
+
+      .catalogs .question {
+        color: #cbd5e1;
+        flex-basis: 100%;
+      }
+
+      .catalogs .question p {
+        flex: 1;
+        line-height: 18px;
+        margin: 0;
+        min-width: 200px;
+      }
+
+      #opening {
+        align-items: center;
+        animation: opening-appear 0.2s ease-out 150ms both;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        justify-content: center;
+        min-height: 100%;
+        text-align: center;
+      }
+
+      #opening p {
+        color: #cbd5e1;
+        line-height: 18px;
+        margin: 0;
+      }
+
+      .spinner {
+        animation: spin 0.9s linear infinite;
+        border: 3px solid rgb(255 255 255 / 14%);
+        border-radius: 50%;
+        border-top-color: #ffad33;
+        box-sizing: border-box;
+        height: 28px;
+        width: 28px;
+      }
+
+      footer {
+        border-top: 1px solid rgb(255 255 255 / 10%);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 10px 14px;
+      }
+
+      footer form {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      footer input {
+        background: rgb(0 0 0 / 35%);
+        border: 1px solid rgb(255 255 255 / 14%);
+        border-radius: 6px;
+        color: #fff;
+        flex: 1;
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 12px;
+        min-width: 180px;
+        padding: 6px 8px;
+      }
+
+      #status {
+        color: #cbd5e1;
+        margin: 0;
+        min-height: 1.3em;
+      }
+
+      #loading {
+        background:
+          radial-gradient(
+            ellipse at top left,
+            rgb(255 173 51 / 18%),
+            transparent 55%
+          ),
+          linear-gradient(160deg, #0b1020, #160d1e);
+        box-sizing: border-box;
+        display: flex;
+        height: 100%;
+        overflow-y: auto;
+        padding: 20px;
+      }
+
+      #loading:focus {
+        outline: none;
+      }
+
+      .loading {
+        align-items: center;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin: auto;
+        max-width: 360px;
+        text-align: center;
+        width: 100%;
+      }
+
+      #loading-cover {
+        width: min(100%, 240px);
+      }
+
+      .loading .cover {
+        aspect-ratio: 4 / 3;
+        border: 1px solid rgb(255 255 255 / 10%);
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgb(0 0 0 / 45%);
+        display: block;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .loading h2 {
+        font-size: 16px;
+        margin: 4px 0 0;
+        overflow-wrap: anywhere;
+      }
+
+      #loading-status {
+        color: #cbd5e1;
+        line-height: 18px;
+        margin: 0;
+        min-height: 18px;
+      }
+
+      .progress {
+        align-items: center;
+        box-sizing: border-box;
+        display: flex;
+        gap: 8px;
+        padding-left: 44px;
+        width: 100%;
+      }
+
+      .meter {
+        background: rgb(255 255 255 / 10%);
+        border-radius: 999px;
+        flex: 1;
+        height: 6px;
+        overflow: hidden;
+      }
+
+      .meter span {
+        animation: sheen 1.6s linear infinite;
+        background-color: #ffad33;
+        background-image: linear-gradient(
+          90deg,
+          transparent,
+          rgb(255 255 255 / 45%),
+          transparent
+        );
+        background-repeat: no-repeat;
+        background-size: 50% 100%;
+        border-radius: inherit;
+        display: block;
+        height: 100%;
+        transition: width 0.3s ease;
+        width: 0;
+      }
+
+      .meter.unknown span {
+        animation: sweep 1.4s ease-in-out infinite;
+        background-image: none;
+        width: 30%;
+      }
+
+      #loading-time {
+        color: #8a99ad;
+        flex: none;
+        font-size: 11px;
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+        width: 36px;
+      }
+
+      .loading .hint {
+        color: #8a99ad;
+        font-size: 12px;
+        line-height: 17px;
+        margin: 0;
+      }
+
+      .loading .actions {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        margin-top: 4px;
+      }
+
+      #loading.failed .progress,
+      #loading.failed .hint,
+      #loading.ready .progress,
+      #loading.ready .hint {
+        display: none;
+      }
+
+      @keyframes sweep {
+        from {
+          transform: translateX(-100%);
+        }
+
+        to {
+          transform: translateX(340%);
+        }
+      }
+
+      @keyframes sheen {
+        from {
+          background-position: -100% 0;
+        }
+
+        to {
+          background-position: 200% 0;
+        }
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes opening-appear {
+        from {
+          opacity: 0%;
+        }
+
+        to {
+          opacity: 100%;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .meter span,
+        .meter.unknown span {
+          animation: none;
+        }
+
+        .meter.unknown span {
+          opacity: 50%;
+          width: 100%;
+        }
+
+        #opening,
+        .spinner {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav id="playbar" hidden>
+      <button id="back" type="button">◀ Library</button>
+      <button id="share" type="button" hidden>Share</button>
+      <span id="playing"></span>
+    </nav>
+    <div id="message" hidden>
+      <nav class="bar">
+        <h1>Flash Player</h1>
+        <div class="tools">
+          <button id="upload-mode" type="button" aria-pressed="false" hidden>
+            Upload to Autonomi
+          </button>
+          <button id="download-mode" type="button" aria-pressed="false">
+            Download from Autonomi
+          </button>
+          <button id="import-mode" type="button" aria-pressed="false">
+            Import Flash catalog
+          </button>
+          <button id="catalogs-mode" type="button" aria-pressed="false">
+            Catalogs
+          </button>
+          <button id="choose-folder" type="button">Folder…</button>
+        </div>
+      </nav>
+      <div class="screen">
+        <div id="opening" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <p id="opening-text" role="status" aria-live="polite"></p>
+        </div>
+        <div id="shelves"></div>
+        <div class="setup" id="setup" hidden>
+          <h2>Your Flash folder</h2>
+          <p>
+            Choose a folder for your Flash movies and games. Movies downloaded
+            from Autonomi are saved there, and the SWF and SPL files in it are
+            listed here, with the Flash catalogs you keep in it. Or drop a SWF
+            or SPL file here to play it.
+          </p>
+          <button id="setup-folder" type="button">Choose folder…</button>
+        </div>
+        <details id="hidden-catalogs" hidden>
+          <summary>Show hidden catalogs</summary>
+          <ul></ul>
+        </details>
+        <div id="catalogs" tabindex="-1" hidden></div>
+      </div>
+      <footer>
+        <form id="address-form" autocomplete="off" hidden>
+          <input
+            id="address"
+            name="address"
+            type="text"
+            spellcheck="false"
+            placeholder="Autonomi Address"
+            aria-label="Autonomi address of a Flash movie"
+            aria-describedby="status"
+          />
+          <button type="submit">Download</button>
+        </form>
+        <form id="import-form" autocomplete="off" hidden>
+          <input
+            id="import-address"
+            name="import-address"
+            type="text"
+            spellcheck="false"
+            placeholder="Autonomi Address"
+            aria-label="Autonomi address of a Flash catalog"
+            aria-describedby="status"
+          />
+          <button id="import-button" type="submit">Import</button>
+          <button id="import-file" type="button">Choose file…</button>
+        </form>
+        <p id="status" role="status" aria-live="polite"></p>
+      </footer>
+    </div>
+    <div id="loading" tabindex="-1" hidden>
+      <div class="loading">
+        <div id="loading-cover" aria-hidden="true"></div>
+        <h2 id="loading-title"></h2>
+        <p id="loading-status" role="status" aria-live="polite"></p>
+        <div class="progress">
+          <div
+            class="meter"
+            id="loading-meter"
+            role="progressbar"
+            aria-label="Download"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <span></span>
+          </div>
+          <span id="loading-time" aria-hidden="true"></span>
+        </div>
+        <p class="hint" id="loading-hint"></p>
+        <div class="actions">
+          <button id="loading-play" type="button" hidden>Play</button>
+          <button id="loading-share" type="button" hidden>Share</button>
+          <button id="loading-retry" type="button" hidden>Try again</button>
+          <button id="loading-cancel" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <script src="ruffle.js"></script>
+  </body>
+</html>

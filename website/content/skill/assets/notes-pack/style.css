@@ -1,0 +1,147 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  background: #f7f7f4;
+  color: #1d1f24;
+  font: 14px/1.5 system-ui, sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  padding: 4px 12px;
+  border: 1px solid #b9bcc4;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+  border-bottom: 1px solid #dcdde1;
+}
+
+.hint {
+  margin: 0;
+  padding: 6px 10px;
+  background: #fff6dd;
+  color: #5b4a12;
+}
+
+.layout {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(140px, 220px) 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+}
+
+nav {
+  overflow-y: auto;
+  border-right: 1px solid #dcdde1;
+}
+
+#list {
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+}
+
+#list button {
+  width: 100%;
+  overflow: hidden;
+  border-color: transparent;
+  background: none;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#list button[aria-current="true"] {
+  border-color: #b9bcc4;
+  background: #fff;
+}
+
+.editor {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 8px;
+  min-height: 0;
+  padding: 10px;
+}
+
+#title {
+  padding: 6px 8px;
+  border: 1px solid #c9ccd3;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+#text {
+  min-height: 120px;
+  padding: 8px;
+  border: 1px solid #c9ccd3;
+  border-radius: 6px;
+  resize: none;
+}
+
+.published {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.import {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-top: 1px solid #dcdde1;
+}
+
+#import-address {
+  flex: 1 1 260px;
+  padding: 4px 8px;
+  border: 1px solid #c9ccd3;
+  border-radius: 6px;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.status {
+  min-height: 1.5em;
+  margin: 0;
+  padding: 0 10px 8px;
+  color: #4a4f5c;
+}
+
+@media (max-width: 560px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  nav {
+    max-height: 120px;
+    border-right: 0;
+    border-bottom: 1px solid #dcdde1;
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "sdk": 1,
+  "id": "snake",
+  "name": "Snake",
+  "version": "1.0.0",
+  "publisher": "Autonomi OS",
+  "entry": "index.html",
+  "icon": "icon.webp",
+  "permissions": [
+    {
+      "key": "audio",
+      "reason": "Plays its sounds."
+    },
+    {
+      "key": "storage",
+      "reason": "Keeps your best score of each difficulty on this computer."
+    },
+    {
+      "key": "gamepad",
+      "reason": "Lets you play with a game controller."
+    }
+  ],
+  "window": {
+    "defaultSize": { "width": 760, "height": 600 },
+    "singleton": true
+  },
+  "wasm": true
+}

@@ -1,0 +1,35 @@
+{
+  "version": "0.1.1",
+  "files": {
+    "linux-arm64": {
+      "file": "autonomi-os-0.1.1-linux-arm64.tar.gz",
+      "sha256": "4fedfba176b0190646bcdd1836ba1c338e6a383e19ac7c1512b6659558325ac1",
+      "size": 10188071
+    },
+    "linux-x64": {
+      "file": "autonomi-os-0.1.1-linux-x64.tar.gz",
+      "sha256": "52c9f5fde8aabe48e561db5629b75bc4f80f9c49fee3313786ffc7eb4b3327c9",
+      "size": 10299971
+    },
+    "macos-arm64": {
+      "file": "autonomi-os-0.1.1-macos-arm64.tar.gz",
+      "sha256": "30837b2cf71c6c677dab879f72d145c4262164340986e5ce5f54b1db7d1dde23",
+      "size": 7500608
+    },
+    "macos-x64": {
+      "file": "autonomi-os-0.1.1-macos-x64.tar.gz",
+      "sha256": "e330ca0b65ecd4d5f0a91bf2b1394206c3e49f1b26a154b3938b152f1da67c12",
+      "size": 8256644
+    },
+    "windows-arm64": {
+      "file": "autonomi-os-0.1.1-windows-arm64.zip",
+      "sha256": "7123de89e27bf3ab8ea7fb55003d37786a5de9eeba1cc1874db8e6e4de232b53",
+      "size": 7574930
+    },
+    "windows-x64": {
+      "file": "autonomi-os-0.1.1-windows-x64.zip",
+      "sha256": "c5297729f83f9cfa1dbfe802b8281ecb67ae8fc7f8919deeabec57341eaf10a2",
+      "size": 8036494
+    }
+  }
+}

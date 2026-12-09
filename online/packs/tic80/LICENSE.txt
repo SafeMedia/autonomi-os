@@ -1,0 +1,38 @@
+TIC-80: licence
+===============
+
+This pack contains the web build of TIC-80, the fantasy computer from
+https://github.com/nesbox/TIC-80: version 1.1.2837 (be42d6f), as tic80.wasm
+reports, which TIC-80 tagged v1.1.2837.
+
+TIC-80 is licensed under the MIT License. Below is TIC-80's LICENSE file
+at tag v1.1.2837, word for word.
+
+TIC-80 compiles in libraries of other projects, two of them (blip_buf and
+wave_writer) under the GNU Lesser General Public License. Their notices
+are in THIRD_PARTY_NOTICES.txt, and SOURCE.txt says where the source of
+all of it is.
+
+------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2017 Vadim Grigoruk
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-label="A lighthouse shining over a sea of connected points">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1b33"/>
+      <stop offset="1" stop-color="#0f5b6e"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#15808f"/>
+      <stop offset="1" stop-color="#0b3f52"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd166" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd166" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="400" rx="24" fill="url(#sky)"/>
+  <g fill="#ffffff" opacity="0.75">
+    <circle cx="90" cy="48" r="1.6"/>
+    <circle cx="160" cy="110" r="1.2"/>
+    <circle cx="420" cy="40" r="1.4"/>
+    <circle cx="560" cy="90" r="1.1"/>
+    <circle cx="700" cy="36" r="1.6"/>
+    <circle cx="860" cy="70" r="1.2"/>
+    <circle cx="1010" cy="38" r="1.5"/>
+    <circle cx="1120" cy="104" r="1.2"/>
+    <circle cx="640" cy="150" r="1"/>
+    <circle cx="960" cy="140" r="1.1"/>
+  </g>
+  <g stroke="#9fd8e3" stroke-opacity="0.22" stroke-width="1.2" fill="none">
+    <path d="M760 250 L860 200 L980 230 L1090 180 L1150 260"/>
+    <path d="M860 200 L900 130 L1010 100"/>
+    <path d="M980 230 L1010 100 L1120 150 L1090 180"/>
+    <path d="M760 250 L700 300 L860 320 L980 230"/>
+    <path d="M860 320 L1000 330 L1150 260"/>
+  </g>
+  <g fill="#9fd8e3" opacity="0.7">
+    <circle cx="760" cy="250" r="4"/>
+    <circle cx="860" cy="200" r="3.5"/>
+    <circle cx="980" cy="230" r="4.5"/>
+    <circle cx="1090" cy="180" r="3.5"/>
+    <circle cx="1150" cy="260" r="3"/>
+    <circle cx="900" cy="130" r="3"/>
+    <circle cx="1010" cy="100" r="4"/>
+    <circle cx="1120" cy="150" r="3"/>
+    <circle cx="700" cy="300" r="3"/>
+    <circle cx="860" cy="320" r="3.5"/>
+    <circle cx="1000" cy="330" r="3"/>
+  </g>
+  <polygon points="262,128 1200,30 1200,150" fill="url(#beam)"/>
+  <polygon points="262,128 1200,170 1200,300" fill="url(#beam)" opacity="0.55"/>
+  <circle cx="262" cy="128" r="70" fill="url(#glow)"/>
+  <path d="M0 302 C 150 282, 250 322, 400 302 S 650 282, 800 302 S 1050 322, 1200 302 L1200 400 L0 400 Z" fill="url(#sea)"/>
+  <path d="M0 330 C 120 316, 220 344, 360 330 S 600 316, 760 334 S 1060 350, 1200 332" stroke="#9fd8e3" stroke-opacity="0.25" stroke-width="2" fill="none"/>
+  <path d="M232 170 L292 170 L306 326 L218 326 Z" fill="#f4f7fb"/>
+  <path d="M236 206 L288 206 L291 238 L233 238 Z" fill="#e63946"/>
+  <path d="M229 272 L295 272 L298 304 L226 304 Z" fill="#e63946"/>
+  <rect x="222" y="160" width="80" height="12" rx="3" fill="#1d3557"/>
+  <rect x="240" y="118" width="44" height="42" rx="4" fill="#ffd166"/>
+  <rect x="246" y="124" width="8" height="30" fill="#f4f7fb" opacity="0.6"/>
+  <rect x="236" y="112" width="52" height="8" rx="2" fill="#1d3557"/>
+  <path d="M240 112 Q262 78 284 112 Z" fill="#e63946"/>
+  <circle cx="262" cy="76" r="4" fill="#ffd166"/>
+  <path d="M150 328 C 190 296, 330 296, 372 328 L384 346 L138 346 Z" fill="#102a3b"/>
+  <text x="440" y="158" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="34" font-weight="600" fill="#f4f7fb">A website that never goes dark.</text>
+  <text x="440" y="200" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19" fill="#cfe7ee">Written in Markdown. Stored once on Autonomi. Read in the Autonomi Browser.</text>
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="middle">
+    <rect x="440" y="232" width="118" height="34" rx="17" fill="#ffd166"/>
+    <text x="499" y="254" fill="#0b1b33">No server</text>
+    <rect x="570" y="232" width="128" height="34" rx="17" fill="#9fd8e3"/>
+    <text x="634" y="254" fill="#0b1b33">No renewal</text>
+    <rect x="710" y="232" width="134" height="34" rx="17" fill="#f4f7fb"/>
+    <text x="777" y="254" fill="#0b1b33">No tracking</text>
+  </g>
+</svg>

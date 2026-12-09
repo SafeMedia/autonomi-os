@@ -1,0 +1,28 @@
+{
+  "sdk": 1,
+  "id": "supertux",
+  "name": "SuperTux",
+  "version": "1.0.0",
+  "publisher": "Autonomi OS",
+  "entry": "index.html",
+  "icon": "icon.webp",
+  "permissions": [
+    {
+      "key": "audio",
+      "reason": "Plays the game's music and sounds."
+    },
+    {
+      "key": "storage",
+      "reason": "Keeps your saved games and settings on this computer."
+    },
+    {
+      "key": "gamepad",
+      "reason": "Lets you play with a game controller."
+    }
+  ],
+  "window": {
+    "defaultSize": { "width": 800, "height": 500 }
+  },
+  "wasm": true,
+  "bootstrap": { "emscripten": true }
+}

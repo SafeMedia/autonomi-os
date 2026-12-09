@@ -1,0 +1,63 @@
+{
+  "sdk": 1,
+  "id": "vim",
+  "name": "Vim",
+  "version": "1.0.0",
+  "publisher": "Autonomi OS",
+  "entry": "index.html",
+  "adapter": "adapter.js",
+  "icon": "icon.webp",
+  "permissions": [
+    {
+      "key": "files",
+      "reason": "Saves the file you are editing back to where it came from, or to a place you choose."
+    },
+    {
+      "key": "files.types",
+      "types": [
+        ".txt",
+        ".md",
+        ".markdown",
+        ".log",
+        ".csv",
+        ".json",
+        ".yml",
+        ".yaml",
+        ".toml",
+        ".xml",
+        ".svg",
+        ".html",
+        ".htm",
+        ".css",
+        ".scss",
+        ".js",
+        ".mjs",
+        ".cjs",
+        ".jsx",
+        ".ts",
+        ".tsx",
+        ".sh",
+        ".bash",
+        ".py",
+        ".c",
+        ".h",
+        ".cpp",
+        ".hpp",
+        ".rs",
+        ".go",
+        ".java",
+        ".lua",
+        ".pgn",
+        ".vim"
+      ],
+      "reason": "Text and source files."
+    },
+    {
+      "key": "storage",
+      "reason": "Keeps your ~/.vimrc on this computer."
+    }
+  ],
+  "window": {
+    "defaultSize": { "width": 595, "height": 448 }
+  }
+}

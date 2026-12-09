@@ -1,0 +1,56 @@
+Third-party notices of the Snake pack
+
+Snake is Autonomi OS's own game, written for this pack: it has no
+third-party code, fonts, sounds or images of its own. Its rules are Rust
+(scripts/snake/crate in the Autonomi OS repository) compiled to
+snake.wasm, which therefore holds parts of Rust's standard library; its
+sounds are made as it plays (WebAudio tones) and everything it shows is
+drawn by game.js. The pack's own files (manifest.json, index.html,
+game.js, snake.wasm, icon.webp) are under the licence at the end, this
+repository's.
+
+========================================================================
+The Rust standard library (core, alloc, std), from rustc 1.93.1 (01f6ddf75 2026-02-11)
+Source: https://github.com/rust-lang/rust
+Licence: MIT OR Apache-2.0 (used under MIT)
+========================================================================
+
+Copyrights in the Rust project are retained by their contributors (its
+COPYRIGHT file); the MIT licence it offers, as the toolchain ships it:
+
+MIT License
+
+Copyright (c) <year> <copyright holders>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+========================================================================
+Snake (packs/snake and scripts/snake in the Autonomi OS repository)
+========================================================================
+
+MIT License
+
+Copyright (c) 2025 Dustin Brett
+Copyright (c) 2025 Safemedia
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

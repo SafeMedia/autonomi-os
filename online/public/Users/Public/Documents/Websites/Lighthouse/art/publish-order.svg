@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="The order to publish in: the pages the home page links to, then their addresses pasted into the home page, then the home page">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#0f5b6e"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="300" rx="24" fill="#f4f7fb" stroke="#d6e4ea"/>
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" fill="#0b1b33">
+    <rect x="70" y="40" width="300" height="170" rx="18" fill="#ffffff" stroke="#d6e4ea"/>
+    <g stroke="#0f5b6e" stroke-width="2" fill="#ffffff">
+      <path d="M120 86 L164 86 L178 100 L178 160 L120 160 Z"/>
+      <path d="M150 76 L194 76 L208 90 L208 150 L150 150 Z"/>
+      <path d="M180 66 L224 66 L238 80 L238 140 L180 140 Z" fill="#9fd8e3"/>
+    </g>
+    <g font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#0f5b6e">
+      <text x="262" y="94">writing.md</text>
+      <text x="262" y="112">pictures.md</text>
+      <text x="262" y="130">links.md</text>
+      <text x="262" y="148">media.md …</text>
+    </g>
+    <text x="220" y="246" font-size="19" font-weight="600" text-anchor="middle">1. Upload the pages first</text>
+    <text x="220" y="272" font-size="14" fill="#4a5a6a" text-anchor="middle">each one gets an address</text>
+
+    <line x1="380" y1="125" x2="430" y2="125" stroke="#0f5b6e" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <rect x="440" y="40" width="320" height="170" rx="18" fill="#ffffff" stroke="#d6e4ea"/>
+    <path d="M478 70 L560 70 L580 90 L580 180 L478 180 Z" fill="#ffffff" stroke="#0f5b6e" stroke-width="2"/>
+    <text x="529" y="108" font-size="13" font-weight="600" text-anchor="middle">index.md</text>
+    <g font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#0f5b6e">
+      <text x="600" y="92">[Writing](autonomi://…)</text>
+      <text x="600" y="112">[Pictures](autonomi://…)</text>
+      <text x="600" y="132">[Links](autonomi://…)</text>
+      <text x="600" y="152">[Media](autonomi://…)</text>
+    </g>
+    <text x="600" y="246" font-size="19" font-weight="600" text-anchor="middle">2. Paste their addresses</text>
+    <text x="600" y="272" font-size="14" fill="#4a5a6a" text-anchor="middle">into the pages that link to them</text>
+
+    <line x1="770" y1="125" x2="820" y2="125" stroke="#0f5b6e" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <rect x="830" y="40" width="300" height="170" rx="18" fill="#ffffff" stroke="#d6e4ea"/>
+    <path d="M900 70 L982 70 L1002 90 L1002 180 L900 180 Z" fill="#ffd166" stroke="#0f5b6e" stroke-width="2"/>
+    <text x="951" y="118" font-size="13" font-weight="600" text-anchor="middle">index.md</text>
+    <rect x="912" y="134" width="78" height="8" rx="4" fill="#0b1b33" opacity="0.7"/>
+    <rect x="912" y="150" width="56" height="8" rx="4" fill="#0b1b33" opacity="0.5"/>
+    <path d="M1030 120 l0 -30 a12 12 0 0 1 24 0 l0 30" fill="none" stroke="#0f5b6e" stroke-width="3"/>
+    <path d="M1030 110 l0 30 a12 12 0 0 0 24 0 l0 -30" fill="none" stroke="#0f5b6e" stroke-width="3"/>
+    <text x="980" y="246" font-size="19" font-weight="600" text-anchor="middle">3. Upload the home page last</text>
+    <text x="980" y="272" font-size="14" fill="#4a5a6a" text-anchor="middle">its address is the one you share</text>
+  </g>
+</svg>

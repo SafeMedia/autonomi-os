@@ -1,0 +1,39 @@
+{
+  "sdk": 1,
+  "id": "sandspiel",
+  "name": "Sandspiel",
+  "version": "1.0.0",
+  "publisher": "Autonomi OS",
+  "entry": "index.html",
+  "icon": "icon.webp",
+  "permissions": [
+    {
+      "key": "files",
+      "reason": "Opens and saves the creations you choose."
+    },
+    {
+      "key": "dialogs",
+      "reason": "Asks for the address of a creation to open from Autonomi."
+    },
+    {
+      "key": "clipboard.write",
+      "reason": "Copies a creation's Autonomi address when you ask."
+    },
+    {
+      "key": "links",
+      "reason": "Opens Sandspiel's source page from About."
+    },
+    {
+      "key": "autonomi.read",
+      "reason": "Opens a creation from the Autonomi network by its address."
+    },
+    {
+      "key": "autonomi.upload",
+      "reason": "Puts a creation on the Autonomi network when you ask; you confirm each payment in the OS."
+    }
+  ],
+  "window": {
+    "defaultSize": { "width": 900, "height": 560 }
+  },
+  "wasm": true
+}

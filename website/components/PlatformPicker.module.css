@@ -1,0 +1,149 @@
+.picker {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+
+.detected {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  margin: 0;
+}
+
+.detected strong {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  vertical-align: 1px;
+}
+
+.for {
+  color: var(--text-2);
+  font-size: 15px;
+  margin-top: -6px;
+}
+
+.note {
+  color: var(--text-2);
+  font-size: 15px;
+  max-width: 46ch;
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.rowName {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 19px;
+}
+
+.builds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.build {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+a.build {
+  color: var(--text);
+}
+
+a.build:hover {
+  border-color: var(--line-strong);
+  text-decoration: none;
+}
+
+.soon {
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.also {
+  font-size: 15px;
+  color: var(--text-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+}
+
+.switch {
+  font-size: 15px;
+  color: var(--text-2);
+  margin: 0;
+}
+
+.switchBtn {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.switchBtn:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.switchBtn[aria-pressed="true"] {
+  color: var(--text);
+  text-decoration: none;
+  cursor: default;
+}
+
+.sep {
+  color: var(--text-3);
+  margin-inline: 8px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}

@@ -1,0 +1,39 @@
+name: autonomi-os-website
+
+services:
+  os-files:
+    image: ${OS_HOSTED_IMAGE:-safemedia/autonomi-os-hosted:latest}
+    volumes:
+      - os_build:/target
+    restart: "no"
+
+  web:
+    image: ${WEBSITE_IMAGE:-safemedia/autonomi-os-website:latest}
+    depends_on:
+      os-files:
+        condition: service_completed_successfully
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+      - os_build:/srv/autonomi-os:ro
+      - ${DOWNLOADS_DIR:-./downloads}:/srv/downloads:ro
+    env_file: .env
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  caddy_data:
+  caddy_config:
+  os_build:

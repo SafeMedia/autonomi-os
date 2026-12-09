@@ -1,0 +1,40 @@
+{
+  "sdk": 1,
+  "id": "paint",
+  "name": "Paint",
+  "version": "1.0.0",
+  "publisher": "Autonomi OS",
+  "entry": "index.html",
+  "adapter": "adapter.js",
+  "icon": "icon.webp",
+  "permissions": [
+    {
+      "key": "storage",
+      "reason": "Keeps your settings and the picture you were working on."
+    },
+    {
+      "key": "files",
+      "reason": "Opens and saves pictures you choose."
+    },
+    {
+      "key": "downloads",
+      "reason": "Saves a picture to Downloads when you ask for a copy."
+    },
+    {
+      "key": "dialogs",
+      "reason": "Asks before discarding unsaved changes."
+    },
+    {
+      "key": "wallpaper",
+      "reason": "Sets a picture as the wallpaper from the File menu."
+    },
+    {
+      "key": "autonomi.read",
+      "reason": "Opens a picture, or a drawing's newest version, from the Autonomi network by its address."
+    },
+    {
+      "key": "autonomi.upload",
+      "reason": "Saves drawings to the Autonomi network behind an address of yours; you confirm each payment in the OS."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "allowUnreachableCode": false,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "incremental": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "lib": ["dom", "dom.iterable", "esnext", "webworker"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "paths": {
+      "*": ["./*"],
+      "ant-core-wasm": [
+        "./node_modules/@withautonomi/ant-browser-sdk/dist/wasm/ant_core"
+      ],
+      "ant-sdk-staging": [
+        "./node_modules/@withautonomi/ant-browser-sdk/dist/internal/staging"
+      ],
+      "ant-sdk-record-store": [
+        "./node_modules/@withautonomi/ant-browser-sdk/dist/internal/record-store"
+      ]
+    },
+    "plugins": [{ "name": "next" }],
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "esnext",
+    "types": ["jest", "wicg-file-system-access"]
+  },
+  "exclude": ["node_modules"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", "**/*.mts"]
+}

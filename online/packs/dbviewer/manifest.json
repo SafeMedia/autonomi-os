@@ -1,0 +1,68 @@
+{
+  "sdk": 1,
+  "id": "dbviewer",
+  "name": "DBViewer",
+  "version": "1.0.1",
+  "publisher": "Autonomi OS",
+  "entry": "index.html",
+  "icon": "icon.webp",
+  "wasm": true,
+  "permissions": [
+    {
+      "key": "autonomi.read",
+      "reason": "Downloads the database files you open by their Autonomi address."
+    },
+    {
+      "key": "autonomi.upload",
+      "reason": "Uploads new versions of a database you edited; you confirm each payment in the OS."
+    },
+    {
+      "key": "files",
+      "reason": "Opens database files you choose, and saves copies and exports where you choose."
+    },
+    {
+      "key": "files.folder",
+      "reason": "Keeps the databases you download, and your edits, in a folder you choose (Documents/Databases is suggested).",
+      "suggested": "/Users/Public/Documents/Databases"
+    },
+    {
+      "key": "files.types",
+      "types": [
+        ".sqlite",
+        ".sqlite3",
+        ".db",
+        ".csv",
+        ".tsv",
+        ".json",
+        ".jsonl",
+        ".xlsx"
+      ],
+      "reason": "Opens SQLite, CSV, TSV, JSON and XLSX files from the File Explorer."
+    },
+    {
+      "key": "storage",
+      "quota": 67108864,
+      "reason": "Keeps your settings, the search's recent queries and what an upload was for."
+    },
+    {
+      "key": "links",
+      "reason": "Opens a database's address in the Autonomi Browser."
+    },
+    {
+      "key": "downloads",
+      "reason": "Saves a copy of a database to Downloads when you export it."
+    },
+    {
+      "key": "clipboard.write",
+      "reason": "Copies addresses and links."
+    },
+    {
+      "key": "dialogs",
+      "reason": "Asks before deleting rows, removing a source or writing over a file."
+    }
+  ],
+  "window": {
+    "defaultSize": { "width": 1200, "height": 760 },
+    "singleton": true
+  }
+}

@@ -1,0 +1,63 @@
+ClassiCube pack: changes to the game's own files
+================================================
+
+The game's files are those in apps/ClassiCube of the Autonomi OS repository
+(public/Program Files/ClassiCube until 2026-10-04, as daedalOS shipped
+them): ClassiCube.js, the game (ClassiCube 1.3.4, web build, unchanged),
+default.zip, its texture pack, and skin/Singleplayer.png, the player's skin.
+index.html, manifest.json, THIRD_PARTY_NOTICES.txt and this file were
+written for the pack.
+
+1. default.zip replaced (2026-10-05)
+
+   The texture pack that daedalOS shipped held the textures Goodlyay drew
+   for ClassiCube's web client, which carry no licence, so the pack could
+   not be published with them (CONTENT_REPLACEMENT_PLAN.md 3.3). It was
+   replaced by a texture pack of our own, made by
+   scripts/makeClassiCubeTextures.js: block tiles from Kenney's Voxel Pack
+   (CC0) where a block has a match, the rest drawn from seeded noise and
+   pixel maps; a bitmap font whose ASCII glyphs come from font8x8 (public
+   domain) and whose other glyphs were drawn; and our own creature skins,
+   menu and hotbar pictures, crosshair, particles, clouds, rain, snow,
+   touch controls and animations. THIRD_PARTY_NOTICES.txt names each
+   source and its licence.
+
+   The game was not changed: the new zip holds the same 21 files, under
+   the same names and with the same sizes in pixels, laid out as the game
+   samples them (the block to tile table of Block.c, the hotbar, selection
+   and button rectangles of gui.png, the 15 by 15 crosshair of icons.png,
+   the rain splash pixels of particles.png, the two halves of touch.png,
+   the 16 by 16 glyph cells of default.png and the frame positions of
+   animations.txt). Blocks, menus, the font and the hotbar look different;
+   play is the same.
+
+2. skin/Singleplayer.png replaced (2026-10-05)
+
+   The player's skin (64 by 64, the same layout as before) is now a robot
+   drawn for the pack, the same figure as char.png in default.zip.
+
+3. The interface scale and the frame rate line (index.html, 2026-10-06)
+
+   The game sets the size of its menus once at start from the screen's
+   pixel ratio, so on a high-density screen its pause menu was drawn twice
+   as large whatever the window's size, and no menu followed a resize.
+   index.html now gives the game a scale that follows the window: its
+   classic 854 by 480 window is scale 1 (the pack's 640 by 420 window is
+   0.75, maximized on a 1280 by 800 screen 1.5), in quarter steps; the
+   game reads it at start, and index.html writes it into the game's memory
+   (DisplayInfo.ScaleX and ScaleY of this build) on every resize, before
+   the game lays its screens out again. A menu opened after a resize has
+   the new size; the hotbar and chat follow at once.
+
+   The game keeps its options in /classicube/options.txt, which it loads
+   from IndexedDB; the sandbox has none, so every start was the defaults,
+   which show the frame rate and position in the corner. index.html now
+   puts an options file with gui-showfps=false in place before that load
+   (options saved in IndexedDB, where there is one, still replace it). The
+   line can be turned on again in the game's options.
+
+Not changed:
+
+- ClassiCube.js keeps its hard-coded "/Program Files/ClassiCube/<file>"
+  paths for the texture pack and the skin; index.html maps them to the
+  pack's files (locateFile and the XMLHttpRequest patch it explains).

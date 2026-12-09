@@ -1,0 +1,45 @@
+.os-message {
+  flex-basis: 100%;
+  font-size: 14px;
+  margin: 4px 2px;
+}
+
+.os-panel {
+  background: #efe5e5;
+  border: 2px solid #4a4a4a;
+  bottom: 12px;
+  left: 12px;
+  max-width: 420px;
+  padding: 10px 14px;
+  position: fixed;
+  z-index: 100;
+}
+
+.os-panel h4 {
+  margin: 0 0 6px;
+}
+
+.os-panel p {
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+.os-address {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+
+.os-close {
+  margin-top: 6px;
+}
+
+#ui button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+#ui button.os-wide {
+  max-width: none;
+}

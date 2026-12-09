@@ -1,0 +1,15 @@
+Magika model standard_v3_3
+
+The files in standard_v3_3 (model.json, group1-shard1of1.bin and
+config.min.json) are Google's Magika content-type model, copied unchanged
+from https://google.github.io/magika/models/standard_v3_3/ on 2026-11-12.
+
+Copyright 2024 Google LLC. Licensed under the Apache License, Version 2.0
+(its text is in LICENSE.txt, beside this file):
+https://www.apache.org/licenses/LICENSE-2.0
+
+Source: https://github.com/google/magika
+
+Autonomi OS runs the model with its own code (utils/textType.ts), ported
+from Magika's JavaScript package (magika 1.0.0, Apache-2.0), to guess the
+kind of a text file that arrives without a name.

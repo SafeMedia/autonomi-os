@@ -1,0 +1,49 @@
+TIC-80: where the source is
+===========================
+
+Not legal advice. This file is meant to meet the source terms of the GNU
+Lesser General Public License, version 2.1 (LGPL), for the blip_buf and
+wave_writer code in tic80.wasm, as far as can be told without a lawyer.
+
+tic80.wasm contains blip_buf and wave_writer (Copyright (C) 2003-2009 Shay
+Green), which are licensed under the LGPL, version 2.1 or later; the
+licence text is in THIRD_PARTY_NOTICES.txt, part 4. The LGPL lets you
+change them and build TIC-80 again with your changed copy. Everything
+needed for that is published, and all of TIC-80's own code is open source
+under the MIT License.
+
+The source archive: the source named below is also published as one
+archive on the Autonomi network, at the address given here:
+
+Archive: tic80-source.zip
+SHA-256 of the archive: ffe63af4d688b88bf97ca8fb269dfb5db341561290e14b2821d8827bdacfab71
+Autonomi address of the source archive: 1e9d2b8d71421ca4398225d80ae2533d2f3b9c46f321d524d0a467717994d421
+
+It holds TIC-80 at tag v1.1.2837 with blip_buf and wave_writer in
+vendor/blip-buf, and this pack's own files, with a README.txt that says
+what is where. The other vendor libraries are git submodules, which it
+leaves out, as GitHub's archives do. It is made by scripts/buildSources.js
+in the Autonomi OS source code (yarn build:sources), which gives the same
+bytes every time.
+
+Where the source is on GitHub:
+
+- TIC-80 at tag v1.1.2837 (version 1.1.2837, commit
+  be42d6f146cfa520b9b1050feba10cc8c14fb3bd), with its build
+  files (CMakeLists.txt; the README explains the builds):
+    https://github.com/nesbox/TIC-80/tree/v1.1.2837
+  The vendor libraries, blip-buf among them, are git submodules, which
+  GitHub's archive downloads leave out. This gets everything:
+    git clone --recursive --branch v1.1.2837 https://github.com/nesbox/TIC-80
+  TIC-80 is built for the web with Emscripten (emcmake cmake); the "html"
+  job in .github/workflows/build.yml at that tag is an example.
+- blip_buf and wave_writer as TIC-80 uses them:
+    https://github.com/nesbox/blip-buf/tree/330226d9b55ecbeea644e17b5e0f096a165ca07e
+- The commit of every other library is in THIRD_PARTY_NOTICES.txt.
+
+The pack's own files (manifest.json, index.html, adapter.js) are source
+code as they stand.
+
+If the GitHub addresses above stop working, the source archive holds a
+complete copy of TIC-80 at that tag with blip_buf and wave_writer, as they
+were at the commits named.

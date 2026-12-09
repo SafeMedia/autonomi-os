@@ -1,0 +1,62 @@
+{
+  "sdk": 1,
+  "id": "autotube",
+  "name": "AutoTube",
+  "version": "1.0.7",
+  "publisher": "Autonomi OS",
+  "entry": "index.html",
+  "icon": "icon.webp",
+  "permissions": [
+    {
+      "key": "autonomi.read",
+      "reason": "Plays videos stored on the Autonomi network, and downloads the thumbnails and frames it shows for them."
+    },
+    {
+      "key": "autonomi.upload",
+      "reason": "Uploads videos and shared catalogs you choose; you confirm each payment in the OS."
+    },
+    {
+      "key": "files",
+      "reason": "Opens the catalog and the videos you choose, and saves the catalogs you make or copy."
+    },
+    {
+      "key": "files.folder",
+      "reason": "Keeps your catalog and local videos in a folder you choose (Videos is suggested).",
+      "suggested": "/Users/Public/Videos"
+    },
+    {
+      "key": "files.types",
+      "types": [".json"],
+      "reason": "Opens AutoTube catalogs (.json files) from the File Explorer."
+    },
+    {
+      "key": "storage",
+      "quota": 134217728,
+      "reason": "Keeps your settings, watch history and thumbnail cache, and a copy of your catalog before each change."
+    },
+    {
+      "key": "links",
+      "reason": "Opens a video or a shared catalog in the Autonomi Browser."
+    },
+    {
+      "key": "downloads",
+      "reason": "Saves a video to Downloads when you ask for a copy."
+    },
+    {
+      "key": "clipboard.write",
+      "reason": "Copies addresses and share links."
+    },
+    {
+      "key": "fullscreen",
+      "reason": "Fills the screen with a video when you ask (the player's own button, or F)."
+    },
+    {
+      "key": "dialogs",
+      "reason": "Asks before clearing your history or cache."
+    }
+  ],
+  "window": {
+    "defaultSize": { "width": 1040, "height": 700 },
+    "singleton": true
+  }
+}

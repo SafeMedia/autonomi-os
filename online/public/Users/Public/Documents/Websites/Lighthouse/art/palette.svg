@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="180" viewBox="0 0 1200 180" role="img" aria-label="The site's palette: deep navy, teal, amber and a soft white">
+  <rect width="1200" height="180" rx="24" fill="#f4f7fb" stroke="#d6e4ea"/>
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle">
+    <rect x="60" y="36" width="240" height="72" rx="16" fill="#0b1b33"/>
+    <text x="180" y="80" fill="#f4f7fb" font-weight="600">Deep navy</text>
+    <text x="180" y="146" fill="#4a5a6a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">#0b1b33</text>
+    <rect x="340" y="36" width="240" height="72" rx="16" fill="#15808f"/>
+    <text x="460" y="80" fill="#f4f7fb" font-weight="600">Teal</text>
+    <text x="460" y="146" fill="#4a5a6a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">#15808f</text>
+    <rect x="620" y="36" width="240" height="72" rx="16" fill="#ffd166"/>
+    <text x="740" y="80" fill="#0b1b33" font-weight="600">Amber</text>
+    <text x="740" y="146" fill="#4a5a6a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">#ffd166</text>
+    <rect x="900" y="36" width="240" height="72" rx="16" fill="#ffffff" stroke="#d6e4ea"/>
+    <text x="1020" y="80" fill="#0b1b33" font-weight="600">Soft white</text>
+    <text x="1020" y="146" fill="#4a5a6a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">#f4f7fb</text>
+  </g>
+</svg>

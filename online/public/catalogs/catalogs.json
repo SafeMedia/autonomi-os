@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "catalogs": [
+    {
+      "id": "open-flash",
+      "app": "ruffle",
+      "kind": "flash",
+      "title": "Open Flash"
+    },
+    {
+      "id": "free-music",
+      "app": "automusic",
+      "kind": "music",
+      "title": "Free music"
+    },
+    {
+      "id": "free-videos",
+      "app": "autotube",
+      "kind": "videos",
+      "title": "Free videos"
+    },
+    {
+      "id": "open-source-programs",
+      "app": "BoxedWine",
+      "kind": "programs",
+      "title": "Open-source programs"
+    },
+    {
+      "id": "homebrew-games",
+      "app": "Emulator",
+      "kind": "games",
+      "title": "Homebrew games"
+    },
+    {
+      "id": "open-library",
+      "app": "PDF",
+      "kind": "documents",
+      "title": "Open library"
+    },
+    {
+      "id": "open-systems",
+      "app": "V86",
+      "kind": "systems",
+      "title": "Open systems"
+    },
+    {
+      "id": "known-addresses",
+      "app": "AutonomiBrowser",
+      "kind": "addresses",
+      "title": "Known addresses"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- The Autonomi mark alone, from the Autonomi Browser's icon: a network cell with three linked nodes, on a white rim so it stands out over another icon -->
+<path d="M16 3.24L27.1 9.62V22.38L16 28.77L4.9 22.38V9.62L16 3.24Z" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+<path d="M16 3.24L27.1 9.62V22.38L16 28.77L4.9 22.38V9.62L16 3.24Z" fill="url(#cell)" stroke="url(#cell)" stroke-width="3" stroke-linejoin="round"/>
+<path d="M16 9.71L11 19.7M16 9.71L21 19.7M11 19.7H21" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-opacity=".9"/>
+<circle cx="16" cy="9.71" r="2.6" fill="#FFFFFF"/>
+<circle cx="11" cy="19.7" r="2.6" fill="#FFFFFF"/>
+<circle cx="21" cy="19.7" r="2.6" fill="#FFFFFF"/>
+<defs>
+<linearGradient id="cell" x1="6.75" y1="2.87" x2="25.25" y2="28.77" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2FB7C9"/>
+<stop offset="1" stop-color="#1B3F9A"/>
+</linearGradient>
+</defs>
+</svg>

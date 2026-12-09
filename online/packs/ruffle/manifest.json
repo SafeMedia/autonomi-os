@@ -1,0 +1,49 @@
+{
+  "sdk": 1,
+  "id": "ruffle",
+  "name": "Flash Player",
+  "version": "1.0.4",
+  "publisher": "Autonomi OS",
+  "entry": "index.html",
+  "adapter": "adapter.js",
+  "icon": "icon.webp",
+  "permissions": [
+    {
+      "key": "autonomi.read",
+      "reason": "Downloads the Flash movies at the Autonomi addresses you enter or your catalogs list, to play them."
+    },
+    {
+      "key": "autonomi.upload",
+      "reason": "Uploads the Flash files of your folder you choose; you confirm each payment in the OS."
+    },
+    {
+      "key": "files",
+      "reason": "Opens the Flash catalog file you choose to import into your folder."
+    },
+    {
+      "key": "files.folder",
+      "reason": "Keeps your Flash movies and games, and the catalogs that list them, in a folder you choose (Documents/Flash is suggested).",
+      "suggested": "/Users/Public/Documents/Flash"
+    },
+    {
+      "key": "files.types",
+      "types": [".swf", ".spl"],
+      "reason": "Flash movies and games."
+    },
+    {
+      "key": "audio",
+      "reason": "Plays the sound of Flash movies and games."
+    },
+    {
+      "key": "storage",
+      "reason": "Keeps the saved games and settings of Flash content, and the movies you played last, on this computer."
+    }
+  ],
+  "window": {
+    "defaultSize": {
+      "width": 760,
+      "height": 540
+    }
+  },
+  "wasm": true
+}

@@ -1,0 +1,812 @@
+import { basename, dirname, extname, join } from "path";
+import { type URLTrack } from "webamp";
+import { MIN_UPLOAD_BYTES } from "components/apps/AutonomiAddFile/functions";
+import useOpenFilesToUpdate from "components/apps/FilesToUpdate/useOpenFilesToUpdate";
+import type * as WebampFunctions from "components/apps/Webamp/functions";
+import useTransferDialog, {
+  type ObjectReader,
+} from "components/system/Dialogs/Transfer/useTransferDialog";
+import {
+  copyAutonomiAddress,
+  copyUploadedAddress,
+  downloadAutonomiCopy,
+  knownPrivateAntFile,
+  readPrivateAntFile,
+  saveUploadedAutonomiFile,
+} from "components/system/Files/FileEntry/autonomiFileActions";
+import { EXTRACTABLE_EXTENSIONS } from "components/system/Files/FileEntry/constants";
+import extensions from "components/system/Files/FileEntry/extensions";
+import {
+  getProcessByFileExtension,
+  isExistingFile,
+} from "components/system/Files/FileEntry/functions";
+import useFile from "components/system/Files/FileEntry/useFile";
+import { type FileStat } from "components/system/Files/FileManager/functions";
+import { type FocusEntryFunctions } from "components/system/Files/FileManager/useFocusableEntries";
+import { type FileActions } from "components/system/Files/FileManager/useFolder";
+import { Share } from "components/system/Menu/MenuIcons";
+import { useFileSystemActions, useRootFs } from "contexts/fileSystem";
+import { isMountedFolder, isReadOnlyFolder } from "contexts/fileSystem/core";
+import { useMenuActions } from "contexts/menu";
+import {
+  type ContextMenuCapture,
+  type MenuItem,
+} from "contexts/menu/useMenuContextState";
+import { getProcess, useProcessesActions } from "contexts/process";
+import processDirectory from "contexts/process/directory";
+import { useSessionActions } from "contexts/session";
+import { getNavButtonByTitle } from "hooks/useGlobalKeyboardShortcuts";
+import { useShowAI } from "hooks/useWindowAI";
+import { isAntFile } from "utils/apps/antManifest";
+import { isAppDataPath } from "utils/apps/fileHandles";
+import { syncRecordOf } from "utils/apps/fileSync";
+import { isOsDocument, type SyncState } from "utils/apps/fileSyncState";
+import { isPrivateUpload } from "utils/apps/uploadedFile";
+import { BASE_PATH } from "utils/basePath";
+import {
+  AI_PROMPT_EVENT,
+  AI_TITLE,
+  AI_WINDOW_ID,
+  AUDIO_PLAYLIST_EXTENSIONS,
+  AUTONOMI_ICON,
+  CURSOR_FILE_EXTENSIONS,
+  DESKTOP_PATH,
+  EDITABLE_IMAGE_FILE_EXTENSIONS,
+  IMAGE_FILE_EXTENSIONS,
+  MENU_SEPERATOR,
+  MOUNTABLE_EXTENSIONS,
+  PACKAGE_DATA,
+  PROCESS_DELIMITER,
+  ROOT_SHORTCUT,
+  SHORTCUT_EXTENSION,
+  SPREADSHEET_FORMATS,
+  SUMMARIZABLE_FILE_EXTENSIONS,
+  TEXT_EDITORS,
+  VIDEO_FILE_EXTENSIONS,
+} from "utils/constants";
+import { type transcode } from "utils/ffmpeg";
+import {
+  AUDIO_DECODE_FORMATS,
+  AUDIO_ENCODE_FORMATS,
+  VIDEO_DECODE_FORMATS,
+  VIDEO_ENCODE_FORMATS,
+} from "utils/ffmpeg/formats";
+import {
+  getExtension,
+  isYouTubeUrl,
+  saveUnpositionedDesktopIcons,
+} from "utils/functions";
+import { type convert } from "utils/imagemagick";
+import {
+  IMAGE_DECODE_FORMATS,
+  IMAGE_ENCODE_FORMATS,
+} from "utils/imagemagick/formats";
+import type * as SheetJs from "utils/sheetjs";
+
+const { displayName } = PACKAGE_DATA;
+
+const loadTranscodeFunction = async (
+  isAudioVideo: boolean
+): Promise<typeof convert | typeof transcode> =>
+  isAudioVideo
+    ? (await import("utils/ffmpeg")).transcode
+    : (await import("utils/imagemagick")).convert;
+
+const loadSheetJs = (): Promise<typeof SheetJs> => import("utils/sheetjs");
+
+const loadWebampFunctions = (): Promise<typeof WebampFunctions> =>
+  import("components/apps/Webamp/functions");
+
+const canShareFile = (
+  mountList: string[] | undefined,
+  path: string,
+  stats: FileStat,
+  shareData: ShareData
+): boolean => {
+  try {
+    const isFileMounted = mountList?.some(
+      (mountPath) => mountPath !== "/" && path.startsWith(`${mountPath}/`)
+    );
+
+    return (
+      !isFileMounted && isExistingFile(stats) && navigator.canShare?.(shareData)
+    );
+  } catch {
+    // empty
+  }
+
+  return false;
+};
+
+const useFileContextMenu = (
+  url: string,
+  pid: string,
+  path: string,
+  setRenaming: React.Dispatch<React.SetStateAction<string>>,
+  {
+    archiveFiles,
+    deleteLocalPath,
+    downloadFiles,
+    extractFiles,
+    newShortcut,
+  }: FileActions,
+  { blurEntry, focusEntry }: FocusEntryFunctions,
+  focusedEntries: string[],
+  stats: FileStat,
+  fileManagerId?: string,
+  readOnly?: boolean,
+  syncState?: SyncState
+): ContextMenuCapture => {
+  const { close, minimize, open, url: changeUrl } = useProcessesActions();
+  const {
+    setCursor,
+    setForegroundId,
+    setIconPositions,
+    setWallpaper,
+    updateRecentFiles,
+  } = useSessionActions();
+  const openFile = useFile(url, path);
+  const {
+    copyEntries,
+    createPath,
+    exists,
+    lstat,
+    mapFs,
+    moveEntries,
+    readFile,
+    stat,
+    unMapFs,
+    updateFolder,
+    writeFile,
+  } = useFileSystemActions();
+  const rootFs = useRootFs();
+  const { contextMenu, setMenu } = useMenuActions();
+  const showAI = useShowAI();
+  const { openTransferDialog } = useTransferDialog();
+  const openFilesToUpdate = useOpenFilesToUpdate();
+  const baseName = basename(path);
+  const isFocusedEntry = focusedEntries.includes(baseName);
+  const { onContextMenuCapture, ...contextMenuHandlers } = contextMenu(() => {
+    const urlExtension = getExtension(url);
+    const { process: extensionProcesses = [] } =
+      urlExtension in extensions ? extensions[urlExtension] : {};
+    const openWith = extensionProcesses.filter((process) => process !== pid);
+    const openWithFiltered = openWith.filter((id) => id !== pid);
+    const isSingleSelection = focusedEntries.length === 1 || !isFocusedEntry;
+    const absoluteEntries = (): string[] =>
+      isSingleSelection
+        ? [path]
+        : [
+            ...new Set([
+              path,
+              ...focusedEntries.map((entry) => join(dirname(path), entry)),
+            ]),
+          ];
+    const menuItems: MenuItem[] = [];
+    let readAnt: ((shown: MenuItem[]) => void) | undefined;
+    const pathExtension = getExtension(path);
+    const isShortcut = pathExtension === SHORTCUT_EXTENSION;
+    const remoteMount = rootFs?.mountList.some(
+      (mountPath) =>
+        mountPath === path && isMountedFolder(rootFs?.mntMap[mountPath])
+    );
+
+    if (!readOnly && !remoteMount) {
+      const defaultProcess = getProcessByFileExtension(urlExtension);
+
+      menuItems.push(
+        { action: () => moveEntries(absoluteEntries()), label: "Cut" },
+        { action: () => copyEntries(absoluteEntries()), label: "Copy" },
+        MENU_SEPERATOR
+      );
+
+      if (defaultProcess || isShortcut || (!pathExtension && !urlExtension)) {
+        menuItems.push({
+          action: () =>
+            absoluteEntries().forEach(async (entry) => {
+              const shortcutProcess =
+                defaultProcess && !(await lstat(entry)).isDirectory()
+                  ? defaultProcess
+                  : "FileExplorer";
+
+              newShortcut(entry, shortcutProcess);
+            }),
+          label: "Create shortcut",
+        });
+      }
+
+      menuItems.push(
+        {
+          action: () => {
+            if (dirname(path) === DESKTOP_PATH) {
+              saveUnpositionedDesktopIcons(setIconPositions);
+            }
+
+            absoluteEntries().forEach((entry) => deleteLocalPath(entry));
+          },
+          label: "Delete",
+        },
+        { action: () => setRenaming(baseName), label: "Rename" },
+        MENU_SEPERATOR,
+        {
+          action: () => {
+            const activePid = `Properties${PROCESS_DELIMITER}${url}`;
+            const activeProcess = getProcess(activePid);
+
+            if (activeProcess) {
+              if (activeProcess.minimized) minimize(activePid);
+
+              setForegroundId(activePid);
+            } else {
+              open("Properties", {
+                shortcutPath: isShortcut ? path : undefined,
+                url: isShortcut ? path : url,
+              });
+            }
+          },
+          label: "Properties",
+        }
+      );
+
+      if (path) {
+        if (path === join(DESKTOP_PATH, ROOT_SHORTCUT)) {
+          if (typeof FileSystemHandle === "function") {
+            const mapFileSystemDirectory = (directory: string): void => {
+              mapFs(directory)
+                .then((mappedFolder) => {
+                  updateFolder("/", mappedFolder);
+                  open("FileExplorer", {
+                    url: join("/", mappedFolder),
+                  });
+                })
+                .catch(() => {
+                  // empty
+                });
+            };
+            const showMapDirectory = "showDirectoryPicker" in window;
+            const showMapOpfs =
+              typeof navigator.storage?.getDirectory === "function" &&
+              "createWritable" in FileSystemFileHandle.prototype;
+
+            menuItems.unshift(
+              ...(showMapDirectory
+                ? [
+                    {
+                      action: () => mapFileSystemDirectory("/"),
+                      label: "Map directory",
+                    },
+                  ]
+                : []),
+              ...(showMapOpfs
+                ? [
+                    {
+                      action: () => mapFileSystemDirectory("/OPFS"),
+                      label: "Map OPFS",
+                    },
+                  ]
+                : []),
+              ...(showMapDirectory || showMapOpfs ? [MENU_SEPERATOR] : [])
+            );
+          }
+        } else {
+          menuItems.unshift(MENU_SEPERATOR);
+
+          const canDecodeAudio = AUDIO_DECODE_FORMATS.has(pathExtension);
+          const canDecodeImage = IMAGE_DECODE_FORMATS.has(pathExtension);
+          const canDecodeVideo = VIDEO_DECODE_FORMATS.has(pathExtension);
+
+          if (canDecodeAudio || canDecodeImage || canDecodeVideo) {
+            const isAudioVideo = canDecodeAudio || canDecodeVideo;
+            const ENCODE_FORMATS = isAudioVideo
+              ? canDecodeAudio
+                ? AUDIO_ENCODE_FORMATS
+                : VIDEO_ENCODE_FORMATS
+              : IMAGE_ENCODE_FORMATS;
+
+            menuItems.unshift(MENU_SEPERATOR, {
+              label: "Convert to",
+              menu: ENCODE_FORMATS.filter(
+                (format) => format !== pathExtension
+              ).map((format) => {
+                const extension = format.replace(".", "");
+
+                return {
+                  action: async () => {
+                    openTransferDialog(undefined, path, "Converting");
+
+                    const directory = dirname(path);
+                    const closeDialog = (): void =>
+                      close(`Transfer${PROCESS_DELIMITER}${path}`);
+
+                    try {
+                      const transcodeFunction =
+                        await loadTranscodeFunction(isAudioVideo);
+                      const objectReaders = absoluteEntries().map<ObjectReader>(
+                        (absoluteEntry) => {
+                          let aborted = false;
+
+                          return {
+                            abort: () => {
+                              aborted = true;
+                            },
+                            directory,
+                            name: basename(absoluteEntry),
+                            operation: "Converting",
+                            read: async () => {
+                              if (aborted) return;
+
+                              try {
+                                const [
+                                  [transcodedFileName, transcodedFileData],
+                                ] = await transcodeFunction(
+                                  [
+                                    [
+                                      absoluteEntry,
+                                      await readFile(absoluteEntry),
+                                    ],
+                                  ],
+                                  extension
+                                );
+
+                                updateFolder(
+                                  directory,
+                                  await createPath(
+                                    basename(transcodedFileName),
+                                    directory,
+                                    transcodedFileData
+                                  )
+                                );
+                              } catch {
+                                // empty
+                              }
+                            },
+                          };
+                        }
+                      );
+
+                      openTransferDialog(objectReaders, path);
+                    } catch (error) {
+                      closeDialog();
+
+                      if ("message" in (error as Error)) {
+                        console.error((error as Error).message);
+                      }
+                    }
+                  },
+                  label: extension.toUpperCase(),
+                };
+              }),
+            });
+          }
+
+          const canDecodeSpreadsheet =
+            SPREADSHEET_FORMATS.includes(pathExtension);
+
+          if (canDecodeSpreadsheet) {
+            menuItems.unshift(MENU_SEPERATOR, {
+              label: "Convert to",
+              menu: SPREADSHEET_FORMATS.filter(
+                (format) => format !== pathExtension
+              ).map((format) => {
+                const extension = format.replace(".", "");
+
+                return {
+                  action: () => {
+                    absoluteEntries().forEach(async (absoluteEntry) => {
+                      const newFilePath = `${dirname(absoluteEntry)}/${basename(
+                        absoluteEntry,
+                        extname(absoluteEntry)
+                      )}.${extension}`;
+                      const [{ convertSheet }, sheetBuffer] = await Promise.all(
+                        [loadSheetJs(), readFile(absoluteEntry)]
+                      );
+                      const workBook = await convertSheet(
+                        sheetBuffer,
+                        extension
+                      );
+                      const workBookDirName = dirname(path);
+
+                      updateFolder(
+                        workBookDirName,
+                        await createPath(
+                          basename(newFilePath),
+                          workBookDirName,
+                          Buffer.from(workBook)
+                        )
+                      );
+                    });
+                  },
+                  label: extension.toUpperCase(),
+                };
+              }),
+            });
+          }
+
+          const canEncodePlaylist =
+            pathExtension !== ".m3u" &&
+            AUDIO_PLAYLIST_EXTENSIONS.has(pathExtension);
+
+          if (canEncodePlaylist) {
+            menuItems.unshift(MENU_SEPERATOR, {
+              action: () => {
+                absoluteEntries().forEach(async (absoluteEntry) => {
+                  const newFilePath = `${dirname(absoluteEntry)}/${basename(
+                    absoluteEntry,
+                    extname(absoluteEntry)
+                  )}.m3u`;
+                  const [
+                    { createM3uPlaylist, tracksFromPlaylist },
+                    fileBuffer,
+                  ] = await Promise.all([
+                    loadWebampFunctions(),
+                    readFile(absoluteEntry),
+                  ]);
+                  const playlist = createM3uPlaylist(
+                    (await tracksFromPlaylist(
+                      fileBuffer.toString(),
+                      getExtension(absoluteEntry)
+                    )) as URLTrack[]
+                  );
+                  const playlistDirName = dirname(path);
+
+                  updateFolder(
+                    playlistDirName,
+                    await createPath(
+                      basename(newFilePath),
+                      playlistDirName,
+                      Buffer.from(playlist)
+                    )
+                  );
+                });
+              },
+              label: "Convert to M3U",
+            });
+          }
+
+          const opensInFileExplorer = pid === "FileExplorer";
+
+          if (isSingleSelection && !opensInFileExplorer && !isYouTubeUrl(url)) {
+            const baseFileName = basename(url);
+            const shareData: ShareData = {
+              text: `${baseFileName} - ${displayName}`,
+              title: baseFileName,
+              url: `${window.location.origin}${BASE_PATH}/?url=${url}`,
+            };
+
+            if (canShareFile(rootFs?.mountList, path, stats, shareData)) {
+              menuItems.unshift({
+                action: () => navigator.share(shareData),
+                label: "Share",
+                SvgIcon: Share,
+              });
+            }
+          }
+
+          const inReadOnlyFolder = isReadOnlyFolder(
+            dirname(path),
+            rootFs?.mntMap || {}
+          );
+          const uploadItem = (label: string): MenuItem => ({
+            action: () => open("AutonomiAddFile", { url: path }),
+            icon: processDirectory.AutonomiAddFile.icon,
+            label,
+          });
+          const record = syncRecordOf(path);
+          const fileItems: MenuItem[] =
+            syncState === "uploaded"
+              ? [
+                  record && isPrivateUpload(record)
+                    ? { disabled: true, label: "Private file" }
+                    : {
+                        action: () => copyUploadedAddress(path),
+                        label: "Copy address",
+                      },
+                  {
+                    action: () =>
+                      saveUploadedAutonomiFile(
+                        {
+                          exists,
+                          readFile,
+                          stat,
+                          updateFolder,
+                          writeFile,
+                        },
+                        path
+                      ),
+                    label: "Save Autonomi file",
+                  },
+                  { disabled: true, label: "Up to date" },
+                ]
+              : stats.size < MIN_UPLOAD_BYTES
+                ? [
+                    {
+                      disabled: true,
+                      label:
+                        stats.size === 0
+                          ? "Empty file: nothing to upload"
+                          : "Too small to upload",
+                    },
+                  ]
+                : syncState === "changed"
+                  ? [
+                      {
+                        action: () => openFilesToUpdate(path),
+                        icon: processDirectory.FilesToUpdate.icon,
+                        label: "Upload again",
+                      },
+                    ]
+                  : [uploadItem("Upload File")];
+          const antItems = (privateFile: boolean): MenuItem[] => [
+            privateFile
+              ? { disabled: true, label: "Private file" }
+              : {
+                  action: () => copyAutonomiAddress({ readFile, stat }, path),
+                  label: "Copy address",
+                },
+            {
+              action: () =>
+                downloadAutonomiCopy(
+                  { exists, readFile, stat, updateFolder, writeFile },
+                  path
+                ),
+              label: "Download a copy",
+            },
+          ];
+          const antKnown = isAntFile(path)
+            ? knownPrivateAntFile(path, stats)
+            : undefined;
+          const autonomiMenu: MenuItem = {
+            icon: AUTONOMI_ICON,
+            label: "Autonomi",
+            menu: isAntFile(path) ? antItems(antKnown ?? false) : fileItems,
+          };
+          const autonomiItems: MenuItem[] =
+            isSingleSelection &&
+            !isShortcut &&
+            !inReadOnlyFolder &&
+            !isAppDataPath(path) &&
+            !isOsDocument(path) &&
+            !stats.isDirectory()
+              ? [autonomiMenu]
+              : [];
+
+          if (
+            autonomiItems.length > 0 &&
+            isAntFile(path) &&
+            antKnown === undefined
+          ) {
+            readAnt = (shown) => {
+              readPrivateAntFile({ readFile, stat }, path, stats).then(
+                (privateFile) => {
+                  if (!privateFile) return;
+
+                  setMenu((current) =>
+                    current.items === shown
+                      ? {
+                          ...current,
+                          items: shown.map((item) =>
+                            item === autonomiMenu
+                              ? { ...autonomiMenu, menu: antItems(true) }
+                              : item
+                          ),
+                        }
+                      : current
+                  );
+                }
+              );
+            };
+          }
+
+          menuItems.unshift(
+            {
+              action: () => archiveFiles(absoluteEntries()),
+              label: "Add to archive...",
+            },
+            ...(EXTRACTABLE_EXTENSIONS.has(urlExtension) ||
+            MOUNTABLE_EXTENSIONS.has(urlExtension)
+              ? [
+                  {
+                    action: () => extractFiles(url),
+                    label: "Extract Here",
+                  },
+                  MENU_SEPERATOR,
+                ]
+              : []),
+            {
+              action: () => downloadFiles(absoluteEntries()),
+              label: "Download",
+            },
+            ...autonomiItems
+          );
+
+          if (!isShortcut && !opensInFileExplorer) {
+            TEXT_EDITORS.forEach((textEditor) => {
+              if (
+                textEditor !== defaultProcess &&
+                !openWithFiltered.includes(textEditor)
+              ) {
+                openWithFiltered.push(textEditor);
+              }
+            });
+          }
+        }
+      }
+
+      menuItems.unshift(MENU_SEPERATOR);
+    }
+
+    if (remoteMount) {
+      menuItems.push(MENU_SEPERATOR, {
+        action: () =>
+          unMapFs(path, rootFs?.mntMap[path].getName() !== "FileSystemAccess"),
+        label: "Disconnect",
+      });
+    }
+
+    if (EDITABLE_IMAGE_FILE_EXTENSIONS.has(urlExtension)) {
+      menuItems.unshift({
+        action: () => {
+          open("app-paint", { url });
+          if (url) updateRecentFiles(url, "app-paint");
+        },
+        label: "Edit",
+      });
+    }
+
+    if (CURSOR_FILE_EXTENSIONS.has(urlExtension)) {
+      menuItems.unshift({
+        action: () => setCursor(url),
+        label: "Set as mouse pointer",
+      });
+    }
+
+    if (showAI && SUMMARIZABLE_FILE_EXTENSIONS.has(urlExtension)) {
+      const aiCommand = (command: string): void => {
+        window.initialAiPrompt = `${command}: ${url}`;
+
+        if (document.querySelector(`#${AI_WINDOW_ID}`)) {
+          window.dispatchEvent(new Event(AI_PROMPT_EVENT));
+        } else {
+          getNavButtonByTitle(AI_TITLE)?.click();
+        }
+      };
+
+      menuItems.unshift(MENU_SEPERATOR, {
+        action: () => aiCommand("Summarize"),
+        label: "Summarize Text (AI)",
+      });
+    }
+
+    const hasBackgroundVideoExtension = VIDEO_FILE_EXTENSIONS.has(urlExtension);
+
+    if (
+      hasBackgroundVideoExtension ||
+      (IMAGE_FILE_EXTENSIONS.has(urlExtension) &&
+        !CURSOR_FILE_EXTENSIONS.has(urlExtension) &&
+        urlExtension !== ".svg")
+    ) {
+      menuItems.unshift({
+        label: "Set as background",
+        ...(hasBackgroundVideoExtension
+          ? {
+              action: () => setWallpaper(url),
+            }
+          : {
+              menu: [
+                {
+                  action: () => setWallpaper(url, "fill"),
+                  label: "Fill",
+                },
+                {
+                  action: () => setWallpaper(url, "fit"),
+                  label: "Fit",
+                },
+                {
+                  action: () => setWallpaper(url, "stretch"),
+                  label: "Stretch",
+                },
+                {
+                  action: () => setWallpaper(url, "tile"),
+                  label: "Tile",
+                },
+                {
+                  action: () => setWallpaper(url, "center"),
+                  label: "Center",
+                },
+              ],
+            }),
+      });
+    }
+
+    if (openWithFiltered.length > 0) {
+      menuItems.unshift({
+        label: "Open with",
+        menu: [
+          ...openWithFiltered.map((id): MenuItem => {
+            const { icon, title: label } = processDirectory[id] || {};
+            const action = (): void => {
+              openFile(id, icon);
+            };
+
+            return { action, icon, label };
+          }),
+          MENU_SEPERATOR,
+          {
+            action: () => open("OpenWith", { url }),
+            label: "Choose another app",
+          },
+        ],
+        primary: !pid,
+      });
+    }
+
+    if (pid) {
+      const { icon: pidIcon } = processDirectory[pid] || {};
+
+      if (
+        isShortcut &&
+        url &&
+        url !== "/" &&
+        !url.startsWith("http:") &&
+        !url.startsWith("https:")
+      ) {
+        const isFolder = urlExtension === "" || urlExtension === ".zip";
+
+        menuItems.unshift({
+          action: () => open("FileExplorer", { url: dirname(url) }, ""),
+          label: `Open ${isFolder ? "folder" : "file"} location`,
+        });
+      }
+
+      if (
+        fileManagerId &&
+        pid === "FileExplorer" &&
+        !MOUNTABLE_EXTENSIONS.has(urlExtension)
+      ) {
+        menuItems.unshift({
+          action: () => {
+            openFile(pid, pidIcon);
+          },
+          label: "Open in new window",
+        });
+      }
+
+      menuItems.unshift({
+        action: () => {
+          if (
+            pid === "FileExplorer" &&
+            fileManagerId &&
+            !MOUNTABLE_EXTENSIONS.has(urlExtension)
+          ) {
+            changeUrl(fileManagerId, url);
+          } else {
+            openFile(pid, pidIcon);
+          }
+        },
+        icon: pidIcon,
+        label: VIDEO_FILE_EXTENSIONS.has(urlExtension) ? "Play" : "Open",
+        primary: true,
+      });
+    }
+
+    const items =
+      menuItems[0] === MENU_SEPERATOR ? menuItems.slice(1) : menuItems;
+
+    readAnt?.(items);
+
+    return items;
+  });
+
+  return {
+    onContextMenuCapture: (event?: React.MouseEvent | React.TouchEvent) => {
+      if (!isFocusedEntry) {
+        blurEntry();
+        focusEntry(baseName);
+      }
+      onContextMenuCapture(event);
+    },
+    ...contextMenuHandlers,
+  };
+};
+
+export default useFileContextMenu;

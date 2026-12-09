@@ -1,0 +1,25 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Autonomi Browser: a page with its lines of text and, over its corner, a network cell with three linked nodes -->
+<path d="M5.5 3.6C5.5 2.72 6.22 2 7.1 2H18.6L25.5 8.9V27.4C25.5 28.28 24.78 29 23.9 29H7.1C6.22 29 5.5 28.28 5.5 27.4V3.6Z" fill="url(#page)" stroke="#B9B1C6" stroke-width=".6"/>
+<path d="M18.6 2V7.3C18.6 8.18 19.32 8.9 20.2 8.9H25.5L18.6 2Z" fill="#C9C1D6"/>
+<rect x="8.6" y="6" width="7.4" height="2.2" rx="1.1" fill="#6E6480"/>
+<rect x="8.6" y="11.2" width="13" height="1.7" rx=".85" fill="#998EA4"/>
+<rect x="8.6" y="14.6" width="10.6" height="1.7" rx=".85" fill="#998EA4"/>
+<rect x="8.6" y="18" width="6.4" height="1.7" rx=".85" fill="#998EA4"/>
+<rect x="8.6" y="21.4" width="5" height="1.7" rx=".85" fill="#998EA4"/>
+<path d="M23 16.2L29 19.65V26.55L23 30L17 26.55V19.65L23 16.2Z" fill="url(#cell)" stroke="url(#cell)" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M23 19.7L20.3 25.1M23 19.7L25.7 25.1M20.3 25.1H25.7" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" stroke-opacity=".9"/>
+<circle cx="23" cy="19.7" r="1.4" fill="#FFFFFF"/>
+<circle cx="20.3" cy="25.1" r="1.4" fill="#FFFFFF"/>
+<circle cx="25.7" cy="25.1" r="1.4" fill="#FFFFFF"/>
+<defs>
+<linearGradient id="page" x1="15.5" y1="2" x2="15.5" y2="29" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFFFFF"/>
+<stop offset="1" stop-color="#DDD6E8"/>
+</linearGradient>
+<linearGradient id="cell" x1="18" y1="16" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2FB7C9"/>
+<stop offset="1" stop-color="#1B3F9A"/>
+</linearGradient>
+</defs>
+</svg>

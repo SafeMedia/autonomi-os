@@ -1,0 +1,23 @@
+{
+  "sdk": 1,
+  "id": "cube-racer",
+  "name": "Cube Racer",
+  "version": "1.0.0",
+  "publisher": "Autonomi OS",
+  "entry": "index.html",
+  "icon": "icon.webp",
+  "permissions": [
+    {
+      "key": "audio",
+      "reason": "Plays its music and its sounds."
+    },
+    {
+      "key": "storage",
+      "reason": "Keeps your best run on this computer."
+    }
+  ],
+  "window": {
+    "defaultSize": { "width": 800, "height": 600 },
+    "singleton": true
+  }
+}

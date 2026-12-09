@@ -1,0 +1,13 @@
+services:
+  autonomi-os:
+    build: .
+    image: autonomi-os-helper
+    container_name: autonomi-os
+    ports:
+      - "127.0.0.1:27156:27156"
+    volumes:
+      - autonomi-os-data:/data
+    restart: unless-stopped
+
+volumes:
+  autonomi-os-data:

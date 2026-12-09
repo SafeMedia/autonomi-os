@@ -1,0 +1,231 @@
+{
+  "date": "2026-11-04",
+  "note": "Autonomi's documentation and agent skill as fetched by yarn ant:docs (scripts/antDocs.js), each file as it came but for its remote pictures, which are replaced by their text ([picture: …]) or left out, so that nothing of Ant's loads from the web, a file so changed beginning with a line that says so; the sites' licences are their source repositories' (licences/), and beside a licence not stated, includedBy names the project's decision to include the text all the same; indexed for Ant by scripts/antDocsIndex.js.",
+  "sources": [
+    {
+      "licence": "Apache-2.0 OR MIT",
+      "name": "docs.autonomi.com",
+      "repositories": [
+        {
+          "commit": "08fb45cf7e81a9e1dcdcecbb0d51b6175f859237",
+          "covers": [
+            "autonomi-docs-2.md",
+            "autonomi-docs.md"
+          ],
+          "licence": "Apache-2.0 OR MIT",
+          "licenceFiles": [
+            "licences/autonomi-learn-docs/LICENSE-APACHE",
+            "licences/autonomi-learn-docs/LICENSE-MIT"
+          ],
+          "name": "github.com/WithAutonomi/autonomi-learn-docs"
+        },
+        {
+          "commit": "3c4cec24828a04c7470f1865fd636784c8dfe2e2",
+          "covers": [
+            "autonomi-docs-2.md",
+            "autonomi-docs.md"
+          ],
+          "licence": "Apache-2.0 OR MIT",
+          "licenceFiles": [
+            "licences/autonomi-developer-docs/LICENSE-APACHE",
+            "licences/autonomi-developer-docs/LICENSE-MIT"
+          ],
+          "name": "github.com/WithAutonomi/autonomi-developer-docs"
+        },
+        {
+          "commit": "6610e1e2e6303615dc7c267b4edac2469c0c747c",
+          "covers": [
+            "autonomi-docs-pages.md"
+          ],
+          "licence": "Apache-2.0 OR MIT",
+          "licenceFiles": [
+            "licences/autonomi-llm-docs/LICENSE-APACHE",
+            "licences/autonomi-llm-docs/LICENSE-MIT"
+          ],
+          "name": "github.com/WithAutonomi/autonomi-llm-docs"
+        }
+      ],
+      "urls": [
+        "https://docs.autonomi.com/llms-full.txt",
+        "https://docs.autonomi.com/llms.txt"
+      ]
+    },
+    {
+      "includedBy": "project decision 2026-11-10",
+      "licence": "Not stated by the site",
+      "name": "developers.autonomi.com",
+      "repositories": [],
+      "urls": [
+        "https://developers.autonomi.com/llms.txt",
+        "https://developers.autonomi.com/facts.json"
+      ]
+    },
+    {
+      "commit": "66531e09ada45db1513f5f02b8d0db95e0fa22f8",
+      "licence": "MIT OR Apache-2.0",
+      "licenceFiles": [
+        "skill/LICENSE-APACHE",
+        "skill/LICENSE-MIT"
+      ],
+      "name": "github.com/WithAutonomi/skills"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 9420,
+      "includedBy": "project decision 2026-11-10",
+      "licence": "Not stated by the site",
+      "path": "autonomi-developers.md",
+      "sha256": "9d8be97191b802bdd4a5d87fc45d8af0e70abb6debc7eb68df95e1717dc2f941",
+      "source": "developers.autonomi.com",
+      "title": "Autonomi for developers",
+      "url": "https://developers.autonomi.com/llms.txt"
+    },
+    {
+      "bytes": 525580,
+      "licence": "Apache-2.0 OR MIT",
+      "path": "autonomi-docs-2.md",
+      "sha256": "5b359d4cbf9535c3533346ab920b7b1a3f4ce088adab4588e1f937fc1cf71425",
+      "source": "docs.autonomi.com",
+      "title": "Autonomi documentation",
+      "url": "https://docs.autonomi.com/llms-full.txt/1"
+    },
+    {
+      "bytes": 16821,
+      "licence": "Apache-2.0 OR MIT",
+      "path": "autonomi-docs-pages.md",
+      "sha256": "797e652f55a9534e55de239873f459c38584882f9e0ff706760c50c5681660e6",
+      "source": "docs.autonomi.com",
+      "title": "Autonomi documentation: pages",
+      "url": "https://docs.autonomi.com/llms.txt"
+    },
+    {
+      "bytes": 214767,
+      "fetched": {
+        "bytes": 249174,
+        "sha256": "2f66bbd3449ccbf85105467ba42927a8d36e34392c17b1d217aefef32eca1f6a"
+      },
+      "licence": "Apache-2.0 OR MIT",
+      "path": "autonomi-docs.md",
+      "pictures": 130,
+      "sha256": "d048be350214991f67f1d909d8947aa6ace2fbdef045b12f7ae072a6164be02b",
+      "source": "docs.autonomi.com",
+      "title": "Autonomi documentation",
+      "url": "https://docs.autonomi.com/llms-full.txt"
+    },
+    {
+      "bytes": 18082,
+      "includedBy": "project decision 2026-11-10",
+      "licence": "Not stated by the site",
+      "path": "autonomi-facts.json",
+      "sha256": "ca1a9de63fa68e62716125af33d483a339ae8eecfb6d81ed64c6080367a092d3",
+      "source": "developers.autonomi.com",
+      "title": "Autonomi facts",
+      "url": "https://developers.autonomi.com/facts.json"
+    },
+    {
+      "bytes": 10296,
+      "licence": "Apache-2.0 OR MIT",
+      "path": "licences/autonomi-developer-docs/LICENSE-APACHE",
+      "sha256": "8c0fd76443d7e4489483ff718b2ac8b7b8c3c87dd9517384f01cafa3e12ca425",
+      "source": "github.com/WithAutonomi/autonomi-developer-docs",
+      "url": "https://raw.githubusercontent.com/WithAutonomi/autonomi-developer-docs/3c4cec24828a04c7470f1865fd636784c8dfe2e2/LICENSE-APACHE"
+    },
+    {
+      "bytes": 1084,
+      "licence": "Apache-2.0 OR MIT",
+      "path": "licences/autonomi-developer-docs/LICENSE-MIT",
+      "sha256": "cd141e547d29a393ca06323746e9ae6852bbdc054df0c4eb3d4caf61060c0a12",
+      "source": "github.com/WithAutonomi/autonomi-developer-docs",
+      "url": "https://raw.githubusercontent.com/WithAutonomi/autonomi-developer-docs/3c4cec24828a04c7470f1865fd636784c8dfe2e2/LICENSE-MIT"
+    },
+    {
+      "bytes": 10296,
+      "licence": "Apache-2.0 OR MIT",
+      "path": "licences/autonomi-learn-docs/LICENSE-APACHE",
+      "sha256": "8c0fd76443d7e4489483ff718b2ac8b7b8c3c87dd9517384f01cafa3e12ca425",
+      "source": "github.com/WithAutonomi/autonomi-learn-docs",
+      "url": "https://raw.githubusercontent.com/WithAutonomi/autonomi-learn-docs/08fb45cf7e81a9e1dcdcecbb0d51b6175f859237/LICENSE-APACHE"
+    },
+    {
+      "bytes": 1084,
+      "licence": "Apache-2.0 OR MIT",
+      "path": "licences/autonomi-learn-docs/LICENSE-MIT",
+      "sha256": "cd141e547d29a393ca06323746e9ae6852bbdc054df0c4eb3d4caf61060c0a12",
+      "source": "github.com/WithAutonomi/autonomi-learn-docs",
+      "url": "https://raw.githubusercontent.com/WithAutonomi/autonomi-learn-docs/08fb45cf7e81a9e1dcdcecbb0d51b6175f859237/LICENSE-MIT"
+    },
+    {
+      "bytes": 10296,
+      "licence": "Apache-2.0 OR MIT",
+      "path": "licences/autonomi-llm-docs/LICENSE-APACHE",
+      "sha256": "8c0fd76443d7e4489483ff718b2ac8b7b8c3c87dd9517384f01cafa3e12ca425",
+      "source": "github.com/WithAutonomi/autonomi-llm-docs",
+      "url": "https://raw.githubusercontent.com/WithAutonomi/autonomi-llm-docs/6610e1e2e6303615dc7c267b4edac2469c0c747c/LICENSE-APACHE"
+    },
+    {
+      "bytes": 1084,
+      "licence": "Apache-2.0 OR MIT",
+      "path": "licences/autonomi-llm-docs/LICENSE-MIT",
+      "sha256": "cd141e547d29a393ca06323746e9ae6852bbdc054df0c4eb3d4caf61060c0a12",
+      "source": "github.com/WithAutonomi/autonomi-llm-docs",
+      "url": "https://raw.githubusercontent.com/WithAutonomi/autonomi-llm-docs/6610e1e2e6303615dc7c267b4edac2469c0c747c/LICENSE-MIT"
+    },
+    {
+      "bytes": 11357,
+      "licence": "MIT OR Apache-2.0",
+      "path": "skill/LICENSE-APACHE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "source": "github.com/WithAutonomi/skills",
+      "url": "https://raw.githubusercontent.com/WithAutonomi/skills/66531e09ada45db1513f5f02b8d0db95e0fa22f8/LICENSE-APACHE"
+    },
+    {
+      "bytes": 1061,
+      "licence": "MIT OR Apache-2.0",
+      "path": "skill/LICENSE-MIT",
+      "sha256": "ffe1e60b5011dc10cfaf40d9d2a2654e6ffa58a6c75cd912108a69840f663841",
+      "source": "github.com/WithAutonomi/skills",
+      "url": "https://raw.githubusercontent.com/WithAutonomi/skills/66531e09ada45db1513f5f02b8d0db95e0fa22f8/LICENSE-MIT"
+    },
+    {
+      "bytes": 30599,
+      "licence": "MIT OR Apache-2.0",
+      "path": "skill/SKILL.md",
+      "sha256": "25e2ab8759e1effe5174514c4ee2e35e0d41963a378fb85879b9e837eb2d3f3b",
+      "source": "github.com/WithAutonomi/skills",
+      "url": "https://raw.githubusercontent.com/WithAutonomi/skills/66531e09ada45db1513f5f02b8d0db95e0fa22f8/skills/autonomi/SKILL.md"
+    },
+    {
+      "bytes": 5899,
+      "licence": "MIT OR Apache-2.0",
+      "path": "skill/references/build-on-autonomi.md",
+      "sha256": "25404e9742ec9acb92c7bda2de667bfc6546ae63ba46c53c785ab1b57a5049c1",
+      "source": "github.com/WithAutonomi/skills",
+      "url": "https://raw.githubusercontent.com/WithAutonomi/skills/66531e09ada45db1513f5f02b8d0db95e0fa22f8/skills/autonomi/references/build-on-autonomi.md"
+    },
+    {
+      "bytes": 13340,
+      "licence": "MIT OR Apache-2.0",
+      "path": "skill/references/install-and-verify.md",
+      "sha256": "bc0baafa655e08bc9e7d228924d95201aba46c67f1c6bcb8782bda3f242394b7",
+      "source": "github.com/WithAutonomi/skills",
+      "url": "https://raw.githubusercontent.com/WithAutonomi/skills/66531e09ada45db1513f5f02b8d0db95e0fa22f8/skills/autonomi/references/install-and-verify.md"
+    },
+    {
+      "bytes": 7930,
+      "licence": "MIT OR Apache-2.0",
+      "path": "skill/references/run-nodes.md",
+      "sha256": "b14658139fb5a44177b01c8bfde1340549c879edfc7773f977ccb3f0d0da57f5",
+      "source": "github.com/WithAutonomi/skills",
+      "url": "https://raw.githubusercontent.com/WithAutonomi/skills/66531e09ada45db1513f5f02b8d0db95e0fa22f8/skills/autonomi/references/run-nodes.md"
+    },
+    {
+      "bytes": 13160,
+      "licence": "MIT OR Apache-2.0",
+      "path": "skill/references/wallet-and-tokens.md",
+      "sha256": "09ee3cd913d5b3e18326cad15bc56d582c1125bdcf86955a22f958b3b32b5935",
+      "source": "github.com/WithAutonomi/skills",
+      "url": "https://raw.githubusercontent.com/WithAutonomi/skills/66531e09ada45db1513f5f02b8d0db95e0fa22f8/skills/autonomi/references/wallet-and-tokens.md"
+    }
+  ]
+}

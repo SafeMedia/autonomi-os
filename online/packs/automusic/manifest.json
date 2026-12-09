@@ -1,0 +1,62 @@
+{
+  "sdk": 1,
+  "id": "automusic",
+  "name": "AutoMusic",
+  "version": "1.0.6",
+  "publisher": "Autonomi OS",
+  "entry": "index.html",
+  "icon": "icon.webp",
+  "permissions": [
+    {
+      "key": "autonomi.read",
+      "reason": "Plays music stored on the Autonomi network, and loads the covers it shows."
+    },
+    {
+      "key": "autonomi.upload",
+      "reason": "Uploads songs and shared catalogs you choose; you confirm each payment in the OS."
+    },
+    {
+      "key": "files",
+      "reason": "Opens the catalog, songs and pictures you choose, and saves the catalogs you make or copy."
+    },
+    {
+      "key": "files.folder",
+      "reason": "Keeps your catalog and local music in a folder you choose (Music is suggested).",
+      "suggested": "/Users/Public/Music"
+    },
+    {
+      "key": "files.types",
+      "types": [".json"],
+      "reason": "Opens AutoMusic catalogs (.json files) from the File Explorer."
+    },
+    {
+      "key": "storage",
+      "quota": 134217728,
+      "reason": "Keeps your settings, play history and cover cache, and a copy of your catalog before each change."
+    },
+    {
+      "key": "links",
+      "reason": "Opens a song or a shared catalog in the Autonomi Browser."
+    },
+    {
+      "key": "downloads",
+      "reason": "Saves a song to Downloads when you ask for a copy."
+    },
+    {
+      "key": "clipboard.write",
+      "reason": "Copies addresses and share links."
+    },
+    {
+      "key": "fullscreen",
+      "reason": "Fills the screen with Now Playing when you ask (F)."
+    },
+    {
+      "key": "dialogs",
+      "reason": "Asks before deleting a playlist or clearing your history."
+    }
+  ],
+  "window": {
+    "defaultSize": { "width": 1100, "height": 720 },
+    "singleton": true
+  }
+}

@@ -1,0 +1,88 @@
+import { getFormattedSize, getMimeType, loadFiles } from "utils/functions";
+
+describe("gets mime type", () => {
+  it("xml", () => {
+    expect(getMimeType("sitemap.xml")).toBe("application/xml");
+  });
+});
+
+describe("gets formatted size", () => {
+  const formattedSizeCases: [number, string][] = [
+    [0, "0 bytes"],
+    [1, "1 byte"],
+    [2, "2 bytes"],
+    [1023, "1023 bytes"],
+    [1024, "1.00 KB"],
+    [1034, "1.00 KB"],
+    [1035, "1.01 KB"],
+    [3957, "3.86 KB"],
+    [238770, "233 KB"],
+    [1048081, "0.99 MB"],
+    [9968640, "9.50 MB"],
+    [16777216, "16.0 MB"],
+    [45266957, "43.1 MB"],
+  ];
+
+  it.each(formattedSizeCases)("given %p render %p", (size, result) =>
+    expect(getFormattedSize(size)).toBe(result)
+  );
+});
+
+const mockOnLoadEventListener = (
+  type: string,
+  listener: EventListenerOrEventListenerObject
+): void => {
+  if (type === "load" && typeof listener === "function") {
+    listener({} as Event);
+  }
+};
+
+describe("a script asked for twice while it loads", () => {
+  it("is loaded once, both asks resolved when it has loaded", async () => {
+    const url = "/Example/Path/shared.js";
+    const settled: string[] = [];
+    const first = loadFiles([url]).then(() => settled.push("first"));
+    const second = loadFiles([url]).then(() => settled.push("second"));
+    const scripts = [...document.head.querySelectorAll("script")].filter(
+      (script) => script.src.includes(encodeURI(url))
+    );
+
+    expect(scripts).toHaveLength(1);
+    expect(settled).toStrictEqual([]);
+
+    scripts[0].dispatchEvent(new Event("load"));
+    await Promise.all([first, second]);
+
+    expect(settled).toStrictEqual(["first", "second"]);
+  });
+});
+
+describe("loads scripts & styles", () => {
+  const scriptsStylesCases: string[][][] = [
+    [["/Example/Path/script.js", "/Example/Path/style.css"]],
+  ];
+
+  beforeAll(() => {
+    HTMLLinkElement.prototype.addEventListener = mockOnLoadEventListener;
+    HTMLScriptElement.prototype.addEventListener = mockOnLoadEventListener;
+  });
+
+  it.each(scriptsStylesCases)(
+    "load js files as <script /> & css files as <link />",
+    async (urls) => {
+      await loadFiles(urls);
+
+      urls.forEach((url) =>
+        expect(
+          [...document.head.childNodes].some((childNode) => {
+            const childUrl =
+              (childNode as HTMLLinkElement)?.href ||
+              (childNode as HTMLScriptElement)?.src;
+
+            return childUrl?.includes(encodeURI(url));
+          })
+        ).toBeTruthy()
+      );
+    }
+  );
+});

@@ -1,0 +1,2659 @@
+{
+  "software": [
+    {
+      "id": "frameworks",
+      "title": "Frameworks",
+      "blocks": [
+        {
+          "type": "item",
+          "name": "Next.js",
+          "href": "https://github.com/vercel/next.js"
+        },
+        {
+          "type": "item",
+          "name": "TypeScript",
+          "href": "https://github.com/microsoft/TypeScript"
+        },
+        {
+          "type": "item",
+          "name": "React",
+          "href": "https://github.com/facebook/react"
+        },
+        {
+          "type": "item",
+          "name": "styled-components",
+          "href": "https://github.com/styled-components/styled-components"
+        }
+      ]
+    },
+    {
+      "id": "core-libraries",
+      "title": "Core libraries",
+      "blocks": [
+        {
+          "type": "item",
+          "name": "Autonomi Browser SDK",
+          "href": "https://github.com/WithAutonomi/ant-browser-sdk",
+          "note": [
+            " (MIT OR Apache-2.0); ",
+            {
+              "code": "autonomi-stream-sw.js"
+            },
+            ", which streams videos from the Autonomi network, is its media service worker, copied unchanged"
+          ]
+        },
+        {
+          "type": "item",
+          "name": "BrowserFS",
+          "href": "https://github.com/jvilk/BrowserFS"
+        },
+        {
+          "type": "item",
+          "name": "Framer Motion",
+          "href": "https://github.com/framer/motion"
+        },
+        {
+          "type": "item",
+          "name": "react-rnd",
+          "href": "https://github.com/bokuweb/react-rnd"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "Tools",
+      "blocks": [
+        {
+          "type": "item",
+          "name": "Jest",
+          "href": "https://github.com/facebook/jest"
+        },
+        {
+          "type": "item",
+          "name": "Playwright",
+          "href": "https://github.com/microsoft/playwright"
+        },
+        {
+          "type": "item",
+          "name": "ESLint",
+          "href": "https://github.com/eslint/eslint"
+        },
+        {
+          "type": "item",
+          "name": "Stylelint",
+          "href": "https://github.com/stylelint/stylelint"
+        },
+        {
+          "type": "item",
+          "name": "Prettier",
+          "href": "https://github.com/prettier/prettier"
+        },
+        {
+          "type": "item",
+          "name": "Husky",
+          "href": "https://github.com/typicode/husky"
+        }
+      ]
+    },
+    {
+      "id": "system-libraries",
+      "title": "System libraries",
+      "blocks": [
+        {
+          "type": "item",
+          "name": "7z-wasm",
+          "href": "https://github.com/use-strict/7z-wasm"
+        },
+        {
+          "type": "item",
+          "name": "ani-cursor",
+          "href": "https://github.com/captbaritone/webamp/tree/master/packages/ani-cursor"
+        },
+        {
+          "type": "item",
+          "name": "Burn-My-Windows",
+          "href": "https://github.com/Schneegans/Burn-My-Windows"
+        },
+        {
+          "type": "item",
+          "name": "Coastal Landscape",
+          "href": "https://www.shadertoy.com/view/fstyD4"
+        },
+        {
+          "type": "item",
+          "name": "codecbox.js",
+          "href": "https://github.com/duanyao/codecbox.js"
+        },
+        {
+          "type": "item",
+          "name": "decode-ico",
+          "href": "https://github.com/LinusU/decode-ico"
+        },
+        {
+          "type": "item",
+          "name": "exif-js",
+          "href": "https://github.com/exif-js/exif-js"
+        },
+        {
+          "type": "item",
+          "name": "fflate",
+          "href": "https://github.com/101arrowz/fflate"
+        },
+        {
+          "type": "item",
+          "name": "FFmpeg",
+          "href": "https://github.com/ffmpegwasm/ffmpeg.wasm"
+        },
+        {
+          "type": "item",
+          "name": "file-type",
+          "href": "https://github.com/sindresorhus/file-type"
+        },
+        {
+          "type": "item",
+          "name": "fix-webm-duration",
+          "href": "https://github.com/yusitnikov/fix-webm-duration"
+        },
+        {
+          "type": "item",
+          "name": "Fluent Emoji",
+          "href": "https://github.com/microsoft/fluentui-emoji",
+          "note": [
+            " (system icons)"
+          ]
+        },
+        {
+          "type": "item",
+          "name": "gif.js",
+          "href": "https://github.com/jnordberg/gif.js"
+        },
+        {
+          "type": "item",
+          "name": "Hexells",
+          "href": "https://github.com/znah/hexells"
+        },
+        {
+          "type": "item",
+          "name": "html-to-image",
+          "href": "https://github.com/bubkoo/html-to-image"
+        },
+        {
+          "type": "item",
+          "name": "idb",
+          "href": "https://github.com/jakearchibald/idb"
+        },
+        {
+          "type": "item",
+          "name": "ImageMagick",
+          "href": "https://github.com/KnicKnic/WASM-ImageMagick"
+        },
+        {
+          "type": "item",
+          "name": "ini",
+          "href": "https://github.com/npm/ini"
+        },
+        {
+          "type": "item",
+          "name": "isomorphic-git",
+          "href": "https://github.com/isomorphic-git/isomorphic-git"
+        },
+        {
+          "type": "item",
+          "name": "jxl.js",
+          "href": "https://github.com/niutech/jxl.js"
+        },
+        {
+          "type": "item",
+          "name": "libheif-js",
+          "href": "https://github.com/catdad-experiments/libheif-js"
+        },
+        {
+          "type": "item",
+          "name": "Lunr",
+          "href": "https://github.com/olivernn/lunr.js"
+        },
+        {
+          "type": "item",
+          "name": "Matrix",
+          "href": "https://github.com/Rezmason/matrix",
+          "note": [
+            " (MIT); its letter atlas (",
+            {
+              "code": "System/Matrix/assets/matrixcode_msdf.png"
+            },
+            ") is built by ",
+            {
+              "code": "scripts/buildMatrixAtlas.js"
+            },
+            " in the source code from outlines of ",
+            {
+              "text": "Noto Sans JP",
+              "href": "https://github.com/notofonts/noto-cjk"
+            },
+            " Bold, under the SIL Open Font License 1.1 (its text, the outline subset and its notes are in ",
+            {
+              "code": "textures/matrix/"
+            },
+            " in the source code)"
+          ]
+        },
+        {
+          "type": "item",
+          "name": "mediainfo.js",
+          "href": "https://github.com/buzz/mediainfo.js"
+        },
+        {
+          "type": "item",
+          "name": "multiformats",
+          "href": "https://github.com/multiformats/multiformats"
+        },
+        {
+          "type": "item",
+          "name": "music-metadata-browser",
+          "href": "https://github.com/Borewit/music-metadata-browser"
+        },
+        {
+          "type": "item",
+          "name": "Panzoom",
+          "href": "https://github.com/timmywil/panzoom"
+        },
+        {
+          "type": "item",
+          "name": "Pipes",
+          "href": "https://github.com/1j01/pipes"
+        },
+        {
+          "type": "item",
+          "name": "playlist-parser",
+          "href": "https://github.com/nickdesaulniers/javascript-playlist-parser"
+        },
+        {
+          "type": "item",
+          "name": "QOI Decoder",
+          "href": "https://gist.github.com/nicolaslegland/f0577cb49b1e56b729a2c0fc0aa151ba"
+        },
+        {
+          "type": "item",
+          "name": "Spiral Galaxy Renderer",
+          "href": "https://beltoforion.de/en/spiral_galaxy_renderer/",
+          "note": [
+            " (density wave model inspiration)"
+          ]
+        },
+        {
+          "type": "item",
+          "name": "resedit",
+          "href": "https://github.com/jet2jet/resedit-js"
+        },
+        {
+          "type": "item",
+          "name": "rtf.js",
+          "href": "https://github.com/tbluemel/rtf.js"
+        },
+        {
+          "type": "item",
+          "name": "SheetJS",
+          "href": "https://github.com/SheetJS/sheetjs"
+        },
+        {
+          "type": "item",
+          "name": "sql.js",
+          "href": "https://github.com/sql-js/sql.js",
+          "note": [
+            " (MIT): SQLite compiled to WebAssembly, for Ant's index of your files on this device (",
+            {
+              "code": "System/sql.js/sql-wasm.wasm"
+            },
+            ", copied unchanged from the package)"
+          ]
+        },
+        {
+          "type": "item",
+          "name": "UAParser.js",
+          "href": "https://github.com/faisalman/ua-parser-js"
+        },
+        {
+          "type": "item",
+          "name": "UTIF.js",
+          "href": "https://github.com/photopea/UTIF.js"
+        },
+        {
+          "type": "item",
+          "name": "Vanta.js",
+          "href": "https://github.com/tengbao/vanta"
+        },
+        {
+          "type": "item",
+          "name": "Wasmer",
+          "href": "https://github.com/wasmerio/wasmer"
+        },
+        {
+          "type": "item",
+          "name": "Web Stable Diffusion",
+          "href": "https://github.com/mlc-ai/web-stable-diffusion"
+        },
+        {
+          "type": "item",
+          "name": "WebLLM",
+          "href": "https://github.com/mlc-ai/web-llm"
+        }
+      ]
+    },
+    {
+      "id": "app-libraries",
+      "title": "App libraries",
+      "blocks": [
+        {
+          "type": "item",
+          "name": "Boxedwine",
+          "href": "https://github.com/danoon2/Boxedwine"
+        },
+        {
+          "type": "item",
+          "name": "chess.js",
+          "href": "https://github.com/jhlywa/chess.js"
+        },
+        {
+          "type": "item",
+          "name": "chessboard2",
+          "href": "https://chessboardjs.com/v2/"
+        },
+        {
+          "type": "item",
+          "name": "ClassiCube",
+          "href": "https://github.com/UnknownShadow200/ClassiCube"
+        },
+        {
+          "type": "item",
+          "name": "DX-Ball",
+          "href": "https://habr.com/en/post/147339/"
+        },
+        {
+          "type": "item",
+          "name": "emulatorjs",
+          "href": "https://github.com/ethanaobrien/emulatorjs"
+        },
+        {
+          "type": "item",
+          "name": "Eruda",
+          "href": "https://github.com/liriliri/eruda"
+        },
+        {
+          "type": "item",
+          "name": "js-dos",
+          "href": "https://github.com/caiiiycuk/js-dos"
+        },
+        {
+          "type": "item",
+          "name": "jspaint",
+          "href": "https://github.com/1j01/jspaint"
+        },
+        {
+          "type": "item",
+          "name": "Kiwi IRC",
+          "href": "https://github.com/kiwiirc/kiwiirc"
+        },
+        {
+          "type": "item",
+          "name": "Marked",
+          "href": "https://github.com/markedjs/marked",
+          "children": [
+            {
+              "name": "DOMPurify",
+              "href": "https://github.com/cure53/DOMPurify"
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "Monaco Editor",
+          "href": "https://github.com/microsoft/monaco-editor"
+        },
+        {
+          "type": "item",
+          "name": "opentype.js",
+          "href": "https://github.com/opentypejs/opentype.js"
+        },
+        {
+          "type": "item",
+          "name": "PDF.js",
+          "href": "https://github.com/mozilla/pdf.js"
+        },
+        {
+          "type": "item",
+          "name": "Print.js",
+          "href": "https://github.com/crabbly/print.js"
+        },
+        {
+          "type": "item",
+          "name": "Pyodide",
+          "href": "https://github.com/pyodide/pyodide"
+        },
+        {
+          "type": "item",
+          "name": "quickjs-emscripten",
+          "href": "https://github.com/justjake/quickjs-emscripten"
+        },
+        {
+          "type": "item",
+          "name": "Ruffle",
+          "href": "https://github.com/ruffle-rs/ruffle"
+        },
+        {
+          "type": "item",
+          "name": "stockfish.js",
+          "href": "https://github.com/nmrugg/stockfish.js"
+        },
+        {
+          "type": "item",
+          "name": "t-rex-runner",
+          "href": "https://github.com/wayou/t-rex-runner"
+        },
+        {
+          "type": "item",
+          "name": "TIC-80",
+          "href": "https://tic80.com/"
+        },
+        {
+          "type": "item",
+          "name": "TinyMCE",
+          "href": "https://github.com/tinymce/tinymce"
+        },
+        {
+          "type": "item",
+          "name": "Video.js",
+          "href": "https://github.com/videojs/video.js"
+        },
+        {
+          "type": "item",
+          "name": "Vim.js",
+          "href": "https://github.com/coolwanglu/vim.js"
+        },
+        {
+          "type": "item",
+          "name": "Virtual x86",
+          "href": "https://github.com/copy/v86",
+          "note": [
+            " (BSD 2-Clause License); the Linux image it boots is v86's own, made with ",
+            {
+              "text": "Buildroot",
+              "href": "https://buildroot.org"
+            },
+            " 2020.05 from Linux 5.6.15, BusyBox, uClibc-ng and other programs under the GPL, the LGPL and other licenses. The OS ships no copy of it: Virtual x86 downloads it from the Autonomi network (address 59511d75442d3824b8f6fe6cdbdf49c94b67b6e8f1bbe1488d02e244526e3786) the first time it boots. ",
+            {
+              "code": "System/linux.bin.SOURCE.txt"
+            },
+            " says where its source is, and ",
+            {
+              "code": "System/linux.bin.LICENSES.txt"
+            },
+            " holds the license texts"
+          ]
+        },
+        {
+          "type": "item",
+          "name": "KolibriOS",
+          "href": "https://kolibrios.org/",
+          "note": [
+            " (GPL-2.0; some of its programs LGPL, BSD or public domain): the first system of Virtual x86's Open systems catalog, the project's English nightly build 0.7.7.0+9261-g8d5545ae of November 17, 2026, a 1.44 MB floppy image, byte for byte. The OS ships no copy of it: Virtual x86 downloads it from the Autonomi network (address 56a569c4bc2a29640795e604ab52c993cd471a19a81af0588cb5b21f620c789a) the first time it boots. ",
+            {
+              "code": "System/kolibrios.SOURCE.txt"
+            },
+            " says where its source is, and ",
+            {
+              "code": "System/kolibrios.LICENSES.txt"
+            },
+            " holds the license texts"
+          ]
+        },
+        {
+          "type": "item",
+          "name": "Web eSheep",
+          "href": "https://github.com/Adrianotiger/web-esheep",
+          "note": [
+            " (GPL-3.0); the pets are our own sheep (drawn for this project by ",
+            {
+              "code": "scripts/buildSheep.js"
+            },
+            ", MIT), Neko (sprites by Kenji Gotoh, 1989, free to use) and Pingus (from the game ",
+            {
+              "text": "Pingus",
+              "href": "https://github.com/Pingus/pingus"
+            },
+            ", GPL-3.0 or later); see ",
+            {
+              "code": "Program Files/eSheep/LICENSE.txt"
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "Webamp",
+          "href": "https://github.com/captbaritone/webamp",
+          "note": [
+            " (MIT License, Jordan Eldredge); the skin built into our copy of it is not Winamp's: it was drawn for Autonomi OS by ",
+            {
+              "code": "scripts/buildWebampSkin.js"
+            },
+            " in the source code and is released under the MIT License like the project's code"
+          ],
+          "children": [
+            {
+              "name": "Butterchurn",
+              "href": "https://github.com/jberg/butterchurn"
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "Xterm.js",
+          "href": "https://github.com/xtermjs/xterm.js"
+        }
+      ]
+    },
+    {
+      "id": "icons",
+      "title": "Icons",
+      "blocks": [
+        {
+          "type": "item",
+          "text": [
+            "The system icons in ",
+            {
+              "code": "System/Icons"
+            },
+            " (folders, files, views and the icons of the App Store, Browser, BoxedWine, Chess, EmulatorJS, Monaco Editor, Stable Diffusion, TinyMCE, Video Player and Webamp, plus the music, game, chess and WebAssembly file types) are built from ",
+            {
+              "text": "Fluent Emoji",
+              "href": "https://github.com/microsoft/fluentui-emoji"
+            },
+            " by Microsoft, under the MIT License (its text is in ",
+            {
+              "code": "icons/fluent/LICENSE"
+            },
+            " in the source code), and from pictures drawn for Autonomi OS (",
+            {
+              "code": "icons/custom/"
+            },
+            "), released under the MIT License like the project's code. ",
+            {
+              "code": "icons/README.md"
+            },
+            " in the source code says what each icon is made from."
+          ]
+        },
+        {
+          "type": "item",
+          "text": [
+            "The browser tab icon (",
+            {
+              "code": "favicon.ico"
+            },
+            ") is the Autonomi OS mark, drawn for this project (",
+            {
+              "code": "icons/custom/favicon.svg"
+            },
+            "), MIT License."
+          ]
+        },
+        {
+          "type": "item",
+          "text": [
+            "The remaining icons in ",
+            {
+              "code": "System/Icons"
+            },
+            " are the logos of the open-source projects the apps are built on (listed above), shown to name them, and the icon of DX-Ball, which is that game's own picture and goes with its pack."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sounds",
+      "title": "Sounds",
+      "blocks": [
+        {
+          "type": "item",
+          "text": [
+            "Paint's message box chord (",
+            {
+              "code": "chord.wav"
+            },
+            ") was made for Autonomi OS from sine waves by ",
+            {
+              "code": "scripts/generateSounds.js"
+            },
+            " in its source code. It is released under the MIT License, like the project's code."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "app-packs",
+      "title": "App packs",
+      "blocks": [
+        {
+          "type": "item",
+          "text": [
+            "Paint's tool, option, message box and help pictures are built by ",
+            {
+              "code": "scripts/buildPaintAssets.js"
+            },
+            " in the source code from ",
+            {
+              "text": "Lucide",
+              "href": "https://lucide.dev"
+            },
+            " icons (ISC License; the ones that came from ",
+            {
+              "text": "Feather",
+              "href": "https://feathericons.com"
+            },
+            " are MIT) and from ",
+            {
+              "text": "Fluent Emoji",
+              "href": "https://github.com/microsoft/fluentui-emoji"
+            },
+            " (MIT License), and its help pages were written for Autonomi OS. The pack's ",
+            {
+              "code": "THIRD_PARTY_NOTICES.txt"
+            },
+            " carries the licence texts."
+          ]
+        },
+        {
+          "type": "item",
+          "text": [
+            "ClassiCube's textures and its player skin are drawn by ",
+            {
+              "code": "scripts/makeClassiCubeTextures.js"
+            },
+            " in the source code from 23 block tiles of Kenney's ",
+            {
+              "text": "Voxel Pack",
+              "href": "https://kenney.nl/assets/voxel-pack"
+            },
+            " (CC0), the ASCII glyphs of ",
+            {
+              "text": "font8x8",
+              "href": "https://github.com/dhepper/font8x8"
+            },
+            " by Daniel Hepper (public domain) and pictures of its own (MIT License). The pack's ",
+            {
+              "code": "THIRD_PARTY_NOTICES.txt"
+            },
+            " carries the texts."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ant-s-knowledge",
+      "title": "Ant's knowledge",
+      "blocks": [
+        {
+          "type": "para",
+          "text": [
+            "Ant, the OS's helper, answers from a copy of Autonomi's own texts, kept in ",
+            {
+              "code": "System/Ant/docs/"
+            },
+            " as they came but for their pictures from other web hosts, which are replaced by their alt text so that nothing of Ant's loads from the web, with the date it was taken and, for each file, the address it came from and its SHA-256 (",
+            {
+              "code": "SNAPSHOT.json"
+            },
+            "; ",
+            {
+              "code": "yarn ant:docs"
+            },
+            " in the source code takes it again):"
+          ]
+        },
+        {
+          "type": "item",
+          "text": [
+            "The ",
+            {
+              "text": "Autonomi documentation",
+              "href": "https://docs.autonomi.com"
+            },
+            ", as the site gives it to language models (",
+            {
+              "code": "llms-full.txt"
+            },
+            " and its pages' list, ",
+            {
+              "code": "llms.txt"
+            },
+            "), © 2026 The Autonomi Foundation S/A, under Apache-2.0 OR MIT: the site states no licence, its source repositories ",
+            {
+              "text": "autonomi-learn-docs",
+              "href": "https://github.com/WithAutonomi/autonomi-learn-docs"
+            },
+            ", ",
+            {
+              "text": "autonomi-developer-docs",
+              "href": "https://github.com/WithAutonomi/autonomi-developer-docs"
+            },
+            " and ",
+            {
+              "text": "autonomi-llm-docs",
+              "href": "https://github.com/WithAutonomi/autonomi-llm-docs"
+            },
+            " do. Their licence texts are in ",
+            {
+              "code": "System/Ant/docs/licences/"
+            },
+            ". The one file changed, ",
+            {
+              "code": "autonomi-docs.md"
+            },
+            " (its pictures taken out), says so in its first line."
+          ]
+        },
+        {
+          "type": "item",
+          "name": "Autonomi for developers",
+          "href": "https://developers.autonomi.com",
+          "note": [
+            " (",
+            {
+              "code": "llms.txt"
+            },
+            ", ",
+            {
+              "code": "facts.json"
+            },
+            "). The site states no licence, and no repository of WithAutonomi names it as its home; the text is its authors'. It is included by the project's decision of 2026-11-10 and treated as the open-source texts are; ",
+            {
+              "code": "SNAPSHOT.json"
+            },
+            " says so beside its licence (",
+            {
+              "code": "includedBy"
+            },
+            ")."
+          ]
+        },
+        {
+          "type": "item",
+          "text": [
+            "The ",
+            {
+              "text": "Autonomi skill",
+              "href": "https://github.com/WithAutonomi/skills"
+            },
+            " for AI agents, by Autonomi (MIT OR Apache-2.0): ",
+            {
+              "code": "SKILL.md"
+            },
+            " and its references, with both licence texts beside them (",
+            {
+              "code": "System/Ant/docs/skill/"
+            },
+            ")."
+          ]
+        },
+        {
+          "type": "para",
+          "text": [
+            "The OS's own help for Ant (",
+            {
+              "code": "System/Ant/os-help.md"
+            },
+            ") was written for Autonomi OS from its own texts, under the MIT License like the project's code."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "title": "Services",
+      "blocks": [
+        {
+          "type": "item",
+          "name": "ntp.js",
+          "href": "http://www.ntpjs.org/"
+        },
+        {
+          "type": "item",
+          "name": "allOrigins",
+          "href": "https://allorigins.win/"
+        },
+        {
+          "type": "item",
+          "name": "Art Institute of Chicago",
+          "href": "https://www.artic.edu/open-access/public-api"
+        },
+        {
+          "type": "item",
+          "name": "Astronomy Picture of the Day",
+          "href": "https://apod.nasa.gov/apod/"
+        },
+        {
+          "type": "item",
+          "name": "Cloudflare DoH",
+          "href": "https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/make-api-requests/"
+        },
+        {
+          "type": "item",
+          "name": "Google DoH",
+          "href": "https://developers.google.com/speed/public-dns/docs/doh"
+        },
+        {
+          "type": "item",
+          "name": "isomorphic-git Cors Proxy",
+          "href": "https://github.com/isomorphic-git/cors-proxy"
+        },
+        {
+          "type": "item",
+          "name": "IPFS Public Gateways",
+          "href": "https://ipfs.github.io/public-gateway-checker/"
+        },
+        {
+          "type": "item",
+          "name": "MMoA",
+          "href": "https://metmuseum.github.io/"
+        },
+        {
+          "type": "item",
+          "name": "The Old Net",
+          "href": "https://theoldnet.com/"
+        },
+        {
+          "type": "item",
+          "name": "Wayback Machine",
+          "href": "https://web.archive.org/"
+        },
+        {
+          "type": "item",
+          "name": "Wasmer Registry",
+          "href": "https://docs.wasmer.io/registry"
+        },
+        {
+          "type": "item",
+          "name": "Winamp Skin Museum",
+          "href": "https://skins.webamp.org/"
+        },
+        {
+          "type": "item",
+          "name": "Weather Report",
+          "href": "https://github.com/chubin/wttr.in"
+        }
+      ]
+    }
+  ],
+  "content": [
+    {
+      "id": "free-videos",
+      "title": "Free videos",
+      "app": "AutoTube",
+      "noun": "videos",
+      "items": [
+        {
+          "title": "Autonomi Network Optimization: The Decentralized CDN",
+          "note": "Published on the Autonomi network and listed on ants.tube."
+        },
+        {
+          "title": "Engineering the Permanent Library",
+          "note": "Published on the Autonomi network and listed on ants.tube."
+        },
+        {
+          "title": "Fixing the Decentralized Web: The Autonomi Blueprint",
+          "note": "Published on the Autonomi network and listed on ants.tube."
+        },
+        {
+          "title": "Krastova Gora: The Mountain That Refused to Die",
+          "note": "Published on the Autonomi network and listed on ants.tube."
+        },
+        {
+          "title": "LEGO (sample from try.autonomi.com)",
+          "note": "“Data That Encrypts Itself (with LEGO)”, one of the files featured on try.autonomi.com."
+        },
+        {
+          "title": "Night of the Living Dead (1968)",
+          "note": "George A. Romero's 1968 film, in the public domain in the United States: its first prints carried no copyright notice."
+        },
+        {
+          "title": "Oliver Twist (1933)",
+          "note": "The 1933 film of Dickens's novel (Monogram Pictures), believed to be in the public domain in the United States."
+        },
+        {
+          "title": "The Accidental Empire: How the UN Embargo Built the Bulgarian M…",
+          "note": "Published on the Autonomi network and listed on ants.tube."
+        },
+        {
+          "title": "The Daily Transition Protocol",
+          "note": "Published on the Autonomi network and listed on ants.tube."
+        },
+        {
+          "title": "The Lifecycle of a Serverless Stream",
+          "note": "Published on the Autonomi network and listed on ants.tube."
+        },
+        {
+          "title": "The Mafia's Training Grounds",
+          "note": "Published on the Autonomi network and listed on ants.tube."
+        },
+        {
+          "title": "The Nostradamus Effect: Why Chaos Needs Prophets",
+          "note": "Published on the Autonomi network and listed on ants.tube."
+        },
+        {
+          "title": "The Shadow State's Restructuring",
+          "note": "Published on the Autonomi network and listed on ants.tube."
+        },
+        {
+          "title": "The Trust Spectrum",
+          "note": "Published on the Autonomi network and listed on ants.tube."
+        }
+      ]
+    },
+    {
+      "id": "free-music",
+      "title": "Free music",
+      "app": "AutoMusic",
+      "noun": "songs",
+      "items": [
+        {
+          "title": "7 Ghosts I",
+          "href": "https://freemusicarchive.org/music/Nine_Inch_Nails/Ghosts_I-IV/7_Ghosts_I/",
+          "by": "Nine Inch Nails",
+          "album": "Ghosts I-IV",
+          "licence": "CC BY-NC-SA 3.0 US",
+          "licenceHref": "https://creativecommons.org/licenses/by-nc-sa/3.0/us/",
+          "credit": "\"7 Ghosts I\" by Nine Inch Nails, from Ghosts I-IV (2008) - https://www.nin.com/ - licensed under CC BY-NC-SA 3.0 US"
+        },
+        {
+          "title": "9 Ghosts I",
+          "href": "https://freemusicarchive.org/music/Nine_Inch_Nails/Ghosts_I-IV/9_Ghosts_I/",
+          "by": "Nine Inch Nails",
+          "album": "Ghosts I-IV",
+          "licence": "CC BY-NC-SA 3.0 US",
+          "licenceHref": "https://creativecommons.org/licenses/by-nc-sa/3.0/us/",
+          "credit": "\"9 Ghosts I\" by Nine Inch Nails, from Ghosts I-IV (2008) - https://www.nin.com/ - licensed under CC BY-NC-SA 3.0 US"
+        },
+        {
+          "title": "A Little Shade",
+          "href": "https://freemusicarchive.org/music/holiznacc0/lo-fi-and-chill/a-little-shade/",
+          "by": "HoliznaCC0",
+          "album": "Lo-fi And Chill",
+          "licence": "CC0 1.0",
+          "licenceHref": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "credit": "\"A Little Shade\" by HoliznaCC0 (CC0 1.0) - https://freemusicarchive.org/music/holiznacc0/"
+        },
+        {
+          "title": "A Night Of Dizzy Spells",
+          "href": "https://ericskiff.com/music/",
+          "by": "Eric Skiff",
+          "album": "Resistor Anthems",
+          "licence": "CC BY 4.0",
+          "licenceHref": "https://creativecommons.org/licenses/by/4.0/",
+          "credit": "Music: Eric Skiff - A Night Of Dizzy Spells - Resistor Anthems - Available at http://EricSkiff.com/music"
+        },
+        {
+          "title": "Air on the G String",
+          "href": "https://web.archive.org/web/20110722181357/http://www.usafband.af.mil/ensembles/BandEnsSongs.asp?ensemble=57",
+          "by": "Johann Sebastian Bach, played by The United States Air Force Band, Air Force Strings (cond. 1st Lt Keith H. Bland)",
+          "album": "Collage",
+          "licence": "Public domain (US government work)",
+          "licenceHref": "https://www.copyright.gov/title17/92chap1.html#105",
+          "credit": "The United States Air Force Band, Air Force Strings - public domain"
+        },
+        {
+          "title": "All The Fight Left",
+          "href": "https://freemusicarchive.org/music/holiznacc0/waves-of-nostalgia-2/all-the-fight-left/",
+          "by": "HoliznaCC0",
+          "album": "Waves Of Nostalgia 2",
+          "licence": "CC0 1.0",
+          "licenceHref": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "credit": "\"All The Fight Left\" by HoliznaCC0 (CC0 1.0) - https://freemusicarchive.org/music/holiznacc0/"
+        },
+        {
+          "title": "Around Dusk",
+          "href": "https://web.archive.org/web/20090218222652/http://kristinhersh.cashmusic.org/speedbath/",
+          "by": "Kristin Hersh",
+          "album": "Speedbath",
+          "licence": "CC BY-NC-SA 3.0",
+          "licenceHref": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+          "credit": "\"Around Dusk\" by Kristin Hersh, from Speedbath (CASH Music, 2008) - https://www.kristinhersh.com/ - licensed under CC BY-NC-SA 3.0"
+        },
+        {
+          "title": "Candlepower",
+          "href": "https://chriszabriskie.com/divider/",
+          "by": "Chris Zabriskie",
+          "album": "Divider",
+          "licence": "CC BY 4.0",
+          "licenceHref": "https://creativecommons.org/licenses/by/4.0/",
+          "credit": "\"Candlepower\" by Chris Zabriskie\nFrom the album Divider\nLicensed under Creative Commons Attribution 4.0\ncreativecommons.org/licenses/by/4.0/\nchriszabriskie.com"
+        },
+        {
+          "title": "Canon in D",
+          "href": "https://commons.wikimedia.org/wiki/File:Canon_(2004)_-_Strolling_Strings_-_United_States_Air_Force_Band.mp3",
+          "by": "Johann Pachelbel (arr. Maj (Ret.) Frank Hudson, USAF Band), played by The United States Air Force Band, Strolling Strings",
+          "album": "The Strolling Strings 50th Anniversary",
+          "licence": "Public domain (US government work)",
+          "licenceHref": "https://www.copyright.gov/title17/92chap1.html#105",
+          "credit": "The United States Air Force Band, Strolling Strings (arr. Frank Hudson) - public domain"
+        },
+        {
+          "title": "Carefree",
+          "href": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037",
+          "by": "Kevin MacLeod",
+          "album": "incompetech.com",
+          "licence": "CC BY 4.0",
+          "licenceHref": "https://creativecommons.org/licenses/by/4.0/",
+          "credit": "\"Carefree\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "title": "Cave Fight / Lament",
+          "href": "https://durian.blender.org/news/complete-score-available-for-download/",
+          "by": "Jan Morgenstern",
+          "album": "Sintel: Original Film Score",
+          "licence": "CC BY-NC-ND 3.0",
+          "licenceHref": "https://creativecommons.org/licenses/by-nc-nd/3.0/",
+          "credit": "\"Cave Fight / Lament\" by Jan Morgenstern, from Sintel: Original Film Score. (c) 2010 Jan Morgenstern, solo violin Kathi Kelsh. Licensed under CC BY-NC-ND 3.0 (https://creativecommons.org/licenses/by-nc-nd/3.0/). www.sintel.org - www.janmorgenstern.com"
+        },
+        {
+          "title": "Chibi Ninja",
+          "href": "https://ericskiff.com/music/",
+          "by": "Eric Skiff",
+          "album": "Resistor Anthems",
+          "licence": "CC BY 4.0",
+          "licenceHref": "https://creativecommons.org/licenses/by/4.0/",
+          "credit": "Music: Eric Skiff - Chibi Ninja - Resistor Anthems - Available at http://EricSkiff.com/music"
+        },
+        {
+          "title": "Code Monkey",
+          "href": "https://freemusicarchive.org/music/Jonathan_Coulton/JoCo_Looks_Back/Code_Monkey/",
+          "by": "Jonathan Coulton",
+          "album": "JoCo Looks Back",
+          "licence": "CC BY-NC 3.0",
+          "licenceHref": "https://creativecommons.org/licenses/by-nc/3.0/",
+          "credit": "\"Code Monkey\" by Jonathan Coulton - https://www.jonathancoulton.com/ - licensed under CC BY-NC 3.0"
+        },
+        {
+          "title": "Dancing With Lightning",
+          "href": "https://freemusicarchive.org/music/Kellee_Maize/The_5th_Element/01_Dancing_With_Lightning/",
+          "by": "Kellee Maize",
+          "album": "The 5th Element",
+          "licence": "CC BY 4.0",
+          "licenceHref": "https://creativecommons.org/licenses/by/4.0/",
+          "credit": "\"Dancing With Lightning\" by Kellee Maize - https://www.kelleemaize.com/ - licensed under CC BY 4.0"
+        },
+        {
+          "title": "Discipline",
+          "href": "https://freemusicarchive.org/music/Nine_Inch_Nails/The_Slip/Discipline/",
+          "by": "Nine Inch Nails",
+          "album": "The Slip",
+          "licence": "CC BY-NC-SA 3.0 US",
+          "licenceHref": "https://creativecommons.org/licenses/by-nc-sa/3.0/us/",
+          "credit": "\"Discipline\" by Nine Inch Nails, from The Slip (2008) - https://www.nin.com/ - licensed under CC BY-NC-SA 3.0 US"
+        },
+        {
+          "title": "Divider",
+          "href": "https://chriszabriskie.com/divider/",
+          "by": "Chris Zabriskie",
+          "album": "Divider",
+          "licence": "CC BY 4.0",
+          "licenceHref": "https://creativecommons.org/licenses/by/4.0/",
+          "credit": "\"Divider\" by Chris Zabriskie\nFrom the album Divider\nLicensed under Creative Commons Attribution 4.0\ncreativecommons.org/licenses/by/4.0/\nchriszabriskie.com"
+        },
+        {
+          "title": "End Title",
+          "href": "https://orange.blender.org/blog/complete-score-available-for-download/",
+          "by": "Jan Morgenstern",
+          "album": "Elephants Dream (Original Film Score)",
+          "licence": "CC BY-NC-ND 2.5",
+          "licenceHref": "https://creativecommons.org/licenses/by-nc-nd/2.5/",
+          "credit": "\"End Title\" by Jan Morgenstern, from the Elephants Dream original film score. (c) 2006 Jan Morgenstern, www.wavemage.com. Licensed under CC BY-NC-ND 2.5 (https://creativecommons.org/licenses/by-nc-nd/2.5/). www.elephantsdream.org"
+        },
+        {
+          "title": "Ending",
+          "href": "https://freemusicarchive.org/music/Komiku/Poupis_incredible_adventures_/Komiku_-_Poupis_incredible_adventures__-_70_Ending/",
+          "by": "Komiku",
+          "album": "Poupi's incredible adventures !",
+          "licence": "CC0 1.0",
+          "licenceHref": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "credit": "\"Ending\" by Komiku, from \"Poupi's incredible adventures !\" (CC0 1.0) - https://loyaltyfreakmusic.com/"
+        },
+        {
+          "title": "Gazing",
+          "href": "https://freemusicarchive.org/music/Andy_G_Cohen/prisma/gazing/",
+          "by": "Andy G. Cohen",
+          "album": "Prisma",
+          "licence": "CC BY 4.0",
+          "licenceHref": "https://creativecommons.org/licenses/by/4.0/",
+          "credit": "\"Gazing\" by Andy G. Cohen, released under a Creative Commons Attribution (CC-BY) license. (https://creativecommons.org/licenses/by/4.0/)"
+        },
+        {
+          "title": "Go to the Picnic",
+          "href": "https://freemusicarchive.org/music/Loyalty_Freak_Music/POSITIVE_ATTITUDE_/Loyalty_Freak_Music_-_POSITIVE_ATTITUDE__-_01_Go_to_the_Picnic/",
+          "by": "Loyalty Freak Music",
+          "album": "POSITIVE ATTITUDE !",
+          "licence": "CC0 1.0",
+          "licenceHref": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "credit": "\"Go to the Picnic\" by Loyalty Freak Music, from \"POSITIVE ATTITUDE !\" (CC0 1.0) - https://loyaltyfreakmusic.com/"
+        },
+        {
+          "title": "Goldberg Variations: Aria",
+          "href": "https://freemusicarchive.org/music/Kimiko_Ishizaka/The_Open_Goldberg_Variations/KIMIKO_ISHIZAKA_-_Goldberg_Variations_BWV_988_-_01_-_Aria__44k-24b/",
+          "by": "Johann Sebastian Bach, played by Kimiko Ishizaka (piano)",
+          "album": "The Open Goldberg Variations",
+          "licence": "CC0 1.0",
+          "licenceHref": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "credit": "Kimiko Ishizaka - The Open Goldberg Variations (opengoldbergvariations.org), CC0 1.0"
+        },
+        {
+          "title": "Goldberg Variations: Variation 16, Ouverture",
+          "href": "https://freemusicarchive.org/music/Kimiko_Ishizaka/The_Open_Goldberg_Variations/KIMIKO_ISHIZAKA_-_Goldberg_Variations_BWV_988_-_17_-_Variatio_16_a_1_Clav_Ouverture__44k-24b/",
+          "by": "Johann Sebastian Bach, played by Kimiko Ishizaka (piano)",
+          "album": "The Open Goldberg Variations",
+          "licence": "CC0 1.0",
+          "licenceHref": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "credit": "Kimiko Ishizaka - The Open Goldberg Variations, CC0 1.0"
+        },
+        {
+          "title": "Goldberg Variations: Variation 30, Quodlibet",
+          "href": "https://freemusicarchive.org/music/Kimiko_Ishizaka/The_Open_Goldberg_Variations/KIMIKO_ISHIZAKA_-_Goldberg_Variations_BWV_988_-_31_-_Variatio_30_a_1_Clav_Quodlibet__44k-24b/",
+          "by": "Johann Sebastian Bach, played by Kimiko Ishizaka (piano)",
+          "album": "The Open Goldberg Variations",
+          "licence": "CC0 1.0",
+          "licenceHref": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "credit": "Kimiko Ishizaka - The Open Goldberg Variations, CC0 1.0"
+        },
+        {
+          "title": "Hasta Abajo",
+          "href": "https://freemusicarchive.org/music/Kellee_Maize/Integration/Hasta_Abajo/",
+          "by": "Kellee Maize",
+          "album": "Integration",
+          "licence": "CC BY 3.0",
+          "licenceHref": "https://creativecommons.org/licenses/by/3.0/",
+          "credit": "\"Hasta Abajo\" by Kellee Maize - https://www.kelleemaize.com/ - licensed under CC BY 3.0"
+        },
+        {
+          "title": "Here Comes The Wave",
+          "href": "https://freemusicarchive.org/music/Silence_Is_Sexy/Modern_Antiques_Vol_1__2/Silence_is_Sexy_-_Modern_Antiques_Vol_1_-_04_Here_Comes_The_Wave/",
+          "by": "Silence Is Sexy",
+          "album": "Modern Antiques Vol. 1",
+          "licence": "CC BY-NC-SA 3.0",
+          "licenceHref": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+          "credit": "\"Here Comes The Wave\" by Silence Is Sexy - https://silenceissexy.bandcamp.com/ - licensed under CC BY-NC-SA 3.0"
+        },
+        {
+          "title": "Hot Pink, Distorted",
+          "href": "https://freemusicarchive.org/music/50_Foot_Wave/Free_Music/Hot_Pink_Distorted/",
+          "by": "50 Foot Wave",
+          "album": "Free Music",
+          "licence": "CC BY-NC-SA 3.0 US",
+          "licenceHref": "https://creativecommons.org/licenses/by-nc-sa/3.0/us/",
+          "credit": "\"Hot Pink, Distorted\" by 50 Foot Wave, from Free Music (Throwing Music, 2005) - https://www.kristinhersh.com/ - licensed under CC BY-NC-SA 3.0 US"
+        },
+        {
+          "title": "I Feel Fantastic",
+          "href": "https://freemusicarchive.org/music/Jonathan_Coulton/JoCo_Looks_Back/I_Feel_Fantastic/",
+          "by": "Jonathan Coulton",
+          "album": "JoCo Looks Back",
+          "licence": "CC BY-NC 3.0",
+          "licenceHref": "https://creativecommons.org/licenses/by-nc/3.0/",
+          "credit": "\"I Feel Fantastic\" by Jonathan Coulton - https://www.jonathancoulton.com/ - licensed under CC BY-NC 3.0"
+        },
+        {
+          "title": "Impromptu in G-flat major, D. 899 No. 3",
+          "href": "https://commons.wikimedia.org/wiki/File:Schubert_Gb_Impromptu_Mark_Gasser_(Live).ogg",
+          "by": "Franz Schubert, played by Mark Gasser (piano), live",
+          "album": "Impromptu in G-flat major, D. 899 No. 3",
+          "licence": "CC BY-SA 3.0",
+          "licenceHref": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Schubert: Impromptu in G-flat major, D. 899 No. 3 - Mark Gasser (piano), live 2009; CC BY-SA 3.0"
+        },
+        {
+          "title": "It's Your Birthday!",
+          "href": "https://freemusicarchive.org/music/Monk_Turner__Fascinoma/The_New_Birthday_Song_Contest/Its_Your_Birthday_1839/",
+          "by": "Monk Turner + Fascinoma",
+          "album": "The New Birthday Song Contest",
+          "licence": "CC BY 3.0",
+          "licenceHref": "https://creativecommons.org/licenses/by/3.0/",
+          "credit": "\"It's Your Birthday!\" by Monk Turner + Fascinoma - https://freemusicarchive.org/music/Monk_Turner__Fascinoma/ - licensed under CC BY 3.0"
+        },
+        {
+          "title": "Let It In",
+          "href": "https://www.joshwoodward.com/song/LetItIn",
+          "by": "Josh Woodward",
+          "album": "Ashes",
+          "licence": "CC BY 4.0",
+          "licenceHref": "https://creativecommons.org/licenses/by/4.0/",
+          "credit": "Music - \"Let It In\" by Josh Woodward. Free download: https://www.joshwoodward.com/ (CC BY 4.0)"
+        },
+        {
+          "title": "Let's Start at the Beginning",
+          "href": "https://freemusicarchive.org/music/lee-rosevere/music-for-podcasts-playful/lets-start-at-the-beginning/",
+          "by": "Lee Rosevere",
+          "album": "Music For Podcasts - Playful",
+          "licence": "CC BY 4.0",
+          "licenceHref": "https://creativecommons.org/licenses/by/4.0/",
+          "credit": "\"Let's Start at the Beginning\" by Lee Rosevere, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) - https://freemusicarchive.org/music/lee-rosevere/"
+        },
+        {
+          "title": "Lights in the Sky",
+          "href": "https://freemusicarchive.org/music/Nine_Inch_Nails/The_Slip/Lights_in_the_Sky/",
+          "by": "Nine Inch Nails",
+          "album": "The Slip",
+          "licence": "CC BY-NC-SA 3.0 US",
+          "licenceHref": "https://creativecommons.org/licenses/by-nc-sa/3.0/us/",
+          "credit": "\"Lights in the Sky\" by Nine Inch Nails, from The Slip (2008) - https://www.nin.com/ - licensed under CC BY-NC-SA 3.0 US"
+        },
+        {
+          "title": "Local Forecast - Elevator",
+          "href": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300012",
+          "by": "Kevin MacLeod",
+          "album": "incompetech.com",
+          "licence": "CC BY 4.0",
+          "licenceHref": "https://creativecommons.org/licenses/by/4.0/",
+          "credit": "\"Local Forecast - Elevator\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "title": "Mississippi Kite",
+          "href": "https://web.archive.org/web/20090218222652/http://kristinhersh.cashmusic.org/speedbath/",
+          "by": "Kristin Hersh",
+          "album": "Speedbath",
+          "licence": "CC BY-NC-SA 3.0",
+          "licenceHref": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+          "credit": "\"Mississippi Kite\" by Kristin Hersh, from Speedbath (CASH Music, 2008) - https://www.kristinhersh.com/ - licensed under CC BY-NC-SA 3.0"
+        },
+        {
+          "title": "Monkeys Spinning Monkeys",
+          "href": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400011",
+          "by": "Kevin MacLeod",
+          "album": "incompetech.com",
+          "licence": "CC BY 4.0",
+          "licenceHref": "https://creativecommons.org/licenses/by/4.0/",
+          "credit": "\"Monkeys Spinning Monkeys\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "title": "Nowhere To Be, Nothing To Do",
+          "href": "https://freemusicarchive.org/music/holiznacc0/city-slacker/nowhere-to-be-nothing-to-do/",
+          "by": "HoliznaCC0",
+          "album": "City Slacker",
+          "licence": "CC0 1.0",
+          "licenceHref": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "credit": "\"Nowhere To Be, Nothing To Do\" by HoliznaCC0 (CC0 1.0) - https://freemusicarchive.org/music/holiznacc0/"
+        },
+        {
+          "title": "Peer Gynt: In the Hall of the Mountain King",
+          "href": "https://archive.org/details/musopen-dvd",
+          "by": "Edvard Grieg, played by Czech National Symphony Orchestra (Musopen)",
+          "album": "Musopen Kickstarter Project",
+          "licence": "Public domain (Public Domain Mark 1.0)",
+          "licenceHref": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "credit": "Czech National Symphony Orchestra - Musopen Kickstarter Project (musopen.org), public domain"
+        },
+        {
+          "title": "Peer Gynt: Morning Mood",
+          "href": "https://archive.org/details/musopen-dvd",
+          "by": "Edvard Grieg, played by Czech National Symphony Orchestra (Musopen)",
+          "album": "Musopen Kickstarter Project",
+          "licence": "Public domain (Public Domain Mark 1.0)",
+          "licenceHref": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "credit": "Czech National Symphony Orchestra - Musopen Kickstarter Project (musopen.org), public domain"
+        },
+        {
+          "title": "Prelude Op. 28 No. 15, \"Raindrop\"",
+          "href": "https://archive.org/details/musopen-chopin",
+          "by": "Frédéric Chopin, played by Musopen (pianist not credited in the release)",
+          "album": "The Complete Chopin Collection",
+          "licence": "CC0 1.0",
+          "licenceHref": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "credit": "Musopen - Set Chopin Free (musopen.org), CC0 1.0"
+        },
+        {
+          "title": "Re: Your Brains",
+          "href": "https://freemusicarchive.org/music/Jonathan_Coulton/JoCo_Looks_Back/Re_Your_Brains/",
+          "by": "Jonathan Coulton",
+          "album": "JoCo Looks Back",
+          "licence": "CC BY-NC 3.0",
+          "licenceHref": "https://creativecommons.org/licenses/by-nc/3.0/",
+          "credit": "\"Re: Your Brains\" by Jonathan Coulton - https://www.jonathancoulton.com/ - licensed under CC BY-NC 3.0"
+        },
+        {
+          "title": "Requiem for a Fish",
+          "href": "https://freemusicarchive.org/music/The_Freak_Fandango_Orchestra/Tales_Of_A_Dead_Fish/Requiem_for_a_Fish_1403/",
+          "by": "The Freak Fandango Orchestra",
+          "album": "Tales of a Dead Fish",
+          "licence": "CC BY-SA 3.0",
+          "licenceHref": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "\"Requiem for a Fish\" by The Freak Fandango Orchestra - https://freakfandango.bandcamp.com/ - licensed under CC BY-SA 3.0"
+        },
+        {
+          "title": "Semper Fidelis",
+          "href": "https://www.marineband.marines.mil/Audio-Resources/The-Complete-Marches-of-John-Philip-Sousa/Semper-Fidelis-March/",
+          "by": "John Philip Sousa, played by \"The President's Own\" United States Marine Band (Lt. Col. Jason K. Fettig)",
+          "album": "The Complete Marches of John Philip Sousa, Vol. 2",
+          "licence": "Public domain (US government work)",
+          "licenceHref": "https://www.copyright.gov/title17/92chap1.html#105",
+          "credit": "\"The President's Own\" United States Marine Band, Lt. Col. Jason K. Fettig - public domain"
+        },
+        {
+          "title": "She Dreams in Blue",
+          "href": "https://www.joshwoodward.com/song/SheDreamsinBlue",
+          "by": "Josh Woodward",
+          "album": "Not Quite Connected",
+          "licence": "CC BY 4.0",
+          "licenceHref": "https://creativecommons.org/licenses/by/4.0/",
+          "credit": "Music - \"She Dreams in Blue\" by Josh Woodward. Free download: https://www.joshwoodward.com/ (CC BY 4.0)"
+        },
+        {
+          "title": "String Quartet \"American\": III. Molto vivace",
+          "href": "https://archive.org/details/musopen-dvd",
+          "by": "Antonín Dvořák, played by Musopen String Quartet",
+          "album": "Musopen Kickstarter Project",
+          "licence": "Public domain (Public Domain Mark 1.0)",
+          "licenceHref": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "credit": "Musopen String Quartet - Musopen Kickstarter Project (musopen.org), public domain"
+        },
+        {
+          "title": "Swansong",
+          "href": "https://www.joshwoodward.com/song/Swansong",
+          "by": "Josh Woodward",
+          "album": "Breadcrumbs",
+          "licence": "CC BY 4.0",
+          "licenceHref": "https://creativecommons.org/licenses/by/4.0/",
+          "credit": "Music - \"Swansong\" by Josh Woodward. Free download: https://www.joshwoodward.com/ (CC BY 4.0)"
+        },
+        {
+          "title": "Symphony No. 6 \"Pathétique\": II. Allegro con grazia",
+          "href": "https://archive.org/details/musopen-dvd",
+          "by": "Pyotr Ilyich Tchaikovsky, played by Czech National Symphony Orchestra (Musopen)",
+          "album": "Musopen Kickstarter Project",
+          "licence": "Public domain (Public Domain Mark 1.0)",
+          "licenceHref": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "credit": "Czech National Symphony Orchestra - Musopen Kickstarter Project (musopen.org), public domain"
+        },
+        {
+          "title": "The Four Seasons, Spring: I. Allegro",
+          "href": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_1_Spring_mvt_1_Allegro_-_John_Harrison_violin.oga",
+          "by": "Antonio Vivaldi, played by John Harrison (violin), Wichita State University Chamber Players, Robert Turizziani (conductor)",
+          "album": "Vivaldi: The Four Seasons",
+          "licence": "CC BY-SA 1.0 (or any later version)",
+          "licenceHref": "https://creativecommons.org/licenses/by-sa/1.0/",
+          "credit": "Vivaldi, Spring I. Allegro - John Harrison (violin), Wichita State University Chamber Players, Robert Turizziani (conductor); licensed CC BY-SA 1.0 or later (JohnHarrisonViolin.com)"
+        },
+        {
+          "title": "The Marriage of Figaro: Overture",
+          "href": "https://archive.org/details/musopen-dvd",
+          "by": "Wolfgang Amadeus Mozart, played by Czech National Symphony Orchestra (Musopen)",
+          "album": "Musopen Kickstarter Project",
+          "licence": "Public domain (Public Domain Mark 1.0)",
+          "licenceHref": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "credit": "Czech National Symphony Orchestra - Musopen Kickstarter Project (musopen.org), public domain"
+        },
+        {
+          "title": "The Stars and Stripes Forever",
+          "href": "https://www.marineband.marines.mil/Audio-Resources/The-Complete-Marches-of-John-Philip-Sousa/The-Stars-and-Stripes-Forever-March/",
+          "by": "John Philip Sousa, played by \"The President's Own\" United States Marine Band (Lt. Col. Jason K. Fettig)",
+          "album": "The Complete Marches of John Philip Sousa, Vol. 3",
+          "licence": "Public domain (US government work)",
+          "licenceHref": "https://www.copyright.gov/title17/92chap1.html#105",
+          "credit": "\"The President's Own\" United States Marine Band, Lt. Col. Jason K. Fettig - public domain"
+        },
+        {
+          "title": "Thoughtful",
+          "href": "https://freemusicarchive.org/music/lee-rosevere/music-for-podcasts-serious/thoughtful-2/",
+          "by": "Lee Rosevere",
+          "album": "Music For Podcasts - Serious",
+          "licence": "CC BY 4.0",
+          "licenceHref": "https://creativecommons.org/licenses/by/4.0/",
+          "credit": "\"Thoughtful\" by Lee Rosevere, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) - https://freemusicarchive.org/music/lee-rosevere/"
+        },
+        {
+          "title": "Underclocked (underunderclocked mix)",
+          "href": "https://ericskiff.com/music/",
+          "by": "Eric Skiff",
+          "album": "Resistor Anthems",
+          "licence": "CC BY 4.0",
+          "licenceHref": "https://creativecommons.org/licenses/by/4.0/",
+          "credit": "Music: Eric Skiff - Underclocked (underunderclocked mix) - Resistor Anthems - Available at http://EricSkiff.com/music"
+        }
+      ]
+    },
+    {
+      "id": "open-flash",
+      "title": "Open Flash",
+      "app": "Flash Player",
+      "noun": "movies and games",
+      "items": [
+        {
+          "title": "((♪)) — Bound Ball Synthesizer",
+          "href": "https://keim.github.io/wonderfl/projects/20081219_%28%28%E2%99%AA%29%29/",
+          "by": "keim",
+          "licence": "MIT"
+        },
+        {
+          "title": "A House in California",
+          "href": "http://cardboardcomputer.com/games/a-house-in-california/",
+          "by": "Jake Elliott",
+          "licence": "MIT, with the author's note releasing the art and music"
+        },
+        {
+          "title": "Animations for Earthquake Terms and Concepts",
+          "href": "https://web.archive.org/web/2013/http://earthquake.usgs.gov/learn/animations/",
+          "by": "U.S. Geological Survey, Earthquake Hazards Program",
+          "licence": "Public domain"
+        },
+        {
+          "title": "Arena Shooting in 100 Lines",
+          "href": "https://keim.github.io/wonderfl/projects/20090209_Arena_Shooting_in_100_Lines/",
+          "by": "keim",
+          "licence": "MIT"
+        },
+        {
+          "title": "Bomber Planet",
+          "href": "https://adamatomic.com/bomberplanet/",
+          "by": "Adam 'Atomic' Saltsman",
+          "licence": "MIT"
+        },
+        {
+          "title": "Box2DFlashAS3 PhysTest 2.0.1",
+          "href": "https://box2dflash.sourceforge.net/",
+          "by": "Matthew Bush",
+          "licence": "zlib"
+        },
+        {
+          "title": "Closure",
+          "href": "https://www.glaielgames.com/playgame.php?id=51",
+          "by": "Tyler Glaiel",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Copying Is Not Theft: Copy Bunny progress bar",
+          "href": "https://archive.org/details/CopyingIsNotTheft.flaFiles",
+          "by": "Nina Paley",
+          "licence": "CC BY-SA 3.0"
+        },
+        {
+          "title": "Ending",
+          "href": "https://st33d.itch.io/ending",
+          "by": "Aaron Steed",
+          "licence": "GPL-2.0"
+        },
+        {
+          "title": "EZPlatformer",
+          "href": "https://flixel.org/EZPlatformer/",
+          "by": "Adam 'Atomic' Saltsman",
+          "licence": "MIT"
+        },
+        {
+          "title": "Flade car example",
+          "href": "https://web.archive.org/web/20110102192004/http://www.cove.org/flade/",
+          "by": "Alec Cove",
+          "licence": "GPL-2.0-or-later"
+        },
+        {
+          "title": "Flappybalt",
+          "href": "https://adamatomic.com/flappybalt/",
+          "by": "Adam 'Atomic' Saltsman",
+          "licence": "MIT"
+        },
+        {
+          "title": "FlxCollisions",
+          "href": "https://flixel.org/flxcollisions/",
+          "by": "Adam 'Atomic' Saltsman",
+          "licence": "MIT"
+        },
+        {
+          "title": "FlxInvaders",
+          "href": "https://flixel.org/flxinvaders/",
+          "by": "Adam 'Atomic' Saltsman",
+          "licence": "MIT"
+        },
+        {
+          "title": "FlxTeroids",
+          "href": "https://flixel.org/flxteroids/",
+          "by": "Adam 'Atomic' Saltsman",
+          "licence": "MIT"
+        },
+        {
+          "title": "Four Stroke Otto Engine Simulator",
+          "href": "https://archive.org/details/four-stroke-otto-engine-simulator",
+          "by": "Pablo Darde, Fernando Lang",
+          "licence": "CC BY-NC-ND 3.0"
+        },
+        {
+          "title": "Fracuum",
+          "href": "https://www.glaielgames.com/LD48/fracuum.html",
+          "by": "Tyler Glaiel",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "HYPE example: Swarm 04",
+          "href": "https://github.com/hype/HYPE_AS3/tree/master/examples/Flash/Swarm",
+          "by": "Branden Hall & Joshua Davis",
+          "licence": "BSD-3-Clause"
+        },
+        {
+          "title": "Iceway / SlipCity",
+          "href": "https://github.com/motion-twin/WebGamesArchives/tree/8b8e2f202e1fa8cdf1d96e4140dad0cba458054e/Arkadeo/games/iceway",
+          "by": "Motion Twin",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Krazy Kar",
+          "href": "https://www.glaielgames.com/playgame.php?id=35",
+          "by": "Tyler Glaiel",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Let's Play: Ancient Greek Punishment",
+          "href": "https://pippinbarr.com/lets-play-ancient-greek-punishment/info/",
+          "by": "Pippin Barr",
+          "licence": "CC BY-NC 3.0"
+        },
+        {
+          "title": "Lorenz Attractor",
+          "href": "https://faraday.physics.utoronto.ca/GeneralInterest/Harrison/Flash/Chaos/Lorenz/Lorenz.html",
+          "by": "David M. Harrison, Dept. of Physics, University of Toronto",
+          "licence": "CC BY-NC-SA 2.5"
+        },
+        {
+          "title": "Lunar Lander",
+          "href": "https://phet.colorado.edu/en/simulations/legacy/lunar-lander",
+          "by": "PhET Interactive Simulations, University of Colorado Boulder",
+          "licence": "CC BY 3.0 US (PhET's Java/Flash terms)"
+        },
+        {
+          "title": "Masses & Springs",
+          "href": "https://phet.colorado.edu/en/simulations/legacy/mass-spring-lab",
+          "by": "PhET Interactive Simulations, University of Colorado Boulder",
+          "licence": "CC BY 3.0 US (PhET's Java/Flash terms)"
+        },
+        {
+          "title": "Minesweeper",
+          "href": "http://www.joeyespo.com/minesweeper",
+          "by": "Joe Esposito",
+          "licence": "MIT"
+        },
+        {
+          "title": "My Solar System",
+          "href": "https://phet.colorado.edu/en/simulations/legacy/my-solar-system",
+          "by": "PhET Interactive Simulations, University of Colorado Boulder",
+          "licence": "CC BY 3.0 US (PhET's Java/Flash terms)"
+        },
+        {
+          "title": "Oiligarchy",
+          "href": "https://www.molleindustria.org/en/oiligarchy",
+          "by": "Molleindustria",
+          "licence": "CC BY-NC-SA 3.0"
+        },
+        {
+          "title": "Plinko Probability",
+          "href": "https://phet.colorado.edu/en/simulations/legacy/plinko-probability",
+          "by": "PhET Interactive Simulations, University of Colorado Boulder",
+          "licence": "CC BY 3.0 US (PhET's Java/Flash terms)"
+        },
+        {
+          "title": "Projectile Motion",
+          "href": "https://phet.colorado.edu/en/simulations/legacy/projectile-motion",
+          "by": "PhET Interactive Simulations, University of Colorado Boulder",
+          "licence": "CC BY 3.0 US (PhET's Java/Flash terms)"
+        },
+        {
+          "title": "Pursuing the Infinite",
+          "href": "http://web.archive.org/web/20200226005051/http://archive.globalgamejam.org:80/2012/pursuing-infinite",
+          "by": "Rob Meyer",
+          "licence": "CC BY-NC-SA 3.0"
+        },
+        {
+          "title": "Revenge",
+          "href": "https://github.com/yadurajiv/revenge",
+          "by": "Yadu Rajiv",
+          "licence": "zlib (code), CC BY-NC-SA 2.5 India (art and sound)"
+        },
+        {
+          "title": "Safety Instructions",
+          "href": "https://pippinbarr.com/safety-instructions/info/",
+          "by": "Pippin Barr",
+          "licence": "CC BY-NC 3.0"
+        },
+        {
+          "title": "Save Me",
+          "href": "https://github.com/chinchang/LD23",
+          "by": "Kushagra Gour",
+          "licence": "WTFPL v2"
+        },
+        {
+          "title": "shmups on LCD",
+          "href": "https://keim.github.io/wonderfl/projects/20090521_shmups_on_LCD/",
+          "by": "keim",
+          "licence": "MIT"
+        },
+        {
+          "title": "The Artist Is Present",
+          "href": "https://pippinbarr.com/the-artist-is-present/info/",
+          "by": "Pippin Barr",
+          "licence": "CC BY-NC 3.0"
+        },
+        {
+          "title": "The End of Us",
+          "href": "http://web.archive.org/web/20201127180824/http://archive.globalgamejam.org/2011/end-us",
+          "by": "Michael Molinari",
+          "licence": "CC BY-NC-SA 3.0"
+        },
+        {
+          "title": "The Free Culture Game",
+          "href": "https://www.molleindustria.org/en/freeculturegame",
+          "by": "Molleindustria",
+          "licence": "CC BY-NC-SA 3.0"
+        },
+        {
+          "title": "Three-body Gravitational Interaction",
+          "href": "https://faraday.physics.utoronto.ca/GeneralInterest/Harrison/Flash/",
+          "by": "David M. Harrison, Dept. of Physics, University of Toronto",
+          "licence": "CC BY-NC-SA 2.5"
+        },
+        {
+          "title": "To Build a Better Mousetrap",
+          "href": "https://www.molleindustria.org/to-build-a-better-mousetrap/",
+          "by": "Molleindustria",
+          "licence": "CC BY-NC-SA 3.0"
+        },
+        {
+          "title": "Transfer of Conjugative and Mobilizable Plasmids in Bacteria",
+          "href": "https://cwoer.ccbcmd.edu/science/microbiology/lecture/unit1/prostruct/conjugative%20plasmid_flash_old.html",
+          "by": "Gary E. Kaiser, Ph.D., Professor of Microbiology, The Community College of Baltimore County",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "Tuboflex",
+          "href": "https://www.molleindustria.org/en/tuboflex",
+          "by": "Molleindustria",
+          "licence": "CC BY-NC-SA 3.0"
+        },
+        {
+          "title": "Wave on a String",
+          "href": "https://phet.colorado.edu/en/simulations/legacy/wave-on-a-string",
+          "by": "PhET Interactive Simulations, University of Colorado Boulder",
+          "licence": "CC BY 3.0 US (PhET's Java/Flash terms)"
+        }
+      ]
+    },
+    {
+      "id": "homebrew-games",
+      "title": "Homebrew games",
+      "app": "Emulator",
+      "noun": "games",
+      "items": [
+        {
+          "title": "2048 2600",
+          "href": "https://github.com/chesterbr/2048-2600",
+          "by": "Carlos Duarte do Nascimento (chesterbr)",
+          "licence": "MIT"
+        },
+        {
+          "title": "2048-gb",
+          "href": "https://github.com/Sanqui/2048-gb",
+          "by": "Sanqui (Sanky); tiles by beware",
+          "licence": "zlib"
+        },
+        {
+          "title": "Adjustris",
+          "href": "https://github.com/tbsp/Adjustris/releases",
+          "by": "Dave VanEe (tbsp)",
+          "licence": "CC0-1.0"
+        },
+        {
+          "title": "Anguna: Warriors of Virtue",
+          "href": "https://pdroms.de/files/gameboyadvance/anguna-v0-95",
+          "by": "Nathan Tolbert (gauauu); art Chris Hildenbrand",
+          "licence": "freeware; may be distributed freely in binary form with its readme (the author's words)"
+        },
+        {
+          "title": "BeatBeast",
+          "href": "https://afska.itch.io/beat-beast",
+          "by": "Afska, LaChia, Synthenia",
+          "licence": "MIT (code and art), CC BY-NC 4.0 and CC BY-NC-SA 3.0 (music)"
+        },
+        {
+          "title": "BlindJump",
+          "href": "https://github.com/evanbowman/blind-jump-portable/releases",
+          "by": "Evan Bowman",
+          "licence": "GPL (the GBA build; most of the code MIT)"
+        },
+        {
+          "title": "Butano Fighter",
+          "href": "https://gvaliente.itch.io/butano-fighter",
+          "by": "GValiente",
+          "licence": "zlib (code), CC BY-NC-SA 4.0 (assets)"
+        },
+        {
+          "title": "Candy Kid",
+          "href": "https://www.smspower.org/Homebrew/CandyKid-SMS",
+          "by": "SteveProXNA (Steven Boland)",
+          "licence": "GPL-3.0"
+        },
+        {
+          "title": "Carazu",
+          "href": "https://hh.gbdev.io/game/carazu",
+          "by": "Martin Holtkamp",
+          "licence": "GPL-3.0-or-later"
+        },
+        {
+          "title": "Concentration Room",
+          "href": "https://pineight.com/nes/",
+          "by": "Damian Yerrick",
+          "licence": "GPL-3.0-or-later"
+        },
+        {
+          "title": "Crazy Racing for Sega 32X",
+          "href": "https://haroldo-ok.itch.io/crazy-racing-32x",
+          "by": "haroldo-ok (a port of Yuehao Wang's HTML5 game)",
+          "licence": "MIT"
+        },
+        {
+          "title": "Downfall",
+          "href": "https://www.reboot-games.com/rebootnews/downfall/",
+          "by": "Reboot",
+          "licence": "free of charge; may be redistributed, not sold (Reboot's terms)"
+        },
+        {
+          "title": "DSCube",
+          "href": "https://sebastianproost.itch.io/dscube",
+          "by": "Sebastian Proost",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Gem Hills",
+          "href": "https://kestrelworks.itch.io/gem-hills",
+          "by": "kestrelworks",
+          "licence": "free game, may be given away (the author's words); its components MIT, zlib, BSD and ISC"
+        },
+        {
+          "title": "Geometrix",
+          "href": "https://hh.gbdev.io/game/geometrix",
+          "by": "AntonioND",
+          "licence": "GPL-3.0"
+        },
+        {
+          "title": "HexGL for Sega 32X",
+          "href": "https://haroldo-ok.itch.io/hexgl-32x",
+          "by": "haroldo-ok",
+          "licence": "MIT"
+        },
+        {
+          "title": "Inheritors of the Oubliette",
+          "href": "https://mahoushoujomagicalmoestar.itch.io/inheritors-of-the-oubliette",
+          "by": "Mahou Shoujo ☆ Magical Moestar, one60hp",
+          "licence": "GPL-3.0"
+        },
+        {
+          "title": "Kumi-Daiko Beatoff 64",
+          "href": "https://zhamul.itch.io/kumi-daiko-beatoff-64",
+          "by": "Team Riistahillo (Samuli Jääskeläinen, Petteri Timonen, Pyry Takkunen, RufioV)",
+          "licence": "CC0-1.0"
+        },
+        {
+          "title": "Libbet and the Magic Floor",
+          "href": "https://github.com/pinobatch/libbet/releases",
+          "by": "Damian Yerrick (a port of Martin Korth's Magic Floor)",
+          "licence": "zlib"
+        },
+        {
+          "title": "Lunar Assault 64",
+          "href": "https://danbolt.itch.io/lunar-assault-64",
+          "by": "Daniel Savage (danbolt)",
+          "licence": "MPL-2.0 (code), CC BY 4.0 and CC BY-SA 4.0 (assets), CC BY 3.0 (music)"
+        },
+        {
+          "title": "Mega Cheril Perils",
+          "href": "https://www.mojontwins.com/juegos_mojonos/mega-cheril-perils/",
+          "by": "The Mojon Twins (na_th_an, Davidian, kendroock, anjuel)",
+          "licence": "CC BY-NC-SA (the Mojon Twins' licence)"
+        },
+        {
+          "title": "Miniplanets",
+          "href": "https://sik.itch.io/miniplanets",
+          "by": "Sik",
+          "licence": "zlib"
+        },
+        {
+          "title": "NESert Golfing",
+          "href": "https://rainwarrior.itch.io/nesert-golfing",
+          "by": "Brad Smith (rainwarrior)",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "NESert Golfing (SNES build)",
+          "href": "https://rainwarrior.itch.io/nesert-golfing",
+          "by": "Brad Smith (rainwarrior)",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "Old Towers",
+          "href": "https://retrosouls.itch.io/old-towers",
+          "by": "RetroSouls",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Petris",
+          "href": "https://bbbbbr.itch.io/petris",
+          "by": "bbbbbr",
+          "licence": "MIT"
+        },
+        {
+          "title": "Petris",
+          "href": "https://bbbbbr.itch.io/petris",
+          "by": "bbbbbr",
+          "licence": "MIT"
+        },
+        {
+          "title": "Pipes 2600",
+          "href": "https://github.com/albf/pipes-2600",
+          "by": "albf",
+          "licence": "MIT"
+        },
+        {
+          "title": "Plug 'N' Repair",
+          "href": "https://drludos.itch.io/plug-n-repair",
+          "by": "Dr. Ludos",
+          "licence": "MIT (code), CC BY (assets)"
+        },
+        {
+          "title": "Reversi DS",
+          "href": "https://www.gamebrew.org/wiki/Reversi_DS",
+          "by": "Darren Earl",
+          "licence": "GPL (gpl.txt in its source)"
+        },
+        {
+          "title": "Sub Mare Imperium: Derelict",
+          "href": "https://www.smspower.org/Homebrew/SubMareImperiumDerelict-SMS",
+          "by": "Daniel \"MontyOnTheRun\" Monteiro",
+          "licence": "GPL-3.0"
+        },
+        {
+          "title": "Super Tilt Bro.",
+          "href": "https://sgadrat.itch.io/super-tilt-bro",
+          "by": "Sylvain Gadrat (sgadrat)",
+          "licence": "WTFPL"
+        },
+        {
+          "title": "Thwaite",
+          "href": "https://github.com/pinobatch/thwaite-nes/releases",
+          "by": "Damian Yerrick (Pin Eight)",
+          "licence": "GPL-3.0"
+        },
+        {
+          "title": "Tobu Tobu Girl Deluxe",
+          "href": "https://tangramgames.itch.io/tobu-tobu-girl-deluxe",
+          "by": "Tangram Games",
+          "licence": "MIT (code), CC BY 4.0 (assets)"
+        },
+        {
+          "title": "Tongueman's Logic",
+          "href": "https://www.chrismcovell.com/TMLogic.html",
+          "by": "Chris Covell",
+          "licence": "freeware; may be copied freely, not sold (the author's words)"
+        },
+        {
+          "title": "Varooom 3D",
+          "href": "https://gvaliente.itch.io/varooom-3d",
+          "by": "GValiente, Kaappis, tempest",
+          "licence": "zlib (code), CC BY-NC-SA 4.0 (assets)"
+        },
+        {
+          "title": "Waternet",
+          "href": "https://joyrider3774.itch.io/waternet",
+          "by": "Willems Davy (joyrider3774)",
+          "licence": "MIT"
+        },
+        {
+          "title": "Waternet (Game Gear)",
+          "href": "https://joyrider3774.itch.io/waternet",
+          "by": "Willems Davy (joyrider3774)",
+          "licence": "MIT"
+        },
+        {
+          "title": "Wizard of the Board",
+          "href": "https://danbolt.itch.io/wizard-of-the-board",
+          "by": "Daniel Savage (danbolt)",
+          "licence": "MPL-2.0 (code), CC BY-SA 4.0 (assets)"
+        },
+        {
+          "title": "WolveSlayer (BlocksDS port)",
+          "href": "https://codeberg.org/SkyLyrac/wolveslayer/releases",
+          "by": "Firehazard Studio (Payk); the 2024 port by AntonioND",
+          "licence": "MIT"
+        },
+        {
+          "title": "Yastuna vol. 1: The Alchemy of Cubes",
+          "href": "https://fadest.itch.io/yastuna-the-alchemy-of-cubes",
+          "by": "Fadest (Yastuna Games)",
+          "licence": "freeware; may be distributed freely, the archive kept whole (the authors' words)"
+        },
+        {
+          "title": "Yastuna vol. 2: The Space Incident",
+          "href": "https://fadest.itch.io/yastuna-2-the-space-incident",
+          "by": "Fadest (Yastuna Games)",
+          "licence": "freeware; may be distributed freely, the archive kept whole (the authors' words)"
+        },
+        {
+          "title": "µCity",
+          "href": "https://codeberg.org/SkyLyrac/ucity/releases",
+          "by": "Antonio Niño Díaz (AntonioND, SkyLyrac)",
+          "licence": "GPL-3.0-or-later (code), CC BY-SA 4.0 (media)"
+        }
+      ]
+    },
+    {
+      "id": "open-source-programs",
+      "title": "Open-source programs",
+      "app": "BoxedWine",
+      "noun": "programs",
+      "items": [
+        {
+          "title": "7-Zip 9.20",
+          "href": "https://www.7-zip.org/a/7z920.exe",
+          "by": "Igor Pavlov",
+          "licence": "LGPL-2.1-or-later, with the unRAR restriction on the RAR decoder in 7z.dll"
+        },
+        {
+          "title": "AbiWord 2.4.6",
+          "href": "https://abisource.com",
+          "by": "AbiSource",
+          "licence": "GPL-2.0-or-later"
+        },
+        {
+          "title": "Angband 4.2.5",
+          "href": "https://github.com/angband/angband/releases/tag/4.2.5",
+          "by": "The Angband team",
+          "licence": "GPL-2.0 or the Angband licence (dual, program's choice); per the project's copying statement: Adam Bolt 16x16 tiles free for any purpose, David Gervais 32x32 tiles CC-BY-3.0, fonts GPL, Shockbolt 64x64 tiles restricted (removed), sounds CC-BY-NC-SA, Nomad 8x16 tiles not covered by any statement"
+        },
+        {
+          "title": "Chocolate Doom 2.3.0 with Freedoom 0.13.0",
+          "href": "https://www.chocolate-doom.org/downloads/2.3.0/",
+          "by": "Simon Howard; the Freedoom project",
+          "licence": "GPL-2.0-or-later (Chocolate Doom engine; COPYING.txt is the GPL v2 text, source headers say \"version 2 ... or (at your option) any later version\"); BSD-3-Clause (Freedoom data, \"Copyright 2001-2024 Contributors to the Freedoom project\")"
+        },
+        {
+          "title": "Frhed 1.6.0",
+          "href": "https://sourceforge.net/projects/frhed/files/1.%20Stable%20Releases/1.6.0/",
+          "by": "Raihan Kibria and the Frhed team",
+          "licence": "GPL-2.0 (GNU General Public License version 2, June 1991)"
+        },
+        {
+          "title": "gVim 7.4",
+          "href": "https://ftp.nluug.nl/pub/vim/pc/",
+          "by": "Bram Moolenaar",
+          "licence": "Vim licence (charityware; doc/uganda.txt)"
+        },
+        {
+          "title": "KeePass Classic 1.44",
+          "href": "https://sourceforge.net/projects/keepass/files/KeePass%201.x/1.44/",
+          "by": "Dominik Reichl",
+          "licence": "GPL-2.0-or-later"
+        },
+        {
+          "title": "LTris 1.2.8",
+          "href": "https://sourceforge.net/projects/lgames/files/ltris/",
+          "by": "Michael Speck (LGames)",
+          "licence": "GPL-2.0-or-later"
+        },
+        {
+          "title": "NetHack 3.4.3",
+          "href": "https://www.nethack.org/v343/ports/download-win.html",
+          "by": "The NetHack DevTeam",
+          "licence": "NetHack General Public License (NGPL), Copyright 1989 M. Stephenson, based on the Bison general public license"
+        },
+        {
+          "title": "NetSurf 3.6",
+          "href": "https://download.netsurf-browser.org/netsurf/releases/pre-built/windows/",
+          "by": "The NetSurf developers",
+          "licence": "GPL-2.0"
+        },
+        {
+          "title": "Notepad++ 7.5.9",
+          "href": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/tag/v7.5.9",
+          "by": "Don Ho",
+          "licence": "GPL-2.0-or-later"
+        },
+        {
+          "title": "Notepad2 4.2.25",
+          "href": "https://www.flos-freeware.ch/notepad2.html",
+          "by": "Florian Balmer",
+          "licence": "BSD-3-Clause"
+        },
+        {
+          "title": "OpenTTD 1.10.3 with OpenGFX 7.1",
+          "href": "https://cdn.openttd.org/openttd-releases/1.10.3/",
+          "by": "The OpenTTD team; OpenGFX team",
+          "licence": "GPL-2.0 (engine and OpenGFX)"
+        },
+        {
+          "title": "Simutrans 120.4.1 with pak64",
+          "href": "https://sourceforge.net/projects/simutrans/files/simutrans/120-4-1/",
+          "by": "The Simutrans team",
+          "licence": "Artistic License (engine); pak64: Artistic License 1.0 (Debian's copyright file for simutrans-pak64 120.4.1)"
+        },
+        {
+          "title": "SumatraPDF 3.1.2",
+          "href": "https://www.sumatrapdfreader.org/download-prev",
+          "by": "Krzysztof Kowalczyk",
+          "licence": "GPL v3 for most of src, BSD 2-clause for src/utils and src/mui, with AGPL v3 section 13 applying to the whole through the bundled MuPDF and jbig2dec; the program icon and the Fugue toolbar icons are CC BY 3.0"
+        },
+        {
+          "title": "Tux Paint 0.9.22",
+          "href": "https://sourceforge.net/projects/tuxpaint/files/tuxpaint/0.9.22/",
+          "by": "New Breed Software (Bill Kendrick)",
+          "licence": "GPL-2.0-or-later (program); art: see notes"
+        },
+        {
+          "title": "VirtualDub 1.10.4",
+          "href": "https://sourceforge.net/projects/virtualdub/files/virtualdub-win/1.10.4.35491/",
+          "by": "Avery Lee",
+          "licence": "GPL-2.0-or-later"
+        }
+      ]
+    },
+    {
+      "id": "open-library",
+      "title": "Open library",
+      "app": "PDF viewer",
+      "noun": "documents",
+      "items": [
+        {
+          "title": "A Course of Pure Mathematics, 3rd ed.",
+          "href": "https://www.gutenberg.org/ebooks/38769",
+          "by": "G. H. Hardy / PG eBook #38769",
+          "licence": "Public domain in the USA"
+        },
+        {
+          "title": "Adventures of Huckleberry Finn",
+          "href": "https://archive.org/details/adventureshuckle00twaiiala",
+          "by": "Mark Twain / Charles L. Webster",
+          "licence": "Public domain"
+        },
+        {
+          "title": "Algorithms",
+          "href": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+          "by": "Jeff Erickson / UIUC",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "Apollo 11 Mission Report (NASA SP-238)",
+          "href": "https://ntrs.nasa.gov/citations/19710015566",
+          "by": "NASA Manned Spacecraft Center, Mission Evaluation Team",
+          "licence": "US government work"
+        },
+        {
+          "title": "Are You Ready? An In-Depth Guide to Citizen Preparedness (P-2064)",
+          "href": "https://www.ready.gov/",
+          "by": "FEMA / Ready.gov",
+          "licence": "US government work, public domain"
+        },
+        {
+          "title": "Array programming with NumPy",
+          "href": "https://www.nature.com/articles/s41586-020-2649-2",
+          "by": "Charles R. Harris et al. / Nature 585, 357",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "Astronomy 2e",
+          "href": "https://openstax.org/details/books/astronomy-2e",
+          "by": "OpenStax (Rice University)",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Bash Reference Manual, Edition 5.3",
+          "href": "https://www.gnu.org/software/bash/manual/",
+          "by": "Chet Ramey, Brian Fox / Free Software Foundation",
+          "licence": "GNU FDL 1.3, no invariant sections"
+        },
+        {
+          "title": "Basic Analysis I & II",
+          "href": "https://www.jirka.org/ra/",
+          "by": "Jiří Lebl",
+          "licence": "Dual CC BY-SA 4.0 and CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Best Practices for Scientific Computing",
+          "href": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1001745",
+          "by": "Greg Wilson et al. / PLoS Biology 12(1): e1001745",
+          "licence": "CC BY"
+        },
+        {
+          "title": "Book of Proof, 3rd ed.",
+          "href": "https://richardhammack.github.io/BookOfProof/",
+          "by": "Richard Hammack",
+          "licence": "CC BY-NC-ND 4.0"
+        },
+        {
+          "title": "Calculus Made Easy",
+          "href": "https://www.gutenberg.org/ebooks/33283",
+          "by": "Silvanus P. Thompson / Project Gutenberg eBook #33283",
+          "licence": "Public domain in the USA"
+        },
+        {
+          "title": "Calculus Volume 1",
+          "href": "https://openstax.org/details/books/calculus-volume-1",
+          "by": "OpenStax (Rice University)",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Calculus Volume 2",
+          "href": "https://openstax.org/details/books/calculus-volume-2",
+          "by": "OpenStax (Rice University)",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Calculus Volume 3",
+          "href": "https://openstax.org/details/books/calculus-volume-3",
+          "by": "OpenStax (Rice University)",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Chemistry 2e",
+          "href": "https://openstax.org/details/books/chemistry-2e",
+          "by": "OpenStax (Rice University)",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "CLP-1 Differential Calculus",
+          "href": "https://personal.math.ubc.ca/~CLP/",
+          "by": "Joel Feldman, Andrew Rechnitzer, Elyse Yeager / UBC",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Discrete Mathematics: An Open Introduction, 4th ed.",
+          "href": "https://discrete.openmathbooks.org/",
+          "by": "Oscar Levin",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Dive into Deep Learning",
+          "href": "https://d2l.ai/",
+          "by": "Aston Zhang, Zachary C. Lipton, Mu Li, Alexander J. Smola",
+          "licence": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Down and Out in the Magic Kingdom",
+          "href": "https://craphound.com/down/download/",
+          "by": "Cory Doctorow",
+          "licence": "CC BY-NC-SA 1.0"
+        },
+        {
+          "title": "Dracula",
+          "href": "https://archive.org/details/draculabr00stokuoft",
+          "by": "Bram Stoker / Grosset & Dunlap",
+          "licence": "Public domain"
+        },
+        {
+          "title": "Eloquent JavaScript, 4th ed.",
+          "href": "https://eloquentjavascript.net/",
+          "by": "Marijn Haverbeke",
+          "licence": "CC BY-NC 3.0"
+        },
+        {
+          "title": "Ethereum Whitepaper: A Next-Generation Smart Contract and Decentralized Application Platform",
+          "href": "https://ethereum.org/en/whitepaper/",
+          "by": "Vitalik Buterin / ethereum.org",
+          "licence": "MIT"
+        },
+        {
+          "title": "FIPS 197: Advanced Encryption Standard (AES), updated",
+          "href": "https://csrc.nist.gov/pubs/fips/197/final",
+          "by": "NIST",
+          "licence": "US government work"
+        },
+        {
+          "title": "Frankenstein; or, The Modern Prometheus",
+          "href": "https://archive.org/details/cu31924105428902",
+          "by": "Mary Shelley / Sever, Francis & Co., Boston",
+          "licence": "Public domain"
+        },
+        {
+          "title": "Free as in Freedom (2.0): Richard Stallman and the Free Software Revolution",
+          "href": "https://www.fsf.org/faif",
+          "by": "Sam Williams, revised by Richard M. Stallman / FSF",
+          "licence": "GNU FDL"
+        },
+        {
+          "title": "Fundamentals of Calculus",
+          "href": "https://www.lightandmatter.com/calc/",
+          "by": "Benjamin Crowell / Light and Matter",
+          "licence": "GNU FDL 1.2 or CC BY-SA 1.0"
+        },
+        {
+          "title": "GNU Emacs Manual (for Emacs 31.1.50)",
+          "href": "https://www.gnu.org/software/emacs/manual/emacs.html",
+          "by": "Richard Stallman et al. / FSF",
+          "licence": "GNU FDL 1.3, with invariant sections"
+        },
+        {
+          "title": "Good enough practices in scientific computing",
+          "href": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005510",
+          "by": "Greg Wilson et al. / PLoS Computational Biology 13(6): e1005510",
+          "licence": "CC BY"
+        },
+        {
+          "title": "Great Expectations",
+          "href": "https://archive.org/details/greatexpectatio00dick",
+          "by": "Charles Dickens / S. H. Goetzel, Mobile",
+          "licence": "Public domain"
+        },
+        {
+          "title": "Highly accurate protein structure prediction with AlphaFold",
+          "href": "https://www.nature.com/articles/s41586-021-03819-2",
+          "by": "John Jumper et al. / Nature 596, 583",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "Introduction to Computer Science",
+          "href": "https://openstax.org/details/books/introduction-computer-science",
+          "by": "OpenStax (Rice University)",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Introduction to Intellectual Property",
+          "href": "https://openstax.org/details/books/introduction-intellectual-property",
+          "by": "OpenStax (Rice University)",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "Introduction to Philosophy",
+          "href": "https://openstax.org/details/books/introduction-philosophy",
+          "by": "OpenStax (Rice University)",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Introduction to Probability",
+          "href": "https://math.dartmouth.edu/~prob/prob/",
+          "by": "Charles M. Grinstead, J. Laurie Snell / AMS",
+          "licence": "GNU FDL"
+        },
+        {
+          "title": "Introduction to Python Programming",
+          "href": "https://openstax.org/details/books/introduction-python-programming",
+          "by": "OpenStax (Rice University)",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Introduction to Sociology 3e",
+          "href": "https://openstax.org/details/books/introduction-sociology-3e",
+          "by": "OpenStax (Rice University)",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Introductory Statistics 2e",
+          "href": "https://openstax.org/details/books/introductory-statistics-2e",
+          "by": "OpenStax (Rice University)",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Jane Eyre",
+          "href": "https://archive.org/details/janeeyre00broniala",
+          "by": "Charlotte Brontë / Harper & Brothers",
+          "licence": "Public domain"
+        },
+        {
+          "title": "Leaves of Grass",
+          "href": "https://archive.org/details/leavesofgrass00inwhit",
+          "by": "Walt Whitman / Thayer and Eldridge",
+          "licence": "Public domain"
+        },
+        {
+          "title": "Lessons in Electric Circuits, Vol. I: DC",
+          "href": "https://www.ibiblio.org/kuphaldt/electricCircuits/",
+          "by": "Tony R. Kuphaldt et al.",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "Linear Algebra Done Right, 4th ed.",
+          "href": "https://linear.axler.net/",
+          "by": "Sheldon Axler / Springer (open access)",
+          "licence": "CC BY-NC 4.0"
+        },
+        {
+          "title": "Little Brother",
+          "href": "https://craphound.com/littlebrother/download/",
+          "by": "Cory Doctorow",
+          "licence": "CC BY-NC-SA 3.0"
+        },
+        {
+          "title": "Mathematics for Computer Science",
+          "href": "https://courses.csail.mit.edu/6.042/spring18/",
+          "by": "Eric Lehman, F. Thomson Leighton, Albert R. Meyer / MIT",
+          "licence": "CC BY-SA 3.0"
+        },
+        {
+          "title": "Moby-Dick; or, The Whale",
+          "href": "https://archive.org/details/mobydickorwhale01melv",
+          "by": "Herman Melville / Harper & Brothers",
+          "licence": "Public domain"
+        },
+        {
+          "title": "NASA Systems Engineering Handbook (SP-2016-6105 Rev 2)",
+          "href": "https://www.nasa.gov/reference/systems-engineering-handbook/",
+          "by": "NASA",
+          "licence": "US government work, public domain in the US"
+        },
+        {
+          "title": "NIST SP 800-53 Rev. 5: Security and Privacy Controls",
+          "href": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+          "by": "NIST",
+          "licence": "US government work"
+        },
+        {
+          "title": "NIST SP 800-63B-4: Digital Identity Guidelines, Authentication and Authenticator Management",
+          "href": "https://csrc.nist.gov/pubs/sp/800/63/b/4/final",
+          "by": "NIST",
+          "licence": "US government work"
+        },
+        {
+          "title": "Notes on Diffy Qs",
+          "href": "https://www.jirka.org/diffyqs/",
+          "by": "Jiří Lebl",
+          "licence": "Dual CC BY-SA 4.0 and CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Observation of Gravitational Waves from a Binary Black Hole Merger",
+          "href": "https://arxiv.org/abs/1602.03837",
+          "by": "LIGO Scientific Collaboration and Virgo Collaboration (Phys. Rev. Lett. 116, 061102)",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "On the Opportunities and Risks of Foundation Models",
+          "href": "https://arxiv.org/abs/2108.07258",
+          "by": "Rishi Bommasani et al. / Stanford CRFM",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "On the Origin of Species",
+          "href": "https://archive.org/details/onoriginofspeci00darw",
+          "by": "Charles Darwin / D. Appleton",
+          "licence": "Public domain"
+        },
+        {
+          "title": "Open Data Structures (Java edition)",
+          "href": "https://opendatastructures.org/",
+          "by": "Pat Morin / AU Press",
+          "licence": "CC BY"
+        },
+        {
+          "title": "Organic Chemistry: A Tenth Edition",
+          "href": "https://openstax.org/details/books/organic-chemistry",
+          "by": "OpenStax (Rice University)",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Philosophiae Naturalis Principia Mathematica (Latin)",
+          "href": "https://www.gutenberg.org/ebooks/28233",
+          "by": "Isaac Newton / PG eBook #28233",
+          "licence": "Public domain in the USA"
+        },
+        {
+          "title": "Physics",
+          "href": "https://openstax.org/details/books/physics",
+          "by": "OpenStax (Rice University)",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C)",
+          "href": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+          "by": "Federal Aviation Administration",
+          "licence": "US government work, public domain"
+        },
+        {
+          "title": "Precalculus 2e",
+          "href": "https://openstax.org/details/books/precalculus-2e",
+          "by": "OpenStax (Rice University)",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Pride and Prejudice (illustrated by Hugh Thomson)",
+          "href": "https://archive.org/details/prideprejudice00aust",
+          "by": "Jane Austen / George Allen, London",
+          "licence": "Public domain"
+        },
+        {
+          "title": "Principles of Economics 3e",
+          "href": "https://openstax.org/details/books/principles-economics-3e",
+          "by": "OpenStax (Rice University)",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Pro Git, 2nd ed.",
+          "href": "https://git-scm.com/book/en/v2",
+          "by": "Scott Chacon, Ben Straub / Apress",
+          "licence": "CC BY-NC-SA 3.0"
+        },
+        {
+          "title": "Producing Open Source Software, 2nd ed.",
+          "href": "https://producingoss.com/",
+          "by": "Karl Fogel",
+          "licence": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Programming from the Ground Up",
+          "href": "https://savannah.nongnu.org/projects/pgubook/",
+          "by": "Jonathan Bartlett",
+          "licence": "GNU FDL 1.1 or later"
+        },
+        {
+          "title": "Psychology 2e",
+          "href": "https://openstax.org/details/books/psychology-2e",
+          "by": "OpenStax (Rice University)",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Report On The Investigation Into Russian Interference In The 2016 Presidential Election (Vols. I-II)",
+          "href": "https://www.justice.gov/archives/sco",
+          "by": "Special Counsel Robert S. Mueller III / US DOJ",
+          "licence": "US government work, public domain"
+        },
+        {
+          "title": "SciPy 1.0: fundamental algorithms for scientific computing in Python",
+          "href": "https://www.nature.com/articles/s41592-019-0686-2",
+          "by": "Pauli Virtanen et al. / Nature Methods 17, 261",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "Statistics",
+          "href": "https://openstax.org/details/books/statistics",
+          "by": "OpenStax (Rice University)",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "Structure and Interpretation of Computer Programs, 2nd ed. (Unofficial Texinfo/LaTeX PDF)",
+          "href": "https://github.com/sarabander/sicp-pdf",
+          "by": "Harold Abelson, Gerald Jay Sussman, Julie Sussman; typeset by Andres Raba",
+          "licence": "CC BY-SA 4.0"
+        },
+        {
+          "title": "The 9/11 Commission Report (official government edition)",
+          "href": "https://www.govinfo.gov/app/details/GPO-911REPORT",
+          "by": "National Commission on Terrorist Attacks Upon the United States / GPO",
+          "licence": "US government work, public domain"
+        },
+        {
+          "title": "The Adventures of Sherlock Holmes",
+          "href": "https://archive.org/details/adventuresofsher00doylrich",
+          "by": "Arthur Conan Doyle / Harper & Brothers",
+          "licence": "Public domain"
+        },
+        {
+          "title": "The Constitution of the United States of America, As Amended (H. Doc. 110-50)",
+          "href": "https://www.govinfo.gov/app/details/CDOC-110hdoc50",
+          "by": "US House of Representatives / GPO",
+          "licence": "US government work, public domain"
+        },
+        {
+          "title": "The Constitution of the United States of America: Analysis and Interpretation (S. Doc. 112-9), Centennial Ed., 2017 interim",
+          "href": "https://www.govinfo.gov/app/details/GPO-CONAN-2017",
+          "by": "Congressional Research Service, Library of Congress / GPO",
+          "licence": "US government work, public domain"
+        },
+        {
+          "title": "The FAIR Guiding Principles for scientific data management and stewardship",
+          "href": "https://www.nature.com/articles/sdata201618",
+          "by": "Mark D. Wilkinson et al. / Scientific Data 3, 160018",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "The First Six Books of the Elements of Euclid (ed. John Casey)",
+          "href": "https://www.gutenberg.org/ebooks/21076",
+          "by": "Euclid, John Casey / PG eBook #21076",
+          "licence": "Public domain in the USA"
+        },
+        {
+          "title": "The Little Book of Semaphores",
+          "href": "https://greenteapress.com/wp/semaphores/",
+          "by": "Allen B. Downey / Green Tea Press",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "The Meditations of Marcus Aurelius (tr. Jeremy Collier, intro. Alice Zimmern)",
+          "href": "https://archive.org/details/meditationsofmar00marc",
+          "by": "Marcus Aurelius / Walter Scott, London",
+          "licence": "Public domain"
+        },
+        {
+          "title": "The NIST Cybersecurity Framework (CSF) 2.0 (NIST CSWP 29)",
+          "href": "https://www.nist.gov/cyberframework",
+          "by": "NIST",
+          "licence": "US government work"
+        },
+        {
+          "title": "The Odyssey (tr. Samuel Butler)",
+          "href": "https://archive.org/details/odysseyrenderedi00homerich",
+          "by": "Homer / A. C. Fifield, London",
+          "licence": "Public domain"
+        },
+        {
+          "title": "The Public Domain: Enclosing the Commons of the Mind",
+          "href": "https://www.thepublicdomain.org/download/",
+          "by": "James Boyle / Yale University Press",
+          "licence": "CC BY-NC-SA 3.0"
+        },
+        {
+          "title": "The Republic of Plato (tr. Benjamin Jowett)",
+          "href": "https://archive.org/details/a604578400platuoft",
+          "by": "Plato / Clarendon Press, Oxford",
+          "licence": "Public domain"
+        },
+        {
+          "title": "The Time Machine",
+          "href": "https://archive.org/details/timemachineinven00well",
+          "by": "H. G. Wells / Henry Holt",
+          "licence": "Public domain"
+        },
+        {
+          "title": "Think Bayes",
+          "href": "https://greenteapress.com/wp/think-bayes/",
+          "by": "Allen B. Downey / Green Tea Press",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Think Complexity, 2nd ed.",
+          "href": "https://greenteapress.com/wp/think-complexity-2e/",
+          "by": "Allen B. Downey / Green Tea Press",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Think Java, 2nd ed.",
+          "href": "https://greenteapress.com/wp/think-java-2e/",
+          "by": "Allen B. Downey, Chris Mayfield / Green Tea Press",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Think Python, 2nd ed.",
+          "href": "https://greenteapress.com/wp/think-python-2e/",
+          "by": "Allen B. Downey / Green Tea Press",
+          "licence": "CC BY-NC 3.0"
+        },
+        {
+          "title": "Think Stats, 2nd ed.",
+          "href": "https://greenteapress.com/wp/think-stats-2e/",
+          "by": "Allen B. Downey / Green Tea Press",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Treasure Island",
+          "href": "https://archive.org/details/islandtreasure00stevrich",
+          "by": "Robert Louis Stevenson / Cassell & Company",
+          "licence": "Public domain"
+        },
+        {
+          "title": "U.S. History",
+          "href": "https://openstax.org/details/books/us-history",
+          "by": "OpenStax (Rice University)",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "University Physics Volume 1",
+          "href": "https://openstax.org/details/books/university-physics-volume-1",
+          "by": "OpenStax (Rice University)",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "University Physics Volume 2",
+          "href": "https://openstax.org/details/books/university-physics-volume-2",
+          "by": "OpenStax (Rice University)",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "University Physics Volume 3",
+          "href": "https://openstax.org/details/books/university-physics-volume-3",
+          "by": "OpenStax (Rice University)",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Walden; or, Life in the Woods",
+          "href": "https://archive.org/details/waldenorlifeinwo1854thor",
+          "by": "Henry David Thoreau / Ticknor and Fields",
+          "licence": "Public domain"
+        },
+        {
+          "title": "Why Most Published Research Findings Are False",
+          "href": "https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0020124",
+          "by": "John P. A. Ioannidis / PLoS Medicine 2(8): e124",
+          "licence": "CC BY"
+        },
+        {
+          "title": "World History, Volume 1: to 1500",
+          "href": "https://openstax.org/details/books/world-history-volume-1",
+          "by": "OpenStax (Rice University)",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "World History, Volume 2: from 1400",
+          "href": "https://openstax.org/details/books/world-history-volume-2",
+          "by": "OpenStax (Rice University)",
+          "licence": "CC BY-NC-SA 4.0"
+        },
+        {
+          "title": "Writing Guide with Handbook",
+          "href": "https://openstax.org/details/books/writing-guide",
+          "by": "OpenStax (Rice University)",
+          "licence": "CC BY-NC-SA 4.0"
+        }
+      ]
+    },
+    {
+      "id": "open-systems",
+      "title": "Open systems",
+      "app": "Virtual x86",
+      "noun": "systems",
+      "items": [
+        {
+          "title": "KolibriOS",
+          "by": "The KolibriOS team",
+          "href": "https://kolibrios.org/",
+          "licence": "GPL-2.0; some of its programs LGPL, BSD or public domain"
+        },
+        {
+          "title": "Linux",
+          "by": "v86's own image, made with Buildroot from Linux, BusyBox and uClibc-ng",
+          "href": "https://github.com/copy/v86",
+          "licence": "GPL, LGPL and other licences"
+        }
+      ]
+    }
+  ]
+}

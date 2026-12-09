@@ -1,0 +1,8 @@
+node_modules
+.next
+out
+target
+.keys
+website/downloads/*
+!website/downloads/.gitkeep
+.DS_Store

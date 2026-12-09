@@ -1,0 +1,15 @@
+.git
+.husky
+.keys
+.next
+.swc
+.vscode
+certificates
+kits
+node_modules
+out
+playwright-report
+public/private
+scratch
+sources
+test-results

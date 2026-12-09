@@ -1,0 +1,60 @@
+SuperTux: where the source is
+=============================
+
+Not legal advice. This file is meant to meet the source terms of the GNU
+General Public License, version 3 (GPL), under which SuperTux is licensed,
+as far as can be told without a lawyer.
+
+The GPL lets you study, change and share SuperTux, and build it again from
+its source. Everything needed for that is published: SuperTux's source as
+this build used it, the source of every library compiled into
+supertux2.wasm, and the script and patch that build it.
+
+The source archive: the source named below is also published as one
+archive on the Autonomi network, at the address given here:
+
+Archive: supertux-source.zip
+SHA-256 of the archive: 14ab14e1229f0874b0c16bf60d986012e716857d78e125c68e3ee8d82f1be0de
+Autonomi address of the source archive: b9470fb0c3de98b68940c08be3fad923d2be1338df98176462e7ab11aef3152c
+
+It holds:
+- SuperTux at the commit below, with its git submodules (external/), and
+  without data/: the game's data is in this pack, file for file as that
+  commit holds it (in data-NN.bin one after another, data-index.json
+  naming each file's place; scripts/supertux/packData.js), which is the
+  form SuperTux itself publishes it in;
+- the libraries the build compiles in (zlib, libpng, FreeType, PhysFS,
+  fmt, glm) at the tags named in THIRD_PARTY_NOTICES.txt, and Emscripten's
+  ports of SDL2, SDL2_image, libjpeg, Ogg and Vorbis (with the others it
+  fetched) as Emscripten 4.0.7 downloaded them;
+- scripts/supertux/build.sh and scripts/supertux/physfs.diff from the
+  Autonomi OS source code, and this pack's own files;
+- a README.txt that says what is where.
+It is made by scripts/supertux/source.js in the Autonomi OS source code.
+
+Where the source is on GitHub:
+
+- SuperTux for the web, at commit
+  03137ea9c5a7386889126847b3a37b537e393f05:
+    https://github.com/wasmga-me/supertux-wasm/tree/03137ea9c5a7386889126847b3a37b537e393f05
+  It is upstream SuperTux at commit
+  6970d03397801427ab7ebe4740a5cdfc5da8d804 with its changes on top as
+  commits; `git log` shows each one. Its submodules are left out of
+  GitHub's archive downloads. This gets everything:
+    git clone --recursive https://github.com/wasmga-me/supertux-wasm
+    git -C supertux-wasm checkout 03137ea9c5a7386889126847b3a37b537e393f05
+    git -C supertux-wasm submodule update --init --recursive
+- Upstream SuperTux:
+    https://github.com/SuperTux/supertux/tree/6970d03397801427ab7ebe4740a5cdfc5da8d804
+- The tag of every library is in THIRD_PARTY_NOTICES.txt.
+
+How it is built: scripts/supertux/build.sh (in the archive, and in the
+Autonomi OS source code) builds the libraries and SuperTux with
+Emscripten 4.0.7 and CMake 3.28, after applying physfs.diff to PhysFS, and
+adds callMain and FS to the functions SuperTux's CMakeLists.txt exports.
+
+The pack's own files (manifest.json, index.html) are source code as they
+stand.
+
+If the GitHub addresses above stop working, the source archive holds a
+complete copy of all of it.

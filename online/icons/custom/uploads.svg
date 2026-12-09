@@ -1,0 +1,17 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Uploads: an open tray and, rising out of it, a network cell with an arrow pointing up -->
+<path d="M3.5 17.5H9.2C9.7 17.5 10.15 17.8 10.35 18.25L11.3 20.4C11.5 20.85 11.95 21.15 12.45 21.15H19.55C20.05 21.15 20.5 20.85 20.7 20.4L21.65 18.25C21.85 17.8 22.3 17.5 22.8 17.5H28.5V26.6C28.5 27.92 27.42 29 26.1 29H5.9C4.58 29 3.5 27.92 3.5 26.6V17.5Z" fill="url(#tray)" stroke="#B9B1C6" stroke-width=".6"/>
+<rect x="6.5" y="24.6" width="19" height="1.7" rx=".85" fill="#998EA4"/>
+<path d="M16 1.6L24.4 6.45V16.15L16 21L7.6 16.15V6.45L16 1.6Z" fill="url(#cell)" stroke="url(#cell)" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M16 16.6V6.9M11.9 11L16 6.9L20.1 11" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<defs>
+<linearGradient id="tray" x1="16" y1="17.5" x2="16" y2="29" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFFFFF"/>
+<stop offset="1" stop-color="#DDD6E8"/>
+</linearGradient>
+<linearGradient id="cell" x1="10" y1="2" x2="22" y2="21" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2FB7C9"/>
+<stop offset="1" stop-color="#1B3F9A"/>
+</linearGradient>
+</defs>
+</svg>

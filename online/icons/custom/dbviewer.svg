@@ -1,0 +1,15 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- DBViewer: a white database cylinder (three stacked discs) with a small magnifier at the lower right, on a blue gradient (#1A73E8 to #0B57D0) at 135 degrees, in a square with rounded corners (22% of the side) -->
+<rect x="1" y="1" width="30" height="30" rx="6.6" fill="url(#db)"/>
+<ellipse cx="14.5" cy="9.5" rx="6.5" ry="2.6" fill="#FFFFFF"/>
+<path d="M8 9.5v4.2c0 1.4 2.9 2.6 6.5 2.6s6.5-1.2 6.5-2.6V9.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+<path d="M8 13.7v4.4c0 1.4 2.9 2.6 6.5 2.6 1 0 1.9-.1 2.7-.3" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+<circle cx="20.8" cy="20.6" r="3.4" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M23.3 23.1l2.9 2.9" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+<defs>
+<linearGradient id="db" x1="1" y1="1" x2="31" y2="31" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1A73E8"/>
+<stop offset="1" stop-color="#0B57D0"/>
+</linearGradient>
+</defs>
+</svg>

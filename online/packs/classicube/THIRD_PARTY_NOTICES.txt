@@ -1,0 +1,141 @@
+ClassiCube pack: notices
+========================
+
+This file covers:
+
+1. default.zip, the texture pack: the block tiles taken from Kenney's Voxel
+   Pack (CC0), the ASCII glyphs of its font taken from font8x8 (public
+   domain), and everything else in it, drawn for this pack.
+2. skin/Singleplayer.png, the player's skin, drawn for this pack.
+3. The pack's own files and the licence that covers them, and the drawings
+   of 1 and 2.
+
+The game itself is not covered here: ClassiCube.js is ClassiCube 1.3.4
+(web build) by UnknownShadow200 and the ClassiCube developers, released
+under the BSD 3-Clause licence (https://github.com/ClassiCube/ClassiCube,
+file license.txt). Its licence text belongs in LICENSE.txt.
+
+Until 2026-10-05 default.zip and skin/Singleplayer.png held the textures
+that Goodlyay drew for ClassiCube's web client, which carry no licence. They
+were replaced by the files described here, made by
+scripts/makeClassiCubeTextures.js in the Autonomi OS repository from the
+sources in textures/classicube/ (CHANGES.txt says what changed).
+
+==============================================================================
+1. default.zip
+==============================================================================
+
+1.1 Block tiles from Kenney's Voxel Pack (CC0)
+----------------------------------------------
+
+Twenty-three of the block tiles in terrain.png (and the water and lava
+frames of animations.png, which are drawn from two of them) are tiles of
+the Voxel Pack, version 1.0, by Kenney Vleugels (Kenney, www.kenney.nl),
+scaled from 128 by 128 to 16 by 16 pixels: brick_grey, brick_red, dirt,
+dirt_grass, dirt_snow, grass_top, gravel_stone, greystone, ice, lava, leaves,
+mushroom_brown, mushroom_red, sand, snow, stone, stone_browniron, stone_coal,
+stone_gold, trunk_side, trunk_top, water and wood. Fetched on 2026-10-05
+from https://kenney.nl/assets/voxel-pack (kenney_voxel-pack.zip, sha256
+667c05e3f6d95718aaef888c7fc06f7137ba5dede95f4574deb17d4436257958).
+
+The pack is released under Creative Commons Zero (CC0 1.0), which asks for
+nothing; Kenney is credited here with thanks. Its License.txt, word for
+word:
+
+  Voxel pack (base)
+  by Kenney Vleugels for Kenney (www.kenney.nl)
+
+      ------------------------------
+
+  License (Creative Commons Zero, CC0)
+  http://creativecommons.org/publicdomain/zero/1.0/
+
+  You may use these graphics in personal and commercial projects.
+  Credit (Kenney or www.kenney.nl) would be nice but is not mandatory.
+
+      ------------------------------
+
+  Donate:   http://donate.kenney.nl/
+  Request:  http://request.kenney.nl/
+
+1.2 The font's ASCII glyphs from font8x8 (public domain)
+--------------------------------------------------------
+
+The 128 glyphs of code points 0x00 to 0x7F in default.png, the bitmap font,
+are the glyphs of font8x8_basic.h from font8x8 by Daniel Hepper
+(https://github.com/dhepper/font8x8), fetched on 2026-10-05 from
+https://raw.githubusercontent.com/dhepper/font8x8/master/font8x8_basic.h
+(sha256 49d8df366296b203ca3211bc0672cf2a762135bf12710735b6292756b19dffd5).
+The header of that file states its terms:
+
+  8x8 monochrome bitmap fonts for rendering
+  Author: Daniel Hepper <daniel@hepper.net>
+
+  License: Public Domain
+
+  Based on:
+  // Summary: font8x8.h
+  // 8x8 monochrome bitmap fonts for rendering
+  //
+  // Author:
+  //     Marcel Sondaar
+  //     International Business Machines (public domain VGA fonts)
+  //
+  // License:
+  //     Public Domain
+
+The other 128 glyphs of default.png (the upper half of code page 437:
+accented letters, box drawing, shades, Greek letters and symbols, and the
+pictures below 0x20) were drawn for this pack; see 3.
+
+1.3 Everything else in default.zip
+----------------------------------
+
+Drawn for this pack, by scripts/makeClassiCubeTextures.js: the other block
+tiles of terrain.png (the wool and colour blocks, slabs, TNT, rope, the
+flowers and the sapling, bedrock, the iron and gold blocks, sandstone, the
+pillar, bookshelf, mossy rocks, obsidian, fire, sponge, glass, crate, ceramic
+tile and magma), the fire frames of animations.png and the water and lava
+movements, animations.txt, the creature skins (char.png, chicken.png,
+creeper.png, pig.png, sheep.png, sheep_fur.png, skeleton.png, spider.png and
+zombie.png), gui.png, gui_classic.png, icons.png, particles.png, clouds.png,
+rain.png, snow.png and touch.png. See 3.
+
+==============================================================================
+2. skin/Singleplayer.png
+==============================================================================
+
+The player's skin, a robot, drawn for this pack; see 3.
+
+==============================================================================
+3. The pack's own files
+==============================================================================
+
+manifest.json, index.html, CHANGES.txt, this file, and the drawings named
+in 1.2, 1.3 and 2 were made for Autonomi OS (the drawings on 2026-10-05, by
+scripts/makeClassiCubeTextures.js from this project's own pixel maps and
+seeded noise). They come from the Autonomi OS repository, whose licence
+covers them; here it is, word for word:
+
+MIT License
+
+Copyright (c) 2025 Dustin Brett
+Copyright (c) 2025 Safemedia
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

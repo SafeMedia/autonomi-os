@@ -1,0 +1,139 @@
+[
+  {
+    "title": "Lighthouse",
+    "description": "The home page of Lighthouse, an example website of seven pages, written in plain Markdown and stored once on the Autonomi network: no web server keeps it up, and nothing in it watches you read. It is also a tour: every page shows something the Autonomi Browser can do, so you can see what is possible before you publish pages of your own.",
+    "tags": ["website", "example", "markdown", "lighthouse", "tour"],
+    "source": {
+      "address": "a498aa8b3c89e98a80edd85a4609fbf870a12dabca68225e8908f0d1c16d22f8"
+    },
+    "contentType": "text/markdown",
+    "size": 24161,
+    "website": "Lighthouse",
+    "author": "Autonomi OS"
+  },
+  {
+    "title": "About Autonomi OS",
+    "description": "Lighthouse's About page: what Autonomi OS is, a desktop that runs in a web browser tab, with windows, a taskbar, a file explorer, a Start menu and a set of apps for the Autonomi network, and what its Autonomi Browser does with the files stored there.",
+    "tags": ["website", "about", "autonomi os", "lighthouse"],
+    "source": {
+      "address": "d7b6e7f09f7874fd79bd4c89f40ade711b19eeb2703ab95c86506cf310ca81c4"
+    },
+    "contentType": "text/markdown",
+    "size": 43963,
+    "website": "Lighthouse",
+    "author": "Autonomi OS"
+  },
+  {
+    "title": "Pictures",
+    "description": "Lighthouse's Pictures page: the three kinds of picture a page can show, drawn into the page as a data: URL, stored on the Autonomi network by its address, or on the web, and how the Autonomi Browser treats each: nothing is fetched from anywhere without your say, except from the network itself.",
+    "tags": ["website", "pictures", "images", "svg", "lighthouse"],
+    "source": {
+      "address": "1092e65a2cbc724901d5a40da134ea9fa88c6d9a9537d9f3f35eee076d4227ce"
+    },
+    "contentType": "text/markdown",
+    "size": 24059,
+    "website": "Lighthouse",
+    "author": "Autonomi OS"
+  },
+  {
+    "title": "Sound, video and files",
+    "description": "Lighthouse's Media page: a link can lead to any file on the network, and the Autonomi Browser knows what to do with each kind, from a 55 MB video that streams as you watch to a file that is saved.",
+    "tags": ["website", "media", "video", "sound", "files", "lighthouse"],
+    "source": {
+      "address": "6e12aa53c292be8fd0437f80e9f7a2330514559c2ddbae3782d9a2dbd31386a9"
+    },
+    "contentType": "text/markdown",
+    "size": 6617,
+    "website": "Lighthouse",
+    "author": "Autonomi OS"
+  },
+  {
+    "title": "Links and navigation",
+    "description": "Lighthouse's Links page: the three kinds of link the Autonomi Browser follows, to a file on the network by its address, to a place in the page and to the web, those it refuses, and how a link opens in a new tab.",
+    "tags": ["website", "links", "navigation", "lighthouse"],
+    "source": {
+      "address": "9d222addc312f655cbee9e022794cea0faff4e5bda7a80acba9fddecaae9eaf4"
+    },
+    "contentType": "text/markdown",
+    "size": 8970,
+    "website": "Lighthouse",
+    "author": "Autonomi OS"
+  },
+  {
+    "title": "Writing in Markdown",
+    "description": "Lighthouse's Writing page: everything on a page is plain text with a little punctuation, which the Autonomi Browser reads as Marked does and lays out in its own typography: headings, lists, quotes, tables and code.",
+    "tags": ["website", "markdown", "writing", "lighthouse"],
+    "source": {
+      "address": "a88ee1215de976644be0d3e93b11d2036e124a57880abd9b075abccd3c17559c"
+    },
+    "contentType": "text/markdown",
+    "size": 9849,
+    "website": "Lighthouse",
+    "author": "Autonomi OS"
+  },
+  {
+    "title": "Publish your own",
+    "description": "Lighthouse's Publish page: how to make a website like it, seven Markdown files and nothing else, and put it on the Autonomi network, where it stays, uploaded from its last page to its first.",
+    "tags": ["website", "publish", "upload", "how to", "lighthouse"],
+    "source": {
+      "address": "064f0251fdd99c776f6b77a744dcbff2fa9850363b6493e442264d228476a77e"
+    },
+    "contentType": "text/markdown",
+    "size": 11898,
+    "website": "Lighthouse",
+    "author": "Autonomi OS"
+  },
+  {
+    "title": "Welcome.md",
+    "description": "A short Markdown page: the first file to try, shown as the Autonomi Browser shows a page.",
+    "tags": ["example", "markdown", "page"],
+    "source": {
+      "address": "52af8a181c6171f8e12896ca734cdf60839c3b324dfbeadf857226dfc7cb453b"
+    },
+    "contentType": "text/markdown",
+    "website": "Autonomi Browser"
+  },
+  {
+    "title": "lucky.jpg",
+    "description": "A photo on the Autonomi network, shown as a picture.",
+    "tags": ["example", "photo", "picture"],
+    "source": {
+      "address": "711c7e20006ff3e0ac6c1f3063286a0c1a3e4c409642e8c526173fa60bb7078a"
+    },
+    "contentType": "image/jpeg",
+    "website": "Autonomi Browser"
+  },
+  {
+    "title": "Data That Encrypts Itself (with LEGO)",
+    "description": "A video of 55 MB that plays in the Autonomi Browser as it streams: how data on the Autonomi network encrypts itself, told with LEGO. One of the files featured on try.autonomi.com.",
+    "tags": ["example", "video", "lego", "autonomi", "encryption"],
+    "source": {
+      "address": "41852ea4bc68193565974e39552ce3ac1b32edddc7e9695910eaff1fbc34645c"
+    },
+    "contentType": "video/mp4",
+    "size": 54903201,
+    "website": "try.autonomi.com"
+  },
+  {
+    "title": "Three tones",
+    "description": "A short sound file of three tones, which plays in the Autonomi Browser. One of the sample files featured on try.autonomi.com.",
+    "tags": ["example", "sound", "audio", "sample"],
+    "source": {
+      "address": "2e36c503096c296a9bb17258fc29dda5d9f5ba9706964000ec0760f9adbc7082"
+    },
+    "contentType": "audio/mpeg",
+    "size": 321035,
+    "website": "try.autonomi.com"
+  },
+  {
+    "title": "Animals, a sample database",
+    "description": "The sample database DBViewer opens from its start screen: zoos, their animals and keepers, all made up (CC0), as an SQLite file. Open it in DBViewer to read, search and edit a database stored on the Autonomi network.",
+    "tags": ["sample", "database", "sqlite", "dbviewer"],
+    "source": {
+      "address": "19835f36ab3c5b6ea4854bbeec697b2f2d113dcc131abb41c0d599c6cd210178"
+    },
+    "contentType": "application/vnd.sqlite3",
+    "size": 819200,
+    "website": "DBViewer"
+  }
+]

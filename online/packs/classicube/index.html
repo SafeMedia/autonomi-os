@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>ClassiCube</title>
+    <style>
+      html,
+      body {
+        height: 100%;
+        width: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #201e20;
+      }
+
+      canvas {
+        display: block;
+        height: 100%;
+        width: 100%;
+        outline: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="canvas" tabindex="-1" role="img" aria-label="Screen"></canvas>
+    <script>
+      (function () {
+        var RESIZE_DELAY = 250;
+        var BASE_WIDTH = 854;
+        var BASE_HEIGHT = 480;
+        var SCALE_STEPS = 4;
+        var MIN_SCALE = 0.5;
+        var DISPLAY_SCALE_X = 493021;
+        var DISPLAY_SCALE_Y = 493022;
+        var OPTIONS_PATH = "/classicube/options.txt";
+        var DEFAULT_OPTIONS = "gui-showfps=false\n";
+        var canvas = document.getElementById("canvas");
+        var getContext = HTMLCanvasElement.prototype.getContext;
+        var resizeTimeout;
+
+        HTMLCanvasElement.prototype.getContext = function (type, options) {
+          if (type === "webgl" || type === "webgl2") {
+            options = Object.assign(options || {}, {
+              desynchronized: false,
+              preserveDrawingBuffer: true,
+            });
+          }
+
+          return getContext.call(this, type, options);
+        };
+
+        var uiScale = function () {
+          var rect = document.body.getBoundingClientRect();
+          var fit = Math.min(
+            rect.width / BASE_WIDTH,
+            rect.height / BASE_HEIGHT
+          );
+
+          if (!(fit > 0)) return 1;
+
+          return Math.max(
+            MIN_SCALE,
+            Math.round(fit * SCALE_STEPS) / SCALE_STEPS
+          );
+        };
+        var readScale;
+        var scaleFound = false;
+
+        Object.defineProperty(window, "devicePixelRatio", {
+          configurable: true,
+          get: function () {
+            var scale = uiScale();
+
+            if (!scaleFound) readScale = scale;
+
+            return scale;
+          },
+        });
+
+        var setDisplayScale = function (scale) {
+          var heap = window.CCModule && window.CCModule.HEAPF32;
+
+          if (!heap || readScale === undefined) return;
+
+          if (!scaleFound) {
+            if (heap[DISPLAY_SCALE_X] !== heap[DISPLAY_SCALE_Y]) return;
+            if (heap[DISPLAY_SCALE_X] !== Math.fround(readScale)) return;
+
+            scaleFound = true;
+          }
+
+          heap[DISPLAY_SCALE_X] = scale;
+          heap[DISPLAY_SCALE_Y] = scale;
+        };
+
+        var optionsSeeded = false;
+        var seedOptions = function () {
+          var fs = window.CCFS;
+
+          if (optionsSeeded || !fs || !fs.entries) return;
+
+          optionsSeeded = true;
+
+          if (fs.resolvePath(OPTIONS_PATH) in fs.entries) return;
+
+          fs.writeFile(OPTIONS_PATH, new TextEncoder().encode(DEFAULT_OPTIONS));
+        };
+        var setStatus = function (text) {
+          console.info(text);
+          seedOptions();
+        };
+
+        var fitCanvas = function () {
+          var rect = document.body.getBoundingClientRect();
+          var width = Math.floor(rect.width);
+          var height = Math.floor(rect.height);
+
+          if (!width || !height) return;
+
+          setDisplayScale(uiScale());
+
+          if (window.CCModule.setCanvasSize) {
+            window.CCModule.setCanvasSize(width, height);
+          } else {
+            canvas.width = width;
+            canvas.height = height;
+          }
+
+          if (window.CCModule.OnResize) window.CCModule.OnResize();
+        };
+
+        var locateFile = function (path, scriptDirectory) {
+          return window.os && window.os.loader
+            ? window.os.loader.locateFile(path, scriptDirectory)
+            : path;
+        };
+        var PROGRAM_FILES = /^\/Program(?: |%20)Files\/ClassiCube\//;
+        var open = XMLHttpRequest.prototype.open;
+
+        XMLHttpRequest.prototype.open = function (method, url) {
+          var args = Array.prototype.slice.call(arguments);
+
+          if (PROGRAM_FILES.test(String(url)))
+            args[1] = locateFile(String(url));
+
+          return open.apply(this, args);
+        };
+
+        var alert = window.alert;
+
+        window.alert = function (message) {
+          if (/Error preloading IndexedDB/.test(String(message))) {
+            console.warn(String(message));
+            return;
+          }
+
+          alert.call(window, message);
+        };
+
+        canvas.addEventListener("contextmenu", function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+        });
+        window.addEventListener("click", function () {
+          canvas.focus({ preventScroll: true });
+        });
+        window.addEventListener("resize", function () {
+          window.clearTimeout(resizeTimeout);
+          resizeTimeout = window.setTimeout(fitCanvas, RESIZE_DELAY);
+        });
+
+        window.CCModule = {
+          arguments: ["Singleplayer"],
+          canvas: canvas,
+          locateFile: locateFile,
+          postRun: [fitCanvas],
+          print: console.info,
+          setStatus: setStatus,
+          windowElement: document.body,
+        };
+      })();
+    </script>
+    <script src="ClassiCube.js"></script>
+  </body>
+</html>

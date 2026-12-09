@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+.env
+next-env.d.ts
+*.tsbuildinfo
+.screens/
+downloads/*.tar.gz
+downloads/*.zip
+.wiki/
+public/developers/
+public/llms.txt
+public/llms-full.txt
+public/sitemap.xml

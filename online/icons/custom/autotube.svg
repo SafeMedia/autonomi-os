@@ -1,0 +1,11 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- AutoTube: a white play triangle with rounded corners (42% of the side, centred) on the OS's teal-to-blue gradient at 135 degrees, in a square with rounded corners (22% of the side) -->
+<rect x="1" y="1" width="30" height="30" rx="6.6" fill="url(#tube)"/>
+<path d="M12.4 10.9V21.1L21.23 16Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/>
+<defs>
+<linearGradient id="tube" x1="1" y1="1" x2="31" y2="31" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2FB7C9"/>
+<stop offset="1" stop-color="#1B3F9A"/>
+</linearGradient>
+</defs>
+</svg>

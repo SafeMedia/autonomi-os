@@ -1,0 +1,22 @@
+{
+  "automusic": { "publishedBy": "self" },
+  "autonomi-demo": { "publishedBy": "self", "dev": true },
+  "autotube": { "publishedBy": "self" },
+  "classicube": { "publishedBy": "self" },
+  "cube-racer": { "publishedBy": "self" },
+  "dbviewer": { "publishedBy": "self" },
+  "dx-ball": { "publishedBy": "self" },
+  "kiwi-irc": { "publishedBy": "self" },
+  "monaco": { "publishedBy": "self" },
+  "paint": { "publishedBy": "self" },
+  "penguin-glide": { "publishedBy": "self" },
+  "pinball": { "publishedBy": "self" },
+  "quake3": { "publishedBy": "owner", "listed": false },
+  "ruffle": { "publishedBy": "self" },
+  "sandspiel": { "publishedBy": "self" },
+  "snake": { "publishedBy": "self" },
+  "supertux": { "publishedBy": "self", "shipped": false },
+  "tic80": { "publishedBy": "self" },
+  "tinymce": { "publishedBy": "self" },
+  "vim": { "publishedBy": "self" }
+}

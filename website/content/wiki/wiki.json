@@ -1,0 +1,94 @@
+{
+  "siteUrl": "https://safemedia.com",
+  "title": "Autonomi OS developer docs",
+  "description": "Build apps for Autonomi OS, host the OS yourself, and teach an AI agent to do the first.",
+  "vars": {
+    "osImage": "safemedia/autonomi-os:2026.12.09.2"
+  },
+  "sections": [
+    {
+      "id": "apps",
+      "title": "Building apps for Autonomi OS",
+      "short": "Building apps",
+      "description": "Apps for Autonomi OS are packs: signed zips of web files that run in a sealed frame and reach the OS through its os object.",
+      "pages": [
+        "apps",
+        "apps/quick-start",
+        "apps/essentials",
+        "apps/manifest",
+        "apps/permissions",
+        "apps/os-api",
+        "apps/windows-and-events",
+        "apps/files-and-storage",
+        "apps/autonomi-network",
+        "apps/media",
+        "apps/links-and-dialogs",
+        "apps/catalogs",
+        "apps/ui-conventions",
+        "apps/packaging",
+        "apps/publishing",
+        "apps/example"
+      ]
+    },
+    {
+      "id": "hosting",
+      "title": "Hosting Autonomi OS",
+      "short": "Hosting",
+      "description": "The OS is a folder of static files: build it, serve it with three settings, and it runs on your own domain.",
+      "pages": ["hosting", "hosting/build", "hosting/serve", "hosting/docker", "hosting/updating"]
+    },
+    {
+      "id": "ai-agents",
+      "title": "For AI agents",
+      "short": "AI agents",
+      "description": "What to give an AI agent so that it can build Autonomi OS apps: the skill, its zip, or llms.txt.",
+      "pages": ["ai-agents"]
+    }
+  ],
+  "skill": {
+    "name": "autonomi-os-apps",
+    "title": "Building apps for Autonomi OS",
+    "license": "MIT",
+    "description": "Builds, packages, signs, tests and publishes apps (packs) for Autonomi OS, the desktop that runs in a browser tab with its files and apps on the Autonomi network. Use when writing or fixing an Autonomi OS pack or its manifest.json, using the window.os API (storage, files, folders, reading the Autonomi network, uploads the user pays for in the OS, pointers, media), signing a pack, installing one in the OS to test it, or publishing one by Autonomi address or app catalog.",
+    "body": "apps/essentials",
+    "references": {
+      "apps": "overview.md",
+      "apps/quick-start": "quick-start.md",
+      "apps/manifest": "manifest.md",
+      "apps/permissions": "permissions.md",
+      "apps/os-api": "os-api.md",
+      "apps/windows-and-events": "windows-and-events.md",
+      "apps/files-and-storage": "files-and-storage.md",
+      "apps/autonomi-network": "autonomi-network.md",
+      "apps/media": "media.md",
+      "apps/links-and-dialogs": "links-and-dialogs.md",
+      "apps/catalogs": "catalogs.md",
+      "apps/ui-conventions": "ui-conventions.md",
+      "apps/packaging": "packaging.md",
+      "apps/publishing": "publishing.md",
+      "apps/example": "example.md"
+    },
+    "files": [
+      { "path": "scripts/pack.mjs", "text": "the pack tool (Node.js 18 or later, no dependencies): keygen makes a signing key, build checks a pack folder and writes the signed zip, verify checks a zip as the OS does" },
+      { "path": "assets/hello-pack/", "text": "the quick start's pack: the smallest useful app (manifest.json, index.html, app.js, style.css, icon.svg)" },
+      { "path": "assets/notes-pack/", "text": "a complete example: notes kept in the app's storage, opened from and saved to files, read from and published to the Autonomi network" },
+      { "path": "assets/os.d.ts", "text": "TypeScript declarations of window.os, for editors and type checks" },
+      { "path": "LICENSE.txt", "text": "the MIT license of the pack tool and the example packs" }
+    ]
+  },
+  "llms": {
+    "title": "Autonomi OS",
+    "summary": "Autonomi OS is a desktop that runs in a browser tab, with its files and apps on the Autonomi network. These are its developer docs: building apps for it (packs), hosting it yourself, and what to give an AI agent.",
+    "details": [
+      "An app for Autonomi OS is a pack: a zip of web files with a manifest.json at its root, signed with an Ed25519 key. The OS runs it in a sandboxed frame with an opaque origin, where the app reaches the OS only through the `os` object the OS puts in its window: storage, the user's files and folders, the Autonomi network (reading is free; uploads are paid by the user in the OS's own dialog, and the app never sees the wallet), media playback, links and dialogs, each behind a permission the user can switch off.",
+      "",
+      "To build one with an AI agent, give it the Agent Skill below (SKILL.md links everything else)."
+    ],
+    "optional": [
+      { "title": "Autonomi OS", "url": "/", "text": "what the OS is and does, with screenshots" },
+      { "title": "Try Autonomi OS", "url": "/autonomi-os/", "text": "the OS itself, in the browser" },
+      { "title": "Download the local version", "url": "/download/", "text": "the helper that serves the OS from your own computer" }
+    ]
+  },
+  "sitemap": ["/", "/download/", "/credits/"]
+}

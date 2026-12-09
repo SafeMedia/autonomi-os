@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+.env
+.screens
+.git
+*.tsbuildinfo
+Dockerfile
+downloads
+docker-compose.yml
+.shots
+.wiki
+public/developers

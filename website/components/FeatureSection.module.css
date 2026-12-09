@@ -1,0 +1,77 @@
+.section {
+  padding-block: clamp(48px, 7vw, 96px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.flip .text {
+  order: 2;
+}
+
+.flip .grid {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.text {
+  display: grid;
+  gap: 20px;
+  align-content: center;
+}
+
+.eyebrowRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+}
+
+.num {
+  color: var(--accent);
+}
+
+.group {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.title {
+  font-size: clamp(30px, 3.4vw, 44px);
+}
+
+.body {
+  display: grid;
+  gap: 16px;
+  color: var(--text-2);
+}
+
+.detail {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  padding-left: 14px;
+  border-left: 2px solid var(--accent);
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .grid,
+  .flip .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flip .text {
+    order: 0;
+  }
+}

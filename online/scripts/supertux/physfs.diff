@@ -1,0 +1,19 @@
+diff --git a/src/physfs_platform_unix.c b/src/physfs_platform_unix.c
+index 10d93a7..91c9134 100644
+--- a/src/physfs_platform_unix.c
++++ b/src/physfs_platform_unix.c
+@@ -251,6 +251,14 @@ char *__PHYSFS_platformCalcBaseDir(const char *argv0)
+     char *retval = NULL;
+     const char *envr = NULL;
+ 
++    #if defined(__EMSCRIPTEN__)
++    /* No argv[0] and no /proc under Emscripten: the base dir is the root. */
++    (void) retval;
++    (void) envr;
++    (void) argv0;
++    return __PHYSFS_strdup("/");
++    #endif
++
+     /* Try to avoid using argv0 unless forced to. Try system-specific stuff. */
+ 
+     #if defined(PHYSFS_PLATFORM_FREEBSD)

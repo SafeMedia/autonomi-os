@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autonomi OS</title>
+<style>
+  :root { color-scheme: dark; --bg: #06070b; --bg-2: #0b0d14; --line: rgba(255,255,255,.08); --text: #e7e9ef; --text-2: #a7adbb; --text-3: #7a8291; --accent: #22d3ee; --amber: #f5b14c; --red: #f87171; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; display: grid; place-items: center; padding: 24px; }
+  main { width: min(680px, 100%); }
+  .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--text-3); margin: 0 0 10px; }
+  h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 12px; }
+  p { margin: 0; color: var(--text-2); }
+  .total { margin: 28px 0 8px; height: 6px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .total i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .4s; }
+  .line { display: flex; justify-content: space-between; gap: 16px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--text-3); letter-spacing: .04em; }
+  ul { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  li { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  li .name { color: var(--text); }
+  li .state { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--text-3); text-align: right; }
+  li .bar { grid-column: 1 / -1; height: 3px; background: var(--bg-2); border-radius: 999px; overflow: hidden; }
+  li .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .4s; }
+  li.done .state { color: var(--accent); }
+  li.error .state { color: var(--red); }
+  .note { margin-top: 20px; padding: 12px 16px; border-left: 2px solid var(--amber); color: var(--text-2); font-size: 14px; }
+  .note.bad { border-color: var(--red); }
+  .small { margin-top: 24px; font-size: 13px; color: var(--text-3); }
+  a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Autonomi OS · local version</p>
+  <h1 id="title">Getting Autonomi OS…</h1>
+  <p id="lead">The OS is downloaded from the Autonomi network to this computer. It opens by itself as soon as its first parts are here; the rest follows while you use it.</p>
+  <div class="total"><i id="totalbar"></i></div>
+  <div class="line"><span id="totaltext">connecting…</span><span id="network"></span></div>
+  <ul id="parts"></ul>
+  <div id="note" class="note" hidden></div>
+  <p class="small">Served at <a href="/">http://127.0.0.1:27156</a> by the Autonomi OS helper. Status: <a href="/__helper/status">/__helper/status</a>.</p>
+</main>
+<script>
+  const mb = (n) => (n / 1048576).toFixed(n >= 104857600 ? 0 : 1) + " MB";
+  const $ = (id) => document.getElementById(id);
+  let opened = false;
+  async function tick() {
+    let s;
+    try { s = await (await fetch("/__helper/status", { cache: "no-store" })).json(); }
+    catch { $("totaltext").textContent = "the helper is not answering"; return; }
+    $("network").textContent = "network: " + s.network;
+    const r = s.release;
+    if (!r) {
+      $("totaltext").textContent = s.network === "connecting" ? "connecting to the network…" : "waiting for the release…";
+    } else {
+      const total = r.parts.reduce((n, p) => n + p.size, 0);
+      const have = r.parts.reduce((n, p) => n + (p.state === "done" ? p.size : p.bytes), 0);
+      $("totalbar").style.width = total ? (100 * have / total).toFixed(1) + "%" : "0%";
+      $("totaltext").textContent = `${mb(have)} of ${mb(total)} · version ${r.version}`;
+      const list = $("parts");
+      list.replaceChildren(...r.parts.map((p) => {
+        const li = document.createElement("li");
+        li.className = p.state;
+        const pct = p.size ? Math.min(100, 100 * (p.state === "done" ? p.size : p.bytes) / p.size) : 0;
+        li.innerHTML = `<span class="name">${p.name}${p.essential ? "" : " · later"}</span><span class="state">${p.state === "done" ? "ready" : p.state} · ${mb(p.size)}</span><span class="bar"><i style="width:${pct.toFixed(1)}%"></i></span>`;
+        return li;
+      }));
+      if (r.ready && !opened) {
+        opened = true;
+        $("title").textContent = "Opening Autonomi OS…";
+        setTimeout(() => location.replace("/"), 400);
+      }
+    }
+    const note = $("note");
+    const text = s.message || (r && r.parts.find((p) => p.error)?.error) || s.network_error;
+    note.hidden = !text;
+    note.className = "note" + (s.network === "failed" ? " bad" : "");
+    if (text) note.textContent = text;
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>

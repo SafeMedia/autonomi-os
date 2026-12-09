@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="170" viewBox="0 0 1200 170" role="img" aria-label="The parts of an Autonomi link: the scheme autonomi://, then the file's address, 64 hexadecimal digits made from its content">
+  <rect width="1200" height="170" rx="24" fill="#f4f7fb" stroke="#d6e4ea"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21">
+    <text x="60" y="70" fill="#15808f" font-weight="700">autonomi://</text>
+    <text x="203" y="70" fill="#0b1b33">52af8a181c6171f8e12896ca734cdf60839c3b324dfbeadf857226dfc7cb453b</text>
+  </g>
+  <g stroke="#15808f" stroke-width="2" fill="none">
+    <path d="M62 86 L62 98 L196 98 L196 86"/>
+    <path d="M206 86 L206 98 L1026 98 L1026 86"/>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#4a5a6a">
+    <text x="129" y="122" text-anchor="middle">the scheme</text>
+    <text x="129" y="142" text-anchor="middle" font-size="13">(ant:// works too, or no scheme at all)</text>
+    <text x="616" y="122" text-anchor="middle">the file's address: 64 hexadecimal digits, made from its content</text>
+    <text x="616" y="142" text-anchor="middle" font-size="13">the same bytes always have the same address, and what is at an address never changes</text>
+  </g>
+</svg>

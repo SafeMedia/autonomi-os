@@ -1,0 +1,23 @@
+{
+  "sdk": 1,
+  "id": "penguin-glide",
+  "name": "Penguin Glide",
+  "version": "1.0.0",
+  "publisher": "Autonomi OS",
+  "entry": "index.html",
+  "icon": "icon.webp",
+  "permissions": [
+    {
+      "key": "audio",
+      "reason": "Plays the wind and the game's sounds."
+    },
+    {
+      "key": "storage",
+      "reason": "Keeps your best run on this computer."
+    }
+  ],
+  "window": {
+    "defaultSize": { "width": 900, "height": 560 },
+    "singleton": true
+  }
+}

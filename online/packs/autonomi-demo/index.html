@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Autonomi Demo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Autonomi Demo</h1>
+      <p class="note">
+        Reads and uploads files on the Autonomi network through the OS
+        (window.os.autonomi). A development pack, for testing.
+      </p>
+      <section aria-labelledby="read-heading">
+        <h2 id="read-heading">Read a file</h2>
+        <label for="address">Address</label>
+        <input
+          id="address"
+          autocomplete="off"
+          placeholder="Autonomi Address"
+          spellcheck="false"
+        />
+        <div class="buttons">
+          <button id="head" type="button">Head</button>
+          <button id="download" type="button">Download</button>
+          <button id="cancel" disabled type="button">Cancel</button>
+          <button id="browse" type="button">Open in Autonomi Browser</button>
+        </div>
+        <p id="summary" role="status"></p>
+        <video id="player" controls hidden></video>
+        <img id="picture" alt="The downloaded picture" hidden />
+      </section>
+      <section aria-labelledby="upload-heading">
+        <h2 id="upload-heading">Upload a file</h2>
+        <input id="file" aria-label="File to upload" type="file" />
+        <div class="buttons">
+          <button id="upload" disabled type="button">Upload</button>
+          <button id="stop" disabled type="button">Cancel upload</button>
+        </div>
+      </section>
+      <h2>Progress</h2>
+      <ol id="log" aria-label="Progress"></ol>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

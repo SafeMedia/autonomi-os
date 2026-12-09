@@ -1,0 +1,32 @@
+body {
+  margin: 0;
+  background: #f6f7fb;
+  color: #1b1d24;
+  font: 15px/1.5 system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  gap: 12px;
+  padding: 24px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+p {
+  margin: 0;
+  color: #4a4f5c;
+}
+
+button {
+  justify-self: start;
+  padding: 8px 16px;
+  border: 1px solid #b8bdc9;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}

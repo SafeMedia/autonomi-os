@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>Select part of a picture</title>
+	<link href="coUA.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+	<h1>Select part of a picture</h1>
+	<h2>Making a selection</h2>
+	<ul>
+		<li><b>Select</b> <img class="tool" src="p_sel.gif" width="15" height="11" alt="Select">: drag a rectangle around the part you want.</li>
+		<li><b>Free-Form Select</b> <img class="tool" src="p_free.gif" width="15" height="11" alt="Free-Form Select">: draw around the part you want, in any shape. When you let go, the shape is closed with a straight line.</li>
+		<li><b>Edit &gt; Select All</b> (<kbd>Ctrl+A</kbd>) selects the whole picture.</li>
+	</ul>
+	<p>A dashed frame marks the selection. Press <kbd>Esc</kbd>, or click outside the selection, to drop it; the pixels stay where they are.</p>
+	<h2>Moving, copying and resizing</h2>
+	<ul>
+		<li>Drag the selection by its inside to move it. The arrow keys move it one pixel at a time.</li>
+		<li>Hold <kbd>Ctrl</kbd> when you start to drag, and a copy stays behind.</li>
+		<li>Hold <kbd>Shift</kbd> while dragging to leave a trail of copies along the way.</li>
+		<li>Drag one of the eight handles of a rectangular selection to resize it. <kbd>+</kbd> doubles its size and <kbd>-</kbd> halves it.</li>
+	</ul>
+	<h2>Clipboard</h2>
+	<p><b>Edit &gt; Cut</b> (<kbd>Ctrl+X</kbd>), <b>Copy</b> (<kbd>Ctrl+C</kbd>) and <b>Paste</b> (<kbd>Ctrl+V</kbd>) work on the selection. A pasted picture appears as a new selection in the top-left corner of the view; drag it where you want it and click outside it to set it down. If the pasted picture is larger than the canvas, Paint offers to enlarge the canvas.</p>
+	<p><b>Edit &gt; Clear Selection</b> (<kbd>Delete</kbd>) removes the selected part, leaving the background color (or nothing, in a transparent picture).</p>
+	<p><b>Edit &gt; Copy To</b> saves the selection as a file; <b>Edit &gt; Paste From</b> brings a file in as a selection.</p>
+	<h2>Opaque and transparent selections</h2>
+	<p>With a selection tool chosen, two pictures appear below the toolbox:</p>
+	<ul>
+		<li><img src="p_opaq.gif" width="26" height="16" alt="opaque" class="tool"> <b>Opaque</b>: the selection covers everything under it when you move it.</li>
+		<li><img src="p_trans.gif" width="26" height="16" alt="transparent" class="tool"> <b>Transparent</b>: pixels of the selection that have the background color are see-through, so the picture under them shows.</li>
+	</ul>
+	<p><b>Image &gt; Draw Opaque</b> in the menu is the same switch.</p>
+	<h2>Changing a selection</h2>
+	<p>The commands of the <b>Image</b> menu (Flip/Rotate, Stretch/Skew, Invert Colors) work on the selection alone while there is one.</p>
+</body>
+</html>

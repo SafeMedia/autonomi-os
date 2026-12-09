@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>TinyMCE</title>
+    <style>
+      html,
+      body {
+        background: #202124;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        width: 100%;
+      }
+
+      #app {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        width: 100%;
+      }
+
+      #toolbar {
+        flex: none;
+      }
+
+      #editor {
+        background-color: #202124;
+        box-sizing: border-box;
+        color: #bdc1c6;
+        flex: 1 1 auto;
+        font-family:
+          "Segoe UI", system-ui, Roboto, "Helvetica Neue", sans-serif;
+        line-height: 1.4;
+        min-height: 0;
+        outline: none;
+        overflow: auto;
+        padding: 1rem;
+        scrollbar-color: rgb(77 77 77) rgb(23 23 23);
+      }
+
+      #editor a {
+        color: #8ab4f8;
+      }
+
+      #editor table {
+        border-collapse: collapse;
+      }
+
+      #editor table:not([cellpadding]) td,
+      #editor table:not([cellpadding]) th {
+        padding: 0.4rem;
+      }
+
+      #editor hr,
+      #editor table[border]:not([border="0"]) td,
+      #editor table[border]:not([border="0"]) th {
+        border-color: #3c4043;
+        border-style: solid;
+      }
+
+      #editor table[border]:not([border="0"]) td,
+      #editor table[border]:not([border="0"]) th {
+        border-width: 1px;
+      }
+
+      #editor hr {
+        border-width: 1px 0 0;
+      }
+
+      #editor figure {
+        display: table;
+        margin: 1rem auto;
+      }
+
+      #editor figure figcaption {
+        color: #777;
+        display: block;
+        margin-top: 0.25rem;
+        text-align: center;
+      }
+
+      #editor code {
+        background-color: #3c4043;
+        border-radius: 3px;
+        padding: 0.1rem 0.2rem;
+      }
+
+      #editor:not([dir="rtl"]) blockquote {
+        border-left: 2px solid #3c4043;
+        margin-left: 1.5rem;
+        padding-left: 1rem;
+      }
+
+      #editor[dir="rtl"] blockquote {
+        border-right: 2px solid #3c4043;
+        margin-right: 1.5rem;
+        padding-right: 1rem;
+      }
+
+      #editor img {
+        height: auto;
+        max-width: 100%;
+      }
+
+      #message {
+        box-sizing: border-box;
+        color: #f48771;
+        font-family: sans-serif;
+        font-size: 13px;
+        left: 0;
+        margin: 0;
+        padding: 12px;
+        position: absolute;
+        top: 0;
+        width: 100%;
+      }
+
+      #message[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div id="toolbar"></div>
+      <div id="editor" aria-label="Document"></div>
+    </div>
+    <p id="message" role="alert" hidden></p>
+    <script src="tinymce.min.js"></script>
+  </body>
+</html>

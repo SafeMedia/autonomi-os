@@ -1,0 +1,690 @@
+import { basename, dirname, join } from "path";
+import { useEffect, useState } from "react";
+import {
+  DOWNLOAD_FILE_LABEL,
+  UPLOAD_FILE_LABEL,
+} from "components/apps/AutonomiDownload/constants";
+import { WALLPAPER_MENU } from "components/system/Desktop/Wallpapers/constants";
+import { getIconByFileExtension } from "components/system/Files/FileEntry/functions";
+import {
+  ADD_DESKTOP_ICON_LABEL,
+  addDesktopIconItems,
+  readStartMenuApps,
+  type StartMenuApp,
+  type StartMenuEntry,
+} from "components/system/Files/FileManager/desktopIcons";
+import { type FolderActions } from "components/system/Files/FileManager/useFolder";
+import {
+  type SortBy,
+  type SortByOrder,
+} from "components/system/Files/FileManager/useSortBy";
+import {
+  useFileSystemActions,
+  usePasteList,
+  useRootFs,
+} from "contexts/fileSystem";
+import { getMountUrl, isMountedFolder } from "contexts/fileSystem/core";
+import {
+  type FileChange,
+  subscribeFileChanges,
+} from "contexts/fileSystem/fileChanges";
+import { useMenuActions } from "contexts/menu";
+import {
+  type CaptureTriggerEvent,
+  type ContextMenuCapture,
+} from "contexts/menu/useMenuContextState";
+import { getProcess, useProcessesActions } from "contexts/process";
+import processDirectory from "contexts/process/directory";
+import {
+  useCloseEffect,
+  useIconPositions,
+  useSessionActions,
+  useSortOrder,
+  useWallpaperImage,
+} from "contexts/session";
+import { useWebGPUCheck } from "hooks/useWebGPUCheck";
+import { isAppDataPath } from "utils/apps/fileHandles";
+import { CLOSE_EFFECT_NAMES } from "utils/closeEffect";
+import {
+  AUTONOMI_ICON,
+  DESKTOP_PATH,
+  FOLDER_ICON,
+  INDEX_FILE,
+  MENU_SEPERATOR,
+  MOUNTABLE_EXTENSIONS,
+  PROCESS_DELIMITER,
+  START_MENU_PATH,
+} from "utils/constants";
+import {
+  blobToBuffer,
+  generatePrettyTimestamp,
+  getExtension,
+  isFileSystemMappingSupported,
+  isFirefox,
+  isGlobalMusicVisualizationRunning,
+  isSafari,
+  stopGlobalMusicVisualization,
+  updateIconPositions,
+} from "utils/functions";
+
+const NEW_FOLDER = "New folder";
+const START_MENU_READ_TIMEOUT_MS = 3000;
+const NEW_TEXT_DOCUMENT = "New Text Document.txt";
+const NEW_RTF_DOCUMENT = "New Rich Text Document.whtml";
+
+const updateSortBy =
+  (value: SortBy, defaultIsAscending: boolean) =>
+  ([sortBy, isAscending]: SortByOrder): SortByOrder => [
+    value,
+    sortBy === value ? !isAscending : defaultIsAscending,
+  ];
+
+const CAPTURE_FPS = 30;
+const MIME_TYPE_VIDEO_WEBM = "video/webm";
+const MIME_TYPE_VIDEO_MP4 = "video/mp4";
+
+let currentMediaStream: MediaStream | undefined;
+let currentMediaRecorder: MediaRecorder | undefined;
+
+const captureScreen = async ({
+  updateFolder,
+  writeFile,
+}: Pick<
+  ReturnType<typeof useFileSystemActions>,
+  "updateFolder" | "writeFile"
+>): Promise<void> => {
+  if (currentMediaRecorder && currentMediaStream) {
+    const { active: wasActive } = currentMediaStream;
+
+    try {
+      currentMediaStream.getTracks().forEach((track) => track.stop());
+    } catch {
+      // empty
+    }
+
+    currentMediaRecorder = undefined;
+    currentMediaStream = undefined;
+
+    if (wasActive) return;
+  }
+
+  const isFirefoxOrSafari = isFirefox() || isSafari();
+  const displayMediaOptions: DisplayMediaStreamOptions &
+    MediaStreamConstraints = {
+    video: isSafari() ? true : { frameRate: CAPTURE_FPS },
+    ...(!isFirefoxOrSafari && {
+      preferCurrentTab: true,
+      selfBrowserSurface: "include",
+      surfaceSwitching: "include",
+      systemAudio: "include",
+    }),
+  };
+
+  try {
+    currentMediaStream =
+      await navigator.mediaDevices.getDisplayMedia(displayMediaOptions);
+  } catch (error) {
+    console.error("Failed to start screen capture.", error);
+    currentMediaStream = undefined;
+    return;
+  }
+
+  const [currentVideoTrack] = currentMediaStream.getVideoTracks();
+  const { height, width } = currentVideoTrack.getSettings();
+  const supportsWebm = MediaRecorder.isTypeSupported(MIME_TYPE_VIDEO_WEBM);
+  const fileName = `Screen Capture ${generatePrettyTimestamp()}.${
+    supportsWebm ? "webm" : "mp4"
+  }`;
+
+  currentMediaRecorder = new MediaRecorder(currentMediaStream, {
+    bitsPerSecond: height && width ? height * width * CAPTURE_FPS : undefined,
+    mimeType: supportsWebm ? MIME_TYPE_VIDEO_WEBM : MIME_TYPE_VIDEO_MP4,
+  });
+
+  const capturePath = join(DESKTOP_PATH, fileName);
+  const startTime = Date.now();
+  const writeCapture = async (capture: Blob): Promise<void> => {
+    await writeFile(capturePath, await blobToBuffer(capture));
+    updateFolder(DESKTOP_PATH, fileName);
+  };
+
+  currentMediaRecorder.start();
+  currentMediaRecorder.addEventListener("dataavailable", async ({ data }) => {
+    if (!data?.size) return;
+
+    if (supportsWebm && !isFirefoxOrSafari) {
+      const { default: fixWebmDuration } = await import("fix-webm-duration");
+
+      fixWebmDuration(data, Date.now() - startTime, writeCapture);
+    } else {
+      await writeCapture(data);
+    }
+  });
+};
+
+const useFolderContextMenu = (
+  url: string,
+  {
+    addToFolder,
+    newPath,
+    pasteToFolder,
+    sortByOrder: [[sortBy, isAscending], setSortBy],
+  }: FolderActions,
+  isDesktop?: boolean,
+  isStartMenu?: boolean,
+  ready = true
+): ContextMenuCapture => {
+  const { contextMenu } = useMenuActions();
+  const {
+    createPath,
+    exists,
+    mapFs,
+    readdir,
+    readFile,
+    stat,
+    updateFolder,
+    writeFile,
+  } = useFileSystemActions();
+  const [startMenuApps, setStartMenuApps] = useState<StartMenuEntry[]>([]);
+
+  useEffect((): (() => void) | undefined => {
+    if (!isDesktop || !ready) return undefined;
+
+    const fs = { readdir, readFile, stat };
+    let current = true;
+    const refresh = (): Promise<void> =>
+      readStartMenuApps(fs)
+        .then((apps) => {
+          if (current) setStartMenuApps(apps);
+        })
+        .catch(() => {
+          // empty
+        });
+
+    const inStartMenu = (path: string): boolean =>
+      path === START_MENU_PATH || path.startsWith(`${START_MENU_PATH}/`);
+    const touchesStartMenu = (change: FileChange): boolean => {
+      switch (change.type) {
+        case "folder":
+          return inStartMenu(change.folder);
+        case "moved":
+          return inStartMenu(change.from) || inStartMenu(change.to);
+        default:
+          return inStartMenu(change.path);
+      }
+    };
+
+    const first =
+      typeof window.requestIdleCallback === "function"
+        ? window.requestIdleCallback(
+            () => {
+              refresh().catch(() => {
+                // empty
+              });
+            },
+            { timeout: START_MENU_READ_TIMEOUT_MS }
+          )
+        : window.setTimeout(() => {
+            refresh().catch(() => {
+              // empty
+            });
+          }, 0);
+
+    const stop = subscribeFileChanges((change) => {
+      if (touchesStartMenu(change)) {
+        refresh().catch(() => {
+          // empty
+        });
+      }
+    });
+
+    return () => {
+      current = false;
+      if (typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(first);
+      } else {
+        window.clearTimeout(first);
+      }
+      stop();
+    };
+  }, [isDesktop, readdir, readFile, ready, stat]);
+  const pasteList = usePasteList();
+  const rootFs = useRootFs();
+  const {
+    setCloseEffect,
+    setForegroundId,
+    setIconPositions,
+    setWallpaper: setSessionWallpaper,
+    updateRecentFiles,
+  } = useSessionActions();
+  const closeEffect = useCloseEffect();
+  const iconPositions = useIconPositions();
+  const [desktopSortOrder] = useSortOrder(DESKTOP_PATH);
+  const wallpaperImage = useWallpaperImage();
+  const { minimize, open } = useProcessesActions();
+  const updateSorting = (
+    value: "" | SortBy,
+    defaultIsAscending: boolean
+  ): void => {
+    setIconPositions((currentIconPositions) =>
+      Object.fromEntries(
+        Object.entries(currentIconPositions).filter(
+          ([entryPath]) => dirname(entryPath) !== url
+        )
+      )
+    );
+    setSortBy(
+      value === ""
+        ? ([currentValue]) => [currentValue, defaultIsAscending]
+        : updateSortBy(value, defaultIsAscending)
+    );
+  };
+  const canCapture =
+    isDesktop &&
+    typeof window !== "undefined" &&
+    typeof navigator?.mediaDevices?.getDisplayMedia === "function" &&
+    (window?.MediaRecorder?.isTypeSupported(MIME_TYPE_VIDEO_WEBM) ||
+      window?.MediaRecorder?.isTypeSupported(MIME_TYPE_VIDEO_MP4));
+  const hasWebGPU = useWebGPUCheck();
+  const updateDesktopIconPositions = (
+    names: string[],
+    event?: CaptureTriggerEvent
+  ): void => {
+    if (event && isDesktop) {
+      const { clientX: x, clientY: y } =
+        "TouchEvent" in window && event.nativeEvent instanceof TouchEvent
+          ? event.nativeEvent.touches[0]
+          : (event.nativeEvent as MouseEvent);
+
+      updateIconPositions(
+        DESKTOP_PATH,
+        event.target as HTMLElement,
+        iconPositions,
+        desktopSortOrder,
+        { x, y },
+        names,
+        setIconPositions,
+        exists
+      );
+    }
+  };
+  const newEntry = async (
+    entryName: string,
+    data?: Buffer,
+    event?: CaptureTriggerEvent
+  ): Promise<string> =>
+    newPath(entryName, data, "rename", (name) =>
+      updateDesktopIconPositions([name], event)
+    );
+  const addDesktopIcon = async (
+    app: StartMenuApp,
+    event?: CaptureTriggerEvent
+  ): Promise<void> => {
+    const name = basename(app.path);
+
+    if (await exists(join(DESKTOP_PATH, name))) return;
+
+    const created = await createPath(
+      name,
+      DESKTOP_PATH,
+      await readFile(app.path)
+    );
+
+    if (created) {
+      updateFolder(DESKTOP_PATH, created);
+      updateDesktopIconPositions([created], event);
+    }
+  };
+
+  return contextMenu((event) => {
+    const { offsetX, offsetY, target } = (event as React.MouseEvent)
+      .nativeEvent;
+    const targetElement = target as HTMLElement;
+
+    if (!isDesktop && !isStartMenu && offsetX > targetElement.clientWidth) {
+      const SCROLL_BUTTON_HEIGHT = 17;
+      const SCROLL_ITERATION_HEIGHT = 44;
+
+      return [
+        {
+          action: () => {
+            let top = 0;
+
+            if (offsetY > targetElement.clientHeight - SCROLL_BUTTON_HEIGHT) {
+              top = targetElement.scrollHeight;
+            } else if (offsetY > SCROLL_BUTTON_HEIGHT) {
+              const scrollBarButtonsHeight = SCROLL_BUTTON_HEIGHT * 2;
+
+              top = Math.round(
+                (targetElement.scrollHeight *
+                  (offsetY - scrollBarButtonsHeight)) /
+                  (targetElement.clientHeight - scrollBarButtonsHeight)
+              );
+            }
+
+            targetElement.scrollTo({
+              behavior: "instant",
+              top,
+            });
+          },
+          label: "Scroll Here",
+        },
+        MENU_SEPERATOR,
+        {
+          action: () => {
+            targetElement.scrollTo({
+              behavior: "instant",
+              top: 0,
+            });
+          },
+          label: "Top",
+        },
+        {
+          action: () => {
+            targetElement.scrollTo({
+              behavior: "instant",
+              top: targetElement.scrollHeight,
+            });
+          },
+          label: "Bottom",
+        },
+        MENU_SEPERATOR,
+        {
+          action: () => {
+            targetElement.scrollBy({
+              behavior: "instant",
+              top: -targetElement.clientHeight,
+            });
+          },
+          label: "Page Up",
+        },
+        {
+          action: () => {
+            targetElement.scrollBy({
+              behavior: "instant",
+              top: targetElement.clientHeight,
+            });
+          },
+          label: "Page Down",
+        },
+        MENU_SEPERATOR,
+        {
+          action: () => {
+            targetElement.scrollBy({
+              behavior: "instant",
+              top: -SCROLL_ITERATION_HEIGHT,
+            });
+          },
+          label: "Scroll Up",
+        },
+        {
+          action: () => {
+            targetElement.scrollBy({
+              behavior: "instant",
+              top: SCROLL_ITERATION_HEIGHT,
+            });
+          },
+          label: "Scroll Down",
+        },
+      ];
+    }
+
+    const ADD_FILE = {
+      action: () =>
+        addToFolder().then((files) => updateDesktopIconPositions(files, event)),
+      label: "Add file(s)",
+    };
+    const MAP_DIRECTORY = {
+      action: () =>
+        mapFs(url)
+          .then((mappedFolder) => {
+            updateDesktopIconPositions([mappedFolder], event);
+            updateFolder(url, mappedFolder);
+            open("FileExplorer", { url: join(url, mappedFolder) });
+          })
+          .catch(() => {
+            // empty
+          }),
+      label: "Map directory",
+    };
+    const FS_COMMANDS = [
+      ADD_FILE,
+      ...(isFileSystemMappingSupported() ? [MAP_DIRECTORY] : []),
+    ];
+    const isMusicVisualizationRunning = isGlobalMusicVisualizationRunning();
+    const mountUrl = getMountUrl(url, rootFs?.mntMap || {});
+    const isReadOnly =
+      MOUNTABLE_EXTENSIONS.has(getExtension(url)) ||
+      (mountUrl && !isMountedFolder(rootFs?.mntMap[mountUrl]));
+    const hasCustomOrder =
+      isDesktop &&
+      Object.keys(iconPositions).some(
+        (entryPath) => dirname(entryPath) === url
+      );
+
+    return [
+      {
+        label: "Sort by",
+        menu: [
+          {
+            action: () => updateSorting("name", true),
+            label: "Name",
+            toggle: !hasCustomOrder && sortBy === "name",
+          },
+          {
+            action: () => updateSorting("size", false),
+            label: "Size",
+            toggle: !hasCustomOrder && sortBy === "size",
+          },
+          {
+            action: () => updateSorting("type", true),
+            label: "Item type",
+            toggle: !hasCustomOrder && sortBy === "type",
+          },
+          {
+            action: () => updateSorting("date", false),
+            label: "Date modified",
+            toggle: !hasCustomOrder && sortBy === "date",
+          },
+          ...(hasCustomOrder
+            ? []
+            : [
+                MENU_SEPERATOR,
+                {
+                  action: () => updateSorting("", true),
+                  label: "Ascending",
+                  toggle: isAscending,
+                },
+                {
+                  action: () => updateSorting("", false),
+                  label: "Descending",
+                  toggle: !isAscending,
+                },
+              ]),
+        ],
+      },
+      { action: () => updateFolder(url), label: "Refresh" },
+      ...(isDesktop
+        ? [
+            MENU_SEPERATOR,
+            {
+              label: "Background",
+              menu: [
+                ...(isMusicVisualizationRunning
+                  ? [
+                      {
+                        action: stopGlobalMusicVisualization,
+                        checked: true,
+                        label: "Music Visualization",
+                      },
+                      MENU_SEPERATOR,
+                    ]
+                  : []),
+                ...WALLPAPER_MENU.filter(
+                  ({ requiresWebGPU }) => !requiresWebGPU || hasWebGPU
+                ).map(({ hasAlt = true, id, name }) => ({
+                  action: () => {
+                    if (isMusicVisualizationRunning) {
+                      stopGlobalMusicVisualization();
+                    }
+                    setSessionWallpaper(
+                      `${id}${
+                        hasAlt &&
+                        wallpaperImage.startsWith(id) &&
+                        !wallpaperImage.endsWith(" ALT")
+                          ? " ALT"
+                          : ""
+                      }`
+                    );
+                  },
+                  label: name || id,
+                  toggle: hasAlt
+                    ? wallpaperImage.startsWith(id)
+                    : wallpaperImage === id,
+                })),
+              ],
+            },
+            {
+              label: "Window close effect",
+              menu: CLOSE_EFFECT_NAMES.map((effectName) => ({
+                action: () => setCloseEffect(effectName),
+                label: effectName,
+                toggle: closeEffect === effectName,
+              })),
+            },
+            ...(canCapture
+              ? [
+                  {
+                    action: () => captureScreen({ updateFolder, writeFile }),
+                    label: currentMediaStream?.active
+                      ? "Stop screen capture"
+                      : "Capture screen",
+                  },
+                ]
+              : []),
+          ]
+        : []),
+      ...(isReadOnly
+        ? []
+        : [
+            MENU_SEPERATOR,
+            ...FS_COMMANDS,
+            {
+              action: () => open("Terminal", { url }),
+              label: "Open Terminal here",
+            },
+            MENU_SEPERATOR,
+            {
+              action: () => pasteToFolder(event),
+              disabled: Object.keys(pasteList).length === 0,
+              label: "Paste",
+            },
+            MENU_SEPERATOR,
+            {
+              label: "New",
+              menu: [
+                {
+                  action: () => newEntry(NEW_FOLDER, undefined, event),
+                  icon: FOLDER_ICON,
+                  label: "Folder",
+                },
+                MENU_SEPERATOR,
+                {
+                  action: () =>
+                    newEntry(NEW_RTF_DOCUMENT, Buffer.from(""), event),
+                  icon: getIconByFileExtension(".whtml"),
+                  label: "Rich Text Document",
+                },
+                {
+                  action: () =>
+                    newEntry(NEW_TEXT_DOCUMENT, Buffer.from(""), event),
+                  icon: getIconByFileExtension(".txt"),
+                  label: "Text Document",
+                },
+              ],
+            },
+            ...(isAppDataPath(url)
+              ? []
+              : [
+                  {
+                    icon: AUTONOMI_ICON,
+                    label: "Autonomi",
+                    menu: [
+                      {
+                        action: () =>
+                          open("AutonomiAddFile", { autonomiFolder: url }),
+                        icon: processDirectory.AutonomiAddFile.icon,
+                        label: UPLOAD_FILE_LABEL,
+                      },
+                      {
+                        action: () =>
+                          open("AutonomiDownload", { autonomiFolder: url }),
+                        icon: processDirectory.AutonomiDownload.icon,
+                        label: DOWNLOAD_FILE_LABEL,
+                      },
+                    ],
+                  },
+                ]),
+            ...(isDesktop
+              ? [
+                  {
+                    label: ADD_DESKTOP_ICON_LABEL,
+                    menu: addDesktopIconItems(startMenuApps, (app) => {
+                      addDesktopIcon(app, event).catch(() => {
+                        // empty
+                      });
+                    }),
+                  },
+                ]
+              : []),
+            ...(isDesktop
+              ? []
+              : [
+                  MENU_SEPERATOR,
+                  {
+                    action: () => {
+                      const activePid = `Properties${PROCESS_DELIMITER}${url}`;
+                      const activeProcess = getProcess(activePid);
+
+                      if (activeProcess) {
+                        if (activeProcess.minimized) minimize(activePid);
+
+                        setForegroundId(activePid);
+                      } else {
+                        open("Properties", { url });
+                      }
+                    },
+                    label: "Properties",
+                  },
+                ]),
+          ]),
+      ...(isDesktop
+        ? [
+            MENU_SEPERATOR,
+            {
+              action: async () => {
+                if (!(await exists(INDEX_FILE))) {
+                  const response = await fetch(document.location.href);
+                  const buffer = Buffer.from(await response.arrayBuffer());
+
+                  await writeFile(INDEX_FILE, buffer);
+
+                  updateFolder(dirname(INDEX_FILE), basename(INDEX_FILE));
+                }
+
+                open("app-monaco", { url: INDEX_FILE });
+                updateRecentFiles(INDEX_FILE, "app-monaco");
+              },
+              label: "View page source",
+            },
+            {
+              action: () => open("DevTools", { url: "dom" }),
+              label: "Inspect",
+            },
+          ]
+        : []),
+    ];
+  });
+};
+
+export default useFolderContextMenu;

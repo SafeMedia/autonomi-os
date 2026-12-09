@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Vim</title>
+    <style>
+      html,
+      body {
+        height: 100%;
+        width: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #222324;
+      }
+
+      #vimjs-container {
+        height: 100%;
+        width: 100%;
+      }
+
+      #vimjs-canvas {
+        display: block;
+        image-rendering: pixelated;
+        outline: none;
+      }
+
+      #vimjs-font-test {
+        position: absolute;
+        visibility: hidden;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="vimjs-container">
+      <canvas
+        id="vimjs-canvas"
+        role="img"
+        aria-label="Vim"
+        tabindex="-1"
+      ></canvas>
+    </div>
+    <div id="vimjs-font-test" aria-hidden="true"></div>
+    <script src="vim.js"></script>
+  </body>
+</html>

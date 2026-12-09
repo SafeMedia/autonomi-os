@@ -1,0 +1,38 @@
+{
+  "sdk": 1,
+  "id": "quake3",
+  "name": "Quake III Arena",
+  "version": "1.0.0",
+  "publisher": "Autonomi OS",
+  "entry": "index.html",
+  "adapter": "adapter.js",
+  "icon": "icon.webp",
+  "permissions": [
+    {
+      "key": "pointerLock",
+      "reason": "Captures the mouse to aim and look around."
+    },
+    {
+      "key": "fullscreen",
+      "reason": "Lets the game ask to fill the screen."
+    },
+    {
+      "key": "audio",
+      "reason": "Plays the game's sound and music."
+    },
+    {
+      "key": "gamepad",
+      "reason": "Lets you play with a game controller."
+    },
+    {
+      "key": "storage",
+      "reason": "Keeps your game settings on this computer."
+    }
+  ],
+  "window": {
+    "defaultSize": { "width": 640, "height": 480 },
+    "lockAspectRatio": true
+  },
+  "eval": true,
+  "bootstrap": { "idbfs": "memfs" }
+}

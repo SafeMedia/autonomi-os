@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "catalogs": [
+    {
+      "id": "open-flash",
+      "app": "ruffle",
+      "kind": "flash",
+      "title": "Open Flash",
+      "path": "ruffle/open-flash.json",
+      "size": 611664,
+      "sha256": "2ad21c8316b141ef67771855cfdb5bacf41e3c3798f25cab9ad749564cf0771c",
+      "autonomi": "4d3ee24659e9bc18f316653698e1ded937d2191624dde1ce92614a5d64da4fba"
+    },
+    {
+      "id": "free-music",
+      "app": "automusic",
+      "kind": "music",
+      "title": "Free music",
+      "path": "automusic/free-music.json",
+      "size": 576872,
+      "sha256": "f891ce5d3526419f25b3d503d5e4f36cf9680a36527ba4f2569e383fce332fca",
+      "autonomi": "7fe8a23c567d2a3ccc832fc3d595a3aecd9d00e9663136581282796bd18f9c70"
+    },
+    {
+      "id": "free-videos",
+      "app": "autotube",
+      "kind": "videos",
+      "title": "Free videos",
+      "path": "autotube/free-videos.json",
+      "size": 259498,
+      "sha256": "60dbd4ef95453d1518f9c5a0026d8f10baa8bb229892c98033f486baa4af509a",
+      "autonomi": "3e59cb09678a26125f68ef2402f78b5f616cd0acfbe42989e52cae7c74969d8f"
+    },
+    {
+      "id": "open-source-programs",
+      "app": "BoxedWine",
+      "kind": "programs",
+      "title": "Open-source programs",
+      "path": "BoxedWine/open-source-programs.json",
+      "size": 15005,
+      "sha256": "4bbc9769eb74ae5cfafd8a4dd45eb736bd3f91e9ad75a967f088a66e0e085923",
+      "autonomi": "eea5666814dfa53d452ff91317d5991f757168727905b7d655d1dfea5b7c52c7"
+    },
+    {
+      "id": "homebrew-games",
+      "app": "Emulator",
+      "kind": "games",
+      "title": "Homebrew games",
+      "path": "Emulator/homebrew-games.json",
+      "size": 747589,
+      "sha256": "e883ff827251916083885a322931a880977fa2d5c09507680e5a4f7d22bf8d28",
+      "autonomi": "441f8e94f6252d83d3b4afecd36adc4fadc9086e8eebe558c28e44d48e941561"
+    },
+    {
+      "id": "open-library",
+      "app": "PDF",
+      "kind": "documents",
+      "title": "Open library",
+      "path": "PDF/open-library.json",
+      "size": 1466452,
+      "sha256": "21191f8024b1a32dfda2ce110fe5b54b0e92d4beb1ef4c2a88d187b7bca86e8d",
+      "autonomi": "61198dd74710537149d939a88436b0a6cf73db8ca4ee446bd708ed47ce570e06"
+    },
+    {
+      "id": "open-systems",
+      "app": "V86",
+      "kind": "systems",
+      "title": "Open systems",
+      "path": "V86/open-systems.json",
+      "size": 24533,
+      "sha256": "8c6f58c3578d19f99095bbdb0eb5af7c853b7be2f4f7545bb1026c410005e985",
+      "autonomi": "09af11575a8e6fc9ea78c45ac5398df1b89dd2b54cad27814a2b34c0a944d738"
+    },
+    {
+      "id": "known-addresses",
+      "app": "AutonomiBrowser",
+      "kind": "addresses",
+      "title": "Known addresses",
+      "path": "AutonomiBrowser/known-addresses.json",
+      "size": 225246,
+      "sha256": "c1348305c25c141cace4c75aa0cdff14e0c91d7d4ffbf18e08d156ce2da2b961",
+      "autonomi": "b8c945f93bfce43269235853a3f16279ce6f72f52d76b12fa97322dafe2eaf79"
+    }
+  ]
+}

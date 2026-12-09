@@ -1,0 +1,35 @@
+{
+  "sdk": 1,
+  "id": "tic80",
+  "name": "TIC-80",
+  "version": "1.0.0",
+  "publisher": "Autonomi OS",
+  "entry": "index.html",
+  "adapter": "adapter.js",
+  "icon": "icon.webp",
+  "permissions": [
+    {
+      "key": "files.types",
+      "types": [".tic"],
+      "reason": "TIC-80 cartridges."
+    },
+    {
+      "key": "audio",
+      "reason": "Plays the sound and music of cartridges."
+    },
+    {
+      "key": "storage",
+      "reason": "Keeps the cartridges you save and your settings on this computer."
+    },
+    {
+      "key": "gamepad",
+      "reason": "Lets you play with a game controller."
+    }
+  ],
+  "window": {
+    "defaultSize": { "width": 615, "height": 346 },
+    "lockAspectRatio": true
+  },
+  "wasm": true,
+  "bootstrap": { "emscripten": true }
+}

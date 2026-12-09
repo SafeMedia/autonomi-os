@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>SuperTux</title>
+    <style>
+      html,
+      body {
+        height: 100%;
+        width: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #0b1a33;
+      }
+
+      canvas {
+        display: block;
+        height: 100%;
+        width: 100%;
+        outline: none;
+      }
+
+      #loading {
+        align-items: center;
+        background: #0b1a33;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        font:
+          14px system-ui,
+          sans-serif;
+        gap: 10px;
+        inset: 0;
+        justify-content: center;
+        position: fixed;
+        text-align: center;
+      }
+
+      #loading[hidden] {
+        display: none;
+      }
+
+      #loading progress {
+        width: min(60%, 320px);
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="canvas" tabindex="-1" role="img" aria-label="SuperTux"></canvas>
+    <div id="loading" role="status">
+      <p id="loading-text">Loading SuperTux…</p>
+      <progress id="loading-bar" max="1" value="0"></progress>
+    </div>
+    <script>
+      (function () {
+        var DATA_INDEX = "data-index.json";
+        var DATA_ROOT = "/data/";
+        var USER_DIR = "/home/web_user/.local/share/supertux2";
+        var STORE_PREFIX = "fs:";
+        var PARALLEL_READS = 2;
+        var SAVE_DELAY_MS = 1000;
+        var BASE64_CHUNK = 0x8000;
+        var canvas = document.getElementById("canvas");
+        var loading = document.getElementById("loading");
+        var loadingText = document.getElementById("loading-text");
+        var loadingBar = document.getElementById("loading-bar");
+        var getContext = HTMLCanvasElement.prototype.getContext;
+        var autofit = true;
+        var setResolution;
+        var storageWorks = false;
+        var saveTimer;
+        var savedSignature;
+
+        var say = function (text) {
+          loading.hidden = false;
+          loadingText.textContent = text;
+        };
+        var report = function (what, error) {
+          var detail =
+            error && typeof error === "object"
+              ? error.message ||
+                (error.code || error.errno !== undefined
+                  ? "file system error " +
+                    (error.code || "errno " + error.errno)
+                  : JSON.stringify(error))
+              : String(error);
+
+          console.error(
+            "[supertux] " + what + ": " + detail,
+            error && error.stack ? error.stack : ""
+          );
+
+          return detail;
+        };
+
+        HTMLCanvasElement.prototype.getContext = function (type, options) {
+          if (type === "webgl" || type === "webgl2") {
+            options = Object.assign(options || {}, {
+              preserveDrawingBuffer: true,
+            });
+          }
+
+          return getContext.call(this, type, options);
+        };
+        canvas.addEventListener("contextmenu", function (event) {
+          event.preventDefault();
+        });
+
+        var toBase64 = function (bytes) {
+          var binary = "";
+
+          for (var index = 0; index < bytes.length; index += BASE64_CHUNK) {
+            binary += String.fromCharCode.apply(
+              null,
+              bytes.subarray(index, index + BASE64_CHUNK)
+            );
+          }
+
+          return btoa(binary);
+        };
+        var fromBase64 = function (text) {
+          var binary = atob(text);
+          var bytes = new Uint8Array(binary.length);
+
+          for (var index = 0; index < binary.length; index += 1) {
+            bytes[index] = binary.charCodeAt(index);
+          }
+
+          return bytes;
+        };
+        var storedKeys = function (base) {
+          return Object.keys(window.localStorage).filter(function (key) {
+            return key.indexOf(STORE_PREFIX + base) === 0;
+          });
+        };
+        var walkFiles = function (FS, dir, visit) {
+          FS.readdir(dir).forEach(function (name) {
+            if (name === "." || name === "..") return;
+
+            var path =
+              dir.charAt(dir.length - 1) === "/"
+                ? dir + name
+                : dir + "/" + name;
+            var stat = FS.stat(path);
+
+            if (FS.isDir(stat.mode)) walkFiles(FS, path, visit);
+            else if (FS.isFile(stat.mode)) visit(path, stat);
+          });
+        };
+        var signatureOf = function (FS, root) {
+          var parts = [];
+
+          walkFiles(FS, root, function (path, stat) {
+            parts.push(path + ":" + stat.size + ":" + Number(stat.mtime));
+          });
+
+          return parts.join("\n");
+        };
+        var persist = function (FS, root) {
+          var base = root.charAt(root.length - 1) === "/" ? root : root + "/";
+          var signature = signatureOf(FS, root);
+          var kept = {};
+
+          if (signature === savedSignature) return;
+          walkFiles(FS, root, function (path) {
+            var key = STORE_PREFIX + path;
+
+            window.localStorage.setItem(key, toBase64(FS.readFile(path)));
+            kept[key] = true;
+          });
+          storedKeys(base).forEach(function (key) {
+            if (!kept[key]) window.localStorage.removeItem(key);
+          });
+          savedSignature = signature;
+        };
+        var restore = function (FS, root) {
+          var base = root.charAt(root.length - 1) === "/" ? root : root + "/";
+
+          storedKeys(base).forEach(function (key) {
+            var path = key.slice(STORE_PREFIX.length);
+
+            try {
+              FS.mkdirTree(path.slice(0, path.lastIndexOf("/")));
+              FS.writeFile(path, fromBase64(window.localStorage.getItem(key)));
+            } catch (error) {
+              report("could not restore " + path, error);
+            }
+          });
+          savedSignature = signatureOf(FS, root);
+        };
+        var installStorage = function () {
+          var FS = Module.FS || window.FS;
+
+          try {
+            window.localStorage.getItem(STORE_PREFIX);
+            storageWorks = true;
+          } catch (error) {
+            report("no storage: saves will not be kept", error);
+          }
+          if (!FS || !window.MEMFS) {
+            report("file system not reachable", "saves will not be kept");
+            storageWorks = false;
+            return;
+          }
+
+          var kept = {
+            mount: function (mount) {
+              return window.MEMFS.mount(mount);
+            },
+            syncfs: function (mount, populate, callback) {
+              try {
+                if (storageWorks) {
+                  (populate ? restore : persist)(FS, String(mount.mountpoint));
+                }
+                callback(null);
+              } catch (error) {
+                report("could not keep the saves", error);
+                callback(error);
+              }
+            },
+          };
+
+          try {
+            FS.mkdirTree(USER_DIR);
+            FS.mount(kept, {}, USER_DIR);
+            if (storageWorks) restore(FS, USER_DIR);
+          } catch (error) {
+            report("could not mount the user folder", error);
+            storageWorks = false;
+          }
+        };
+        var saveNow = function () {
+          window.clearTimeout(saveTimer);
+          saveTimer = undefined;
+          try {
+            Module.FS.syncfs(false, function () {});
+          } catch (error) {
+            report("could not keep the saves", error);
+          }
+        };
+
+        var running = false;
+
+        window.supertux2_syncfs = function () {
+          if (!running) {
+            running = true;
+            loading.hidden = true;
+            resize();
+            canvas.focus();
+          }
+          if (saveTimer === undefined) {
+            saveTimer = window.setTimeout(saveNow, SAVE_DELAY_MS);
+          }
+        };
+        window.supertux2_ispersistent = function () {
+          return storageWorks ? 1 : 0;
+        };
+        window.supertux_loadFiles = function () {};
+        window.supertux_setAutofit = function (on) {
+          autofit = Boolean(on);
+          resize();
+        };
+        window.supertux_onready = function () {};
+        window.addEventListener("pagehide", saveNow);
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "hidden") saveNow();
+        });
+
+        var resize = function () {
+          if (!autofit || !setResolution || !running) return;
+          try {
+            setResolution(window.innerWidth, window.innerHeight);
+          } catch (error) {
+            report("could not resize", error);
+          }
+        };
+        window.addEventListener("resize", resize);
+
+        var urlOf = function (path) {
+          return window.os && window.os.loader
+            ? window.os.loader.url(path)
+            : path;
+        };
+        var readChunk = function (name) {
+          var url = urlOf(name);
+
+          return fetch(url)
+            .then(function (response) {
+              if (!response.ok) throw new Error(name + " is missing");
+
+              return response.arrayBuffer();
+            })
+            .then(function (buffer) {
+              if (url.indexOf("blob:") === 0) URL.revokeObjectURL(url);
+
+              return buffer;
+            });
+        };
+        var loadData = function (FS) {
+          return fetch(urlOf(DATA_INDEX))
+            .then(function (response) {
+              if (!response.ok) throw new Error(DATA_INDEX + " is missing");
+
+              return response.json();
+            })
+            .then(function (index) {
+              var made = {};
+              var done = 0;
+              var next = 0;
+              var byChunk = index.chunks.map(function () {
+                return [];
+              });
+
+              index.files.forEach(function (file) {
+                byChunk[file[1]].push(file);
+              });
+              FS.mkdirTree(DATA_ROOT);
+
+              var readOne = function () {
+                if (next >= index.chunks.length) return Promise.resolve();
+
+                var chunk = next;
+
+                next += 1;
+
+                return readChunk(index.chunks[chunk]).then(function (buffer) {
+                  byChunk[chunk].forEach(function (file) {
+                    var path = file[0];
+                    var slash = path.lastIndexOf("/");
+
+                    if (slash > 0) {
+                      var dir = DATA_ROOT + path.slice(0, slash);
+
+                      if (!made[dir]) {
+                        FS.mkdirTree(dir);
+                        made[dir] = true;
+                      }
+                    }
+                    FS.writeFile(
+                      DATA_ROOT + path,
+                      new Uint8Array(buffer, file[2], file[3]),
+                      { canOwn: true }
+                    );
+                  });
+                  done += 1;
+                  loadingBar.value = done / index.chunks.length;
+                  loadingText.textContent =
+                    "Loading SuperTux… " +
+                    Math.round((done / index.chunks.length) * 100) +
+                    "%";
+
+                  return readOne();
+                });
+              };
+              var readers = [];
+
+              for (var reader = 0; reader < PARALLEL_READS; reader += 1) {
+                readers.push(readOne());
+              }
+
+              return Promise.all(readers);
+            });
+        };
+
+        window.addEventListener("error", function (event) {
+          var error = event.error;
+          var message = event.message;
+
+          if (typeof error === "number" && Module.ccall) {
+            try {
+              message = Module.ccall(
+                "getExceptionMessage",
+                "string",
+                ["number"],
+                [error]
+              );
+            } catch (ignored) {
+              // empty
+            }
+          }
+          say("SuperTux stopped: " + message);
+        });
+
+        var Module = (window.Module = {
+          canvas: canvas,
+          preRun: [installStorage],
+          print: function (text) {
+            console.log(text);
+          },
+          printErr: function (text) {
+            console.warn(text);
+          },
+          onRuntimeInitialized: function () {
+            setResolution = Module.cwrap("set_resolution", null, [
+              "number",
+              "number",
+            ]);
+            loadData(Module.FS)
+              .then(function () {
+                say("Starting SuperTux…");
+                Module.callMain([]);
+              })
+              .catch(function (error) {
+                say(
+                  "SuperTux could not start: " +
+                    report("could not start", error)
+                );
+              });
+          },
+        });
+      })();
+    </script>
+    <script src="supertux2.js"></script>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="200" viewBox="0 0 1200 200" role="img" aria-label="Sound, video and files">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1b33"/>
+      <stop offset="1" stop-color="#7a3b2e"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd166" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="200" rx="20" fill="url(#sky)"/>
+  <g fill="#ffffff" opacity="0.6">
+    <circle cx="420" cy="30" r="1.4"/>
+    <circle cx="760" cy="22" r="1.2"/>
+    <circle cx="980" cy="48" r="1.5"/>
+    <circle cx="1120" cy="26" r="1.2"/>
+    <circle cx="640" cy="60" r="1"/>
+  </g>
+  <polygon points="118,66 760,14 760,118" fill="url(#beam)"/>
+  <path d="M0 176 C 150 162, 300 190, 460 176 S 760 162, 920 180 S 1120 192, 1200 178 L1200 200 L0 200 Z" fill="#0b3f52" opacity="0.8"/>
+  <path d="M70 172 C 90 156, 146 156, 166 172 L170 182 L66 182 Z" fill="#102a3b"/>
+  <path d="M104 88 L132 88 L138 172 L98 172 Z" fill="#f4f7fb"/>
+  <path d="M106 106 L130 106 L131 122 L105 122 Z" fill="#e63946"/>
+  <path d="M103 140 L133 140 L134 156 L102 156 Z" fill="#e63946"/>
+  <rect x="99" y="82" width="38" height="7" rx="2" fill="#1d3557"/>
+  <rect x="108" y="60" width="20" height="22" rx="3" fill="#ffd166"/>
+  <rect x="106" y="56" width="24" height="5" rx="1.5" fill="#1d3557"/>
+  <path d="M108 56 Q118 40 128 56 Z" fill="#e63946"/>
+  <circle cx="118" cy="38" r="2.5" fill="#ffd166"/>
+  <text x="210" y="98" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="40" font-weight="700" fill="#f4f7fb">Sound, video and files</text>
+  <text x="210" y="136" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19" fill="#cfe7ee">A link can lead to any file, and the browser knows what to do with each</text>
+  <text x="1150" y="178" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#9fd8e3" text-anchor="end" letter-spacing="1">LIGHTHOUSE · PAGE 5 OF 7</text>
+</svg>

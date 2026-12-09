@@ -1,0 +1,215 @@
+Paint pack: third-party notices
+===============================
+
+This file covers:
+
+1. The icon sets the pack's pictures were made from on 2026-10-05: Lucide
+   (ISC License; the icons that came from Feather are MIT) and Microsoft's
+   Fluent Emoji (MIT License).
+2. The other free software inside JS Paint's folder, with the licence each
+   states, and where its full text is in the pack.
+3. The pack's own files, under the Autonomi OS repository's licence.
+
+JS Paint itself is covered by LICENSE.txt. CHANGES.txt lists what was
+changed in this copy.
+
+==============================================================================
+1. Icon sets
+==============================================================================
+
+Lucide (https://lucide.dev, https://github.com/lucide-icons/lucide)
+-------------------------------------------------------------------
+
+From the npm package lucide-static 1.52.0 (fetched 2026-10-05). The 48 icons
+used are kept as SVG files in icons/lucide/ of the Autonomi OS repository and
+drawn into the pack's pictures by scripts/buildPaintAssets.js:
+
+- The toolbox (images/classic/tools.png, tools.svg, tools-and-stuff.png) and
+  the small tool pictures of the help pages and the history (help/p_*.gif):
+  lasso, square-dashed, eraser, paint-bucket, pipette, zoom-in, pencil,
+  brush, spray-can, type, slash, spline, square, pentagon, circle, squircle.
+- The text toolbar (images/text-tools.png): bold, italic, underline,
+  a-arrow-down.
+- The history pictures (help/p_*.png): file, palette, scissors, database,
+  trash-2, flip-horizontal, flip-vertical, contrast, folder-open,
+  clipboard-paste, rotate-cw, rotate-ccw, save, scaling, move-horizontal,
+  move-vertical.
+- The help window (images/chm-16x16.png, help-icons.png,
+  help-viewer-toolbar-icons.png and its grayscale copy): file-question-mark,
+  book, book-open, file-text, folder, panel-left-close, arrow-left,
+  arrow-right, settings, globe, panel-left-open.
+- Eye-gaze mode's undo arrow (images/classic/undo.png, undo.svg): undo-2.
+
+Of these, arrow-left, arrow-right, circle, database, italic, square, trash-2,
+type and zoom-in are among the icons Lucide derives from Feather (MIT, Cole
+Bemis). The package's LICENSE file, word for word:
+
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Fluent Emoji (https://github.com/microsoft/fluentui-emoji)
+----------------------------------------------------------
+
+The message box icons were made from four Fluent Emoji pictures, in their
+Color and Flat styles (fetched 2026-10-05 from the repository's main branch
+and kept in icons/fluent/ of the Autonomi OS repository): Warning
+(images/warning-*), Cross mark (images/error-*), Information (images/info-*)
+and Red question mark (images/question-*). The repository's LICENSE, word
+for word:
+
+MIT License
+
+Copyright (c) Microsoft Corporation.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE
+
+==============================================================================
+2. Other free software inside JS Paint's folder
+==============================================================================
+
+JS Paint's lib/ folder carries the libraries below, as the project
+distributes them. Each is used under the licence its own file or the project
+states; the full texts that the pack carries are named.
+
+- lib/jquery-3.4.1.min.js: jQuery 3.4.1, (c) JS Foundation and other
+  contributors, MIT License (jquery.org/license).
+- lib/gif.js/: gif.js by Johan Nordberg, MIT License
+  (github.com/jnordberg/gif.js, commit 92d27a0).
+- lib/pako-2.0.3.min.js: pako 2.0.3 by Vitaly Puzrin and Andrey Tupitsin,
+  MIT License; zlib parts (C) Jean-loup Gailly and Mark Adler, zlib licence.
+- lib/UPNG.js and lib/UTIF.js: by Photopea (Ivan Kutskir), MIT License.
+- lib/bmp.js: a BMP encoder and decoder based on bmp-js by shaozilee, with
+  changes by Isaiah Odhner, MIT License (stated in the file).
+- lib/pdf.js/: PDF.js 2.8.335 by Mozilla, Apache License 2.0; the full text
+  is lib/pdf.js/LICENSE. lib/pdf.js/web/cmaps/ are Adobe's CMap resources
+  under the BSD-style licence in lib/pdf.js/web/cmaps/LICENSE.
+- lib/anypalette-0.6.0.js: AnyPalette 0.6.0 by Isaiah Odhner, MIT License,
+  bundled with npm packages whose licences the file's header lists: MIT
+  (base64-js, browser-resolve, buffer, css.escape, events, process,
+  readable-stream, safe-buffer, stream-browserify, util-deprecate, xml-js),
+  ISC (inherits, sax) and BSD-3-Clause (ieee754); jdataview is also bundled.
+- lib/FileSaver.js: FileSaver.js by Eli Grey, MIT License.
+- lib/font-detective.js: font-detective, a browserified build whose file
+  states no licence; the project (github.com/1j01/font-detective, Isaiah
+  Odhner) is MIT.
+- lib/libtess.min.js: libtess.js, Copyright 2000 Silicon Graphics, Inc. and
+  Copyright 2015 Google Inc., under the SGI Free Software License B (MIT-
+  style); the full text is at the top of the file.
+- lib/os-gui/: OS-GUI.js by Isaiah Odhner, MIT License. Its blue.css and
+  peggys-pastels.css colour themes name CC BY-SA 3.0; Paint loads only
+  windows-98.css.
+- lib/98.css/: 98.css custom build, Copyright (c) 2020 Jordan Scales, MIT
+  License (github.com/jdan/98.css).
+- lib/imagetracer_v1.2.5.js: imagetracer.js 1.2.5 by Andras Jankovics, The
+  Unlicense (public domain); the full text is at the top of the file.
+- lib/konami.js: a 40-line Konami code key listener; the file names no
+  author or licence. It is part of the JS Paint repository.
+- lib/firebase.js: Firebase JavaScript SDK 4.9.0 by Google, Apache License
+  2.0 (used only by the multi-user sessions, which do not work inside
+  Autonomi OS).
+- lib/tracky-mouse/: Tracky Mouse by Isaiah Odhner, MIT License (full text
+  in lib/tracky-mouse/LICENSE.txt), with clmtrackr (MIT), jsfeat (MIT),
+  stats.js (MIT), TensorFlow.js and its facemesh and blazeface models
+  (Apache License 2.0). Paint's index.html does not load it.
+
+JS Paint's localization/ folder holds its translated menu and message
+strings; the program's own files are under LICENSE.txt.
+
+==============================================================================
+3. The pack's own files
+==============================================================================
+
+manifest.json, adapter.js, CHANGES.txt, LICENSE.txt and this file were
+written for Autonomi OS, and so were, on 2026-10-05, the help pages
+(help/*.html, help/online_support.htm, help/mspaint.hhc, help/mspaint.hhk,
+help/coUA.css), the sound audio/chord.wav (scripts/generateSounds.js) and
+the pictures that scripts/buildPaintAssets.js draws without an icon set: the
+tool option pictures (images/options-*.png and .svg,
+images/classic/options-transparency.png and .svg), the Stretch and Skew
+pictures (images/transforms/*.png), the pointer images/cursors/default.png,
+the help pictures help/p_opaq.gif, p_trans.gif, p_make_opaque.png,
+p_monochrome.png, p_skew_h.png and p_skew_v.png, and the extra cells of
+images/classic/tools-and-stuff.png. icon.webp, which the pack builder adds,
+is the Fluent Emoji artist palette (MIT, as above). They come from the
+Autonomi OS repository, whose licence covers them; here it is, word for
+word:
+
+MIT License
+
+Copyright (c) 2025 Dustin Brett
+Copyright (c) 2025 Safemedia
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

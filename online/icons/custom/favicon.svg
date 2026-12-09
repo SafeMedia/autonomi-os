@@ -1,0 +1,16 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Autonomi OS: a hexagonal network cell whose nodes and links form an A -->
+<defs>
+<linearGradient id="cell" x1="6" y1="4" x2="26" y2="29" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#2FB7C9"/>
+<stop offset="1" stop-color="#1B3F9A"/>
+</linearGradient>
+</defs>
+<path d="M16 2L28.12 9V23L16 30L3.88 23V9L16 2Z" fill="url(#cell)" stroke="url(#cell)" stroke-width="2" stroke-linejoin="round"/>
+<path d="M16 8.5L9.5 23.5M16 8.5L22.5 23.5M12.1 17.5H19.9" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.9"/>
+<circle cx="16" cy="8.5" r="2.6" fill="#FFFFFF"/>
+<circle cx="9.5" cy="23.5" r="2.6" fill="#FFFFFF"/>
+<circle cx="22.5" cy="23.5" r="2.6" fill="#FFFFFF"/>
+<circle cx="12.1" cy="17.5" r="1.9" fill="#D9F6FA"/>
+<circle cx="19.9" cy="17.5" r="1.9" fill="#D9F6FA"/>
+</svg>

@@ -1,0 +1,25 @@
+PDF.js 5.7.284 (build 7e5b36c2d), the "legacy" build for older browsers.
+
+Source: the npm package pdfjs-dist@5.7.284 (https://www.npmjs.com/package/pdfjs-dist),
+fetched on 2026-10-04 with "npm pack pdfjs-dist@5.7.284".
+Package integrity: sha512-h4EdYQczmGhbOlqc3PPZwxevn7ApdWPbovAuWXOB/DjIyigSnwfy2oze7c6mRcSr9XgLp3eN3EeL4DyySTPMFw==
+Project: https://github.com/mozilla/pdf.js
+
+Files copied unchanged from the package:
+  legacy/build/pdf.min.mjs                -> pdf.min.mjs
+  legacy/build/pdf.worker.min.mjs         -> pdf.worker.min.mjs
+  LICENSE                                 -> LICENSE (Apache-2.0)
+  wasm/openjpeg.wasm                      -> wasm/openjpeg.wasm (JPEG 2000 images)
+  wasm/openjpeg_nowasm_fallback.js        -> wasm/openjpeg_nowasm_fallback.js
+  wasm/LICENSE_OPENJPEG                   -> wasm/LICENSE_OPENJPEG (BSD-2-Clause)
+  wasm/LICENSE_PDFJS_OPENJPEG             -> wasm/LICENSE_PDFJS_OPENJPEG (BSD-2-Clause)
+  wasm/jbig2.wasm                         -> wasm/jbig2.wasm (JBIG2 and CCITT images)
+  wasm/jbig2_nowasm_fallback.js           -> wasm/jbig2_nowasm_fallback.js
+  wasm/LICENSE_JBIG2                      -> wasm/LICENSE_JBIG2 (PDFium: BSD-3-Clause, Apache-2.0)
+  wasm/LICENSE_PDFJS_JBIG2                -> wasm/LICENSE_PDFJS_JBIG2 (Apache-2.0)
+
+Left out, because the OS does not use them: cmaps, standard_fonts, iccs,
+wasm/qcms_bg.wasm (colour profiles, off unless the worker fetches its own files),
+wasm/quickjs-eval.* (document scripts, which the OS never runs) and the viewer.
+
+Used by components/apps/PDF/functions.ts (the PDF window and the AI reader).

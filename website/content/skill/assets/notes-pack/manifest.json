@@ -1,0 +1,44 @@
+{
+  "sdk": 1,
+  "id": "example.notes",
+  "name": "Notes",
+  "version": "1.0.0",
+  "publisher": "Your name",
+  "entry": "index.html",
+  "icon": "icon.svg",
+  "permissions": [
+    {
+      "key": "storage",
+      "reason": "Keeps your notes on this computer as you type."
+    },
+    {
+      "key": "files",
+      "reason": "Opens a text file you choose, and saves a note where you say."
+    },
+    {
+      "key": "files.types",
+      "types": [".txt", ".md"],
+      "reason": "Opens text files from File Explorer."
+    },
+    {
+      "key": "autonomi.read",
+      "reason": "Opens a note from the Autonomi address you type."
+    },
+    {
+      "key": "autonomi.upload",
+      "reason": "Publishes a note when you ask. The OS shows you the price first."
+    },
+    {
+      "key": "links",
+      "reason": "Opens a published note in the Autonomi Browser."
+    },
+    {
+      "key": "clipboard.write",
+      "reason": "Copies a published note's address when you ask."
+    }
+  ],
+  "window": {
+    "defaultSize": { "width": 760, "height": 540 },
+    "singleton": true
+  }
+}

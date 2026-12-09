@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<!-- Index of the Paint help, in the sitemap layout: a keyword, then the page or pages
+     for it (Name, Local). Written for Autonomi OS, 2026-10-05. -->
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>Paint Help index</title>
+</head>
+<body>
+<object type="text/site properties">
+	<param name="FrameName" value="current">
+</object>
+<ul>
+	<li><object type="text/sitemap">
+		<param name="Name" value="airbrush">
+		<param name="Name" value="Pencil, Brush and Airbrush">
+		<param name="Local" value="paint_freehand.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="attributes of the picture">
+		<param name="Name" value="Flip, rotate, stretch and skew">
+		<param name="Local" value="paint_image.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="autosave">
+		<param name="Name" value="Open, save and wallpaper">
+		<param name="Local" value="paint_files.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="background color">
+		<param name="Name" value="Colors">
+		<param name="Local" value="paint_colors.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="black and white">
+		<param name="Name" value="Flip, rotate, stretch and skew">
+		<param name="Local" value="paint_image.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="BMP files">
+		<param name="Name" value="Open, save and wallpaper">
+		<param name="Local" value="paint_files.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="brush">
+		<param name="Name" value="Pencil, Brush and Airbrush">
+		<param name="Local" value="paint_freehand.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="circles">
+		<param name="Name" value="Rectangles, polygons and ellipses">
+		<param name="Local" value="paint_shapes.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="clearing the picture">
+		<param name="Name" value="Erasing and undoing">
+		<param name="Local" value="paint_erase_undo.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="clipboard">
+		<param name="Name" value="Select part of a picture">
+		<param name="Local" value="paint_select.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="color box">
+		<param name="Name" value="The Paint window">
+		<param name="Local" value="paint_window.html">
+		<param name="Name" value="Colors">
+		<param name="Local" value="paint_colors.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="copying part of a picture">
+		<param name="Name" value="Select part of a picture">
+		<param name="Local" value="paint_select.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="curves">
+		<param name="Name" value="Lines and curves">
+		<param name="Local" value="paint_lines.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="custom colors">
+		<param name="Name" value="Colors">
+		<param name="Local" value="paint_colors.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="ellipses">
+		<param name="Name" value="Rectangles, polygons and ellipses">
+		<param name="Local" value="paint_shapes.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="eraser">
+		<param name="Name" value="Erasing and undoing">
+		<param name="Local" value="paint_erase_undo.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="eye gaze mode">
+		<param name="Name" value="Extras, and what is not available">
+		<param name="Local" value="paint_extras.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="fill styles">
+		<param name="Name" value="Rectangles, polygons and ellipses">
+		<param name="Local" value="paint_shapes.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="filling an area with color">
+		<param name="Name" value="Colors">
+		<param name="Local" value="paint_colors.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="flipping the picture">
+		<param name="Name" value="Flip, rotate, stretch and skew">
+		<param name="Local" value="paint_image.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="fonts">
+		<param name="Name" value="Text">
+		<param name="Local" value="paint_text.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="foreground color">
+		<param name="Name" value="Colors">
+		<param name="Local" value="paint_colors.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="free-form select">
+		<param name="Name" value="Select part of a picture">
+		<param name="Local" value="paint_select.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="GIF files">
+		<param name="Name" value="Open, save and wallpaper">
+		<param name="Local" value="paint_files.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="grid">
+		<param name="Name" value="Zoom and view">
+		<param name="Local" value="paint_view.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="history">
+		<param name="Name" value="Erasing and undoing">
+		<param name="Local" value="paint_erase_undo.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="internet, features that need it">
+		<param name="Name" value="Extras, and what is not available">
+		<param name="Local" value="paint_extras.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="inverting colors">
+		<param name="Name" value="Flip, rotate, stretch and skew">
+		<param name="Local" value="paint_image.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="JPEG files">
+		<param name="Name" value="Open, save and wallpaper">
+		<param name="Local" value="paint_files.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="keyboard shortcuts">
+		<param name="Name" value="Keyboard shortcuts">
+		<param name="Local" value="paint_shortcuts.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="lines">
+		<param name="Name" value="Lines and curves">
+		<param name="Local" value="paint_lines.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="magnifier">
+		<param name="Name" value="Zoom and view">
+		<param name="Local" value="paint_view.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="mouse buttons">
+		<param name="Name" value="The Paint window">
+		<param name="Local" value="paint_window.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="moving a selection">
+		<param name="Name" value="Select part of a picture">
+		<param name="Local" value="paint_select.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="new picture">
+		<param name="Name" value="Open, save and wallpaper">
+		<param name="Local" value="paint_files.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="opaque and transparent">
+		<param name="Name" value="Select part of a picture">
+		<param name="Local" value="paint_select.html">
+		<param name="Name" value="Text">
+		<param name="Local" value="paint_text.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="opening files">
+		<param name="Name" value="Open, save and wallpaper">
+		<param name="Local" value="paint_files.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="palette files">
+		<param name="Name" value="Colors">
+		<param name="Local" value="paint_colors.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="pasting">
+		<param name="Name" value="Select part of a picture">
+		<param name="Local" value="paint_select.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="pencil">
+		<param name="Name" value="Pencil, Brush and Airbrush">
+		<param name="Local" value="paint_freehand.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="pick color">
+		<param name="Name" value="Colors">
+		<param name="Local" value="paint_colors.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="PNG files">
+		<param name="Name" value="Open, save and wallpaper">
+		<param name="Local" value="paint_files.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="polygons">
+		<param name="Name" value="Rectangles, polygons and ellipses">
+		<param name="Local" value="paint_shapes.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="printing">
+		<param name="Name" value="Open, save and wallpaper">
+		<param name="Local" value="paint_files.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="rectangles">
+		<param name="Name" value="Rectangles, polygons and ellipses">
+		<param name="Local" value="paint_shapes.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="redo">
+		<param name="Name" value="Erasing and undoing">
+		<param name="Local" value="paint_erase_undo.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="resizing the picture">
+		<param name="Name" value="Flip, rotate, stretch and skew">
+		<param name="Local" value="paint_image.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="rotating">
+		<param name="Name" value="Flip, rotate, stretch and skew">
+		<param name="Local" value="paint_image.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="saving files">
+		<param name="Name" value="Open, save and wallpaper">
+		<param name="Local" value="paint_files.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="selecting">
+		<param name="Name" value="Select part of a picture">
+		<param name="Local" value="paint_select.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="skewing">
+		<param name="Name" value="Flip, rotate, stretch and skew">
+		<param name="Local" value="paint_image.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="status bar">
+		<param name="Name" value="The Paint window">
+		<param name="Local" value="paint_window.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="stretching">
+		<param name="Name" value="Flip, rotate, stretch and skew">
+		<param name="Local" value="paint_image.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="text">
+		<param name="Name" value="Text">
+		<param name="Local" value="paint_text.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="thumbnail">
+		<param name="Name" value="Zoom and view">
+		<param name="Local" value="paint_view.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="toolbox">
+		<param name="Name" value="The Paint window">
+		<param name="Local" value="paint_window.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="transparent pictures">
+		<param name="Name" value="Flip, rotate, stretch and skew">
+		<param name="Local" value="paint_image.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="undo">
+		<param name="Name" value="Erasing and undoing">
+		<param name="Local" value="paint_erase_undo.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="wallpaper">
+		<param name="Name" value="Open, save and wallpaper">
+		<param name="Local" value="paint_files.html">
+	</object></li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="zoom">
+		<param name="Name" value="Zoom and view">
+		<param name="Local" value="paint_view.html">
+	</object></li>
+</ul>
+</body>
+</html>

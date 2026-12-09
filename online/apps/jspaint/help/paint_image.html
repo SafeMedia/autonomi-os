@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>Flip, rotate, stretch and skew</title>
+	<link href="coUA.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+	<h1>Flip, rotate, stretch and skew</h1>
+	<p>The commands of the <b>Image</b> menu change the whole picture, or only the selection when there is one.</p>
+	<h2>Flip and rotate</h2>
+	<p><b>Image &gt; Flip/Rotate</b> (<kbd>Ctrl+Alt+R</kbd>) opens a dialog with three choices: <b>Flip horizontal</b> mirrors left and right, <b>Flip vertical</b> mirrors top and bottom, and <b>Rotate by angle</b> turns the picture by 90, 180 or 270 degrees, or by any angle you type. <kbd>Ctrl+[</kbd> and <kbd>Ctrl+]</kbd> rotate by 90 degrees without the dialog.</p>
+	<h2>Stretch and skew</h2>
+	<p><b>Image &gt; Stretch/Skew</b> (<kbd>Ctrl+Alt+W</kbd>) opens a dialog with four numbers:</p>
+	<ul>
+		<li><b>Stretch, horizontal</b> and <b>vertical</b>, in percent. 100 keeps the size; 200 doubles it; 50 halves it. Different values for the two directions squash the picture.</li>
+		<li><b>Skew, horizontal</b> and <b>vertical</b>, in degrees from -89 to 89. A horizontal skew slants the picture sideways, like italic letters; a vertical skew tilts it up or down.</li>
+	</ul>
+	<p>Enlarging makes the picture blocky, because Paint repeats pixels rather than inventing new detail. Rotating or skewing by angles other than multiples of 90 degrees leaves jagged edges; the corners that come into view take the background color.</p>
+	<h2>Invert colors</h2>
+	<p><b>Image &gt; Invert Colors</b> (<kbd>Ctrl+I</kbd>) replaces every color with its opposite: black becomes white, red becomes cyan, and so on.</p>
+	<h2>Attributes</h2>
+	<p><b>Image &gt; Attributes</b> (<kbd>Ctrl+E</kbd>) shows the size of the picture and lets you change it.</p>
+	<ul>
+		<li><b>Width</b> and <b>Height</b>, in pixels, inches or centimeters. Making the picture smaller cuts off the right and bottom edges; making it larger adds space in the background color. You can also drag the handle at the picture's bottom-right corner.</li>
+		<li><b>Colors</b> or <b>Black and white</b>. Black and white turns every pixel into either black or white, with a dot pattern for the shades in between. Choose colors again afterwards if you want to draw in color, but the colors that were lost do not come back.</li>
+		<li><b>Transparent</b> or <b>Opaque</b>. A transparent picture can have see-through pixels: Clear Image and Clear Selection then leave nothing instead of the background color. PNG, GIF and WebP files keep such pixels. An opaque picture has a solid background.</li>
+		<li><b>Default</b> sets the size back to the standard one.</li>
+	</ul>
+	<h2>Clear image</h2>
+	<p><b>Image &gt; Clear Image</b> fills the whole picture with the background color.</p>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "sdk": 1,
+  "id": "kiwi-irc",
+  "name": "IRC",
+  "version": "1.0.0",
+  "publisher": "Autonomi OS",
+  "entry": "index.html",
+  "adapter": "adapter.js",
+  "icon": "icon.webp",
+  "permissions": [
+    {
+      "key": "internet.hosts",
+      "hosts": [
+        "web.libera.chat",
+        "testnet.ergo.chat",
+        "testnet.inspircd.org:8097"
+      ],
+      "reason": "Connects to the Libera.Chat, Ergo and InspIRCd chat networks."
+    },
+    {
+      "key": "storage",
+      "reason": "Remembers your networks, nickname and settings."
+    }
+  ],
+  "window": {
+    "defaultSize": { "width": 704, "height": 512 }
+  }
+}

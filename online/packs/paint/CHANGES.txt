@@ -1,0 +1,235 @@
+Paint pack: changes to JS Paint's own files
+============================================
+
+JS Paint's files are those in apps/jspaint of the Autonomi OS repository
+(public/Program Files/jspaint until 2026-10-04, as daedalOS shipped them).
+adapter.js, manifest.json, LICENSE.txt, THIRD_PARTY_NOTICES.txt and this
+file were written for the pack. Everything below was done so that the pack
+holds no Windows 98 material and can be published on the Autonomi network
+(CONTENT_REPLACEMENT_PLAN.md, section 3.2). Not legal advice.
+
+1. The sound (2026-10-04)
+
+   audio/chord.wav, which was the Windows "chord" sound, is a soft chord of
+   three sine waves made by scripts/generateSounds.js. Same name, so
+   src/msgbox.js plays it unchanged.
+
+2. Pictures replaced under their old names and sizes (2026-10-05)
+
+   scripts/buildPaintAssets.js draws these 73 files from Lucide icons
+   (ISC; some MIT from Feather), Fluent Emoji (MIT) and simple shapes of our
+   own, in a Chromium-based browser kept off the network. Every file keeps
+   the name and the pixel size of the picture it replaced, so the code and
+   the style sheets read them as before:
+
+  images/classic/tools.png
+  images/classic/tools.svg
+  images/classic/tools-and-stuff.png
+  images/text-tools.png
+  images/options-magnification.png
+  images/options-magnification.svg
+  images/classic/options-transparency.png
+  images/classic/options-transparency.svg
+  images/options-airbrush-size.png
+  images/transforms/skew-x.png
+  images/transforms/skew-y.png
+  images/transforms/stretch-x.png
+  images/transforms/stretch-y.png
+  images/error-32x32-8bpp.png
+  images/error-32x32-8bpp.svg
+  images/error-32x32-1bpp.png
+  images/error-16x16-8bpp.png
+  images/info-32x32-8bpp.png
+  images/info-32x32-8bpp.svg
+  images/info-32x32-1bpp.png
+  images/info-16x16-8bpp.png
+  images/question-32x32-8bpp.png
+  images/question-32x32-8bpp.svg
+  images/question-32x32-1bpp.png
+  images/warning-32x32-8bpp.png
+  images/warning-32x32-8bpp.svg
+  images/warning-32x32-1bpp.png
+  images/warning-16x16-8bpp.png
+  images/cursors/default.png
+  images/classic/undo.png
+  images/classic/undo.svg
+  images/chm-16x16.png
+  images/help-icons.png
+  images/help-viewer-toolbar-icons.png
+  images/help-viewer-toolbar-icons-grayscale.png
+  help/p_free.gif
+  help/p_sel.gif
+  help/p_erase.gif
+  help/p_paint.gif
+  help/p_eye.gif
+  help/p_zoom.gif
+  help/p_pencil.gif
+  help/p_brush.gif
+  help/p_airb.gif
+  help/p_txt.gif
+  help/p_line.gif
+  help/p_curve.gif
+  help/p_rect.gif
+  help/p_poly.gif
+  help/p_oval.gif
+  help/p_rrect.gif
+  help/p_opaq.gif
+  help/p_trans.gif
+  help/p_blank.png
+  help/p_color.png
+  help/p_cut.png
+  help/p_database.png
+  help/p_delete.png
+  help/p_fliph.png
+  help/p_flipv.png
+  help/p_invert.png
+  help/p_open.png
+  help/p_paste.png
+  help/p_rotate_ccw.png
+  help/p_rotate_cw.png
+  help/p_save.png
+  help/p_stretch_both.png
+  help/p_stretch_h.png
+  help/p_stretch_v.png
+  help/p_make_opaque.png
+  help/p_monochrome.png
+  help/p_skew_h.png
+  help/p_skew_v.png
+
+   What each group was: the toolbox strip and its vector copy (the 16
+   Windows 98 Paint tool icons), the text toolbar buttons, the airbrush
+   size, zoom level and transparency option pictures, the Stretch and Skew
+   pictures, the Windows message box icons (error, warning, info, question;
+   the 16 pixel, 1-bit and SVG variants too), the help window's Windows HTML
+   Help pictures (title bar icon, contents tree icons, toolbar icons in
+   colour and grey), the small tool and command pictures that the help pages
+   and the History window share (help/p_*), the blue undo arrow of eye-gaze
+   mode, and the arrow pointer that multi-user sessions show for other
+   users. help/p_rotate_cw_thin.png and p_rotate_ccw_thin.png, which nothing
+   loaded, were deleted instead.
+
+3. Files deleted (2026-10-05): 227
+
+   The two Windows 98 reference screenshots, the PDF.js demo viewer and its
+   sample document (106 locale files and 50 viewer images among them;
+   lib/pdf.js/build and lib/pdf.js/web/cmaps stay, Paint uses only those),
+   the unused leftovers (new.gif, nuke-32x32-8bpp.png, the Winter tool
+   strip), 13 of the 14 Windows pointer pictures (default.png is our own
+   now), the two Windows flag icons, the 98.js.org logo (a Windows 98 logo
+   remix) and, in help/, the Windows 98 Paint help: 35 topic pages, the
+   legal page, the clouds pictures, the one-step bullet, the two thin rotate
+   pictures, the old nobgcolor.css, the background animation script and the
+   AutoHotkey formatting script.
+
+  images/mspaint-win98-reference.png
+  images/mspaint-win98-reference-tool-windows.png
+  lib/pdf.js/web/compressed.tracemonkey-pldi-09.pdf
+  lib/pdf.js/web/debugger.js
+  lib/pdf.js/web/viewer.css
+  lib/pdf.js/web/viewer.html
+  lib/pdf.js/web/viewer.js
+  images/new.gif
+  images/nuke-32x32-8bpp.png
+  images/winter/present.png
+  images/winter/tools.png
+  images/cursors/airbrush.png
+  images/cursors/ew-resize.png
+  images/cursors/eye-dropper.png
+  images/cursors/fill-bucket.png
+  images/cursors/magnifier.png
+  images/cursors/move.png
+  images/cursors/nesw-resize.png
+  images/cursors/ns-resize.png
+  images/cursors/nwse-resize.png
+  images/cursors/pencil.png
+  images/cursors/precise-dotted.png
+  images/cursors/precise.png
+  images/cursors/precise2.png
+  images/windows-16x16.png
+  images/windows-32x32.png
+  images/98.js.org.svg
+  help/cloud-mask.png
+  help/clouds.jpg
+  help/flag&clouds.gif
+  help/memcopy.html
+  help/onestep.gif
+  help/p_rotate_ccw_thin.png
+  help/p_rotate_cw_thin.png
+  help/paint_airbrush.html
+  help/paint_blackwhite.html
+  help/paint_brush.html
+  help/paint_change_color.html
+  help/paint_change_size.html
+  help/paint_clear_image.html
+  help/paint_color_box.html
+  help/paint_curves.html
+  help/paint_custom_colors.html
+  help/paint_cutout_copy_move.html
+  help/paint_cutout_save.html
+  help/paint_cutout_select.html
+  help/paint_enlarge_area.html
+  help/paint_erase_large.html
+  help/paint_erase_small.html
+  help/paint_fill.html
+  help/paint_flip_picture.html
+  help/paint_freeform_lines.html
+  help/paint_grid.html
+  help/paint_insert_file.html
+  help/paint_invert.html
+  help/paint_lines.html
+  help/paint_not_in_color_box.html
+  help/paint_ovals.html
+  help/paint_polygons.html
+  help/paint_print.html
+  help/paint_rectangles.html
+  help/paint_set_default_colors.html
+  help/paint_skew_picture.html
+  help/paint_text.html
+  help/paint_toolbox.html
+  help/paint_trans_opaque.html
+  help/paint_undo.html
+  help/paint_wallpaper.html
+  help/paint_zoom.html
+  help/prettify-html.ahk
+  help/vaporwave.js
+  lib/pdf.js/web/locale/ (106 files)
+  lib/pdf.js/web/images/ (50 files)
+
+4. Help pages written new (2026-10-05)
+
+   help/default.html (the start page), help/online_support.htm (what the
+   Web Help button shows), 13 topic pages (help/paint_window.html,
+   paint_files.html, paint_freehand.html, paint_lines.html,
+   paint_shapes.html, paint_text.html, paint_colors.html, paint_select.html,
+   paint_erase_undo.html, paint_image.html, paint_view.html,
+   paint_shortcuts.html, paint_extras.html), the contents file
+   help/mspaint.hhc and the index help/mspaint.hhk in the sitemap layout
+   the help window reads, and the style sheet help/coUA.css. All written for
+   Autonomi OS from what JS Paint does, in our own words; the pages use the
+   new tool pictures. The old pages, Microsoft's Windows 98 Paint help, are
+   gone.
+
+5. Source lines changed (2026-10-05)
+
+   src/helpers.js, make_css_cursor: returns only the standard pointer
+     (crosshair, move, zoom-in, zoom-out, the resize pointers) instead of
+     "picture, else standard pointer", so the browser's own pointers are
+     used and no pointer picture is requested.
+   src/functions.js, paste(): the "enlarge the bitmap?" question shows JS
+     Paint's own icon (images/icons/16x16.png, 32x32.png) instead of the
+     Windows flag (images/windows-16x16.png, windows-32x32.png).
+   src/vaporwave-fun.js, start_vaporwave(): the spinning logo of the Konami
+     code easter egg is JS Paint's own images/icons/jspaint.svg instead of
+     images/98.js.org.svg (both branches of the frameElement test).
+   styles/themes/classic.css: the "compare-reference" developer rules (a
+     Windows 98 screenshot laid over the window, with its opacity steps and
+     the fixed window size) were removed with the screenshots.
+
+   Earlier (2026-10-04): src/functions.js passes isEvalSupported: false to
+   PDF.js's getDocument.
+
+Not changed: JS Paint's menus, status bar tips and localization strings,
+which follow the wording of the program JS Paint remakes (short functional
+phrases, judged low risk in CONTENT_REPLACEMENT_PLAN.md 3.2), the grey
+window look (CSS from os-gui and 98.css, both MIT), JS Paint's own logos in
+images/icons, and the libraries in lib/ (THIRD_PARTY_NOTICES.txt).

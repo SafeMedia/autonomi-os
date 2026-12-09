@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Notes</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="toolbar">
+      <button id="new" type="button">New</button>
+      <button id="open" type="button">Open…</button>
+      <button id="save" type="button">Save to file…</button>
+      <button id="publish" type="button">Publish…</button>
+      <button id="delete" type="button">Delete</button>
+    </header>
+    <p id="switched-off" class="hint" hidden></p>
+    <div class="layout">
+      <nav aria-label="Notes">
+        <ul id="list"></ul>
+      </nav>
+      <main class="editor">
+        <input id="title" aria-label="Title" placeholder="Title" autocomplete="off" />
+        <textarea id="text" aria-label="Note" placeholder="Write here. Notes keeps it on this computer as you type."></textarea>
+        <p id="published" class="published" hidden>
+          Published at <code id="address"></code>
+          <button id="copy" type="button">Copy</button>
+          <a id="browse" href="#">Open in Autonomi Browser</a>
+        </p>
+      </main>
+    </div>
+    <form id="import" class="import">
+      <label for="import-address">Open a note from Autonomi</label>
+      <input id="import-address" placeholder="Autonomi Address" autocomplete="off" spellcheck="false" />
+      <button id="import-open" type="submit">Open</button>
+      <button id="cancel" type="button" hidden>Cancel</button>
+    </form>
+    <p id="status" class="status" role="status"></p>
+    <script src="app.js"></script>
+  </body>
+</html>

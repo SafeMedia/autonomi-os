@@ -1,0 +1,52 @@
+[
+  {
+    "id": "linux-bin",
+    "name": "Linux image",
+    "description": "The source of System/linux.bin, the Linux that Virtual x86 boots: v86's own Buildroot 2020.05 image, with Linux 5.6.15, BusyBox 1.31.1, uClibc-ng 1.0.34 and more. The archive holds Buildroot, the configuration the image was made with, every package's source with its patches, the license texts, and a README on building the image again.",
+    "fileName": "linux-bin-source.tar",
+    "size": 311234560,
+    "sha256": "1027a3ffb21987c1c7d5994d4e7a6577b55816e6af505c8e91ada0d4653ff56b",
+    "autonomi": "6d79c1065611609f049d1ef9de6ab1f0f21954941fcb925d9a5cad5c098bf5bc",
+    "licenses": "GPL-2.0, GPL-3.0, LGPL-2.1 and other licenses"
+  },
+  {
+    "id": "kolibrios",
+    "name": "KolibriOS",
+    "description": "The source of the KolibriOS floppy image that Virtual x86 boots from Open systems: KolibriOS 0.7.7.0+9261-g8d5545ae, the English nightly build of November 17, 2026. The archive holds the KolibriOS repository at the commit the image was built from, with its submodules, the build recipe, a table naming the source folder of each file of the image, and a README that says what is where and which few files the build copies as they are.",
+    "fileName": "kolibrios-0.7.7.0-9261-g8d5545ae-source.tar.xz",
+    "size": 13972852,
+    "sha256": "5ebe8719daaa3e1e85fa1aba0327471fac6c739c197534627d3fc42856f1b327",
+    "autonomi": "72390c6b912c37569a6bb88fabbdc61f9dcbcf7538a2f511675c0bed1bc447dc",
+    "licenses": "GPL-2.0, LGPL-2.1, BSD and other licenses"
+  },
+  {
+    "id": "vim",
+    "name": "Vim",
+    "description": "The source of the Vim pack: vim.js, Vim 7.4 built for the web, with the pack's own files and a README that says what is where.",
+    "fileName": "vim-source.zip",
+    "size": 16084697,
+    "sha256": "5595e7967e6b7f0d1b2eb2ca31334fcaf158b4ed903c4006704d6c3b731d9872",
+    "autonomi": "f37300b5c85f45feea206111d5b3e19a7a86a9beaaa982bb06822a3d4c996c0f",
+    "licenses": "Vim license and GPL-2.0"
+  },
+  {
+    "id": "tic80",
+    "name": "TIC-80",
+    "description": "The source of the TIC-80 pack: TIC-80 1.1.2837 with the blip_buf and wave_writer code built into it, the pack's own files and a README that says what is where.",
+    "fileName": "tic80-source.zip",
+    "size": 2464597,
+    "sha256": "ffe63af4d688b88bf97ca8fb269dfb5db341561290e14b2821d8827bdacfab71",
+    "autonomi": "1e9d2b8d71421ca4398225d80ae2533d2f3b9c46f321d524d0a467717994d421",
+    "licenses": "MIT and LGPL-2.1-or-later"
+  },
+  {
+    "id": "supertux",
+    "name": "SuperTux",
+    "description": "The source of the SuperTux pack, listed under Other apps: SuperTux 0.7.0 built for the web, the libraries compiled into it, the script and patch that build it, the pack's own files and a README that says what is where.",
+    "fileName": "supertux-source.zip",
+    "size": 48680516,
+    "sha256": "14ab14e1229f0874b0c16bf60d986012e716857d78e125c68e3ee8d82f1be0de",
+    "autonomi": "b9470fb0c3de98b68940c08be3fad923d2be1338df98176462e7ab11aef3152c",
+    "licenses": "GPL-3.0-or-later and other licenses"
+  }
+]

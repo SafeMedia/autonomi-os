@@ -1,0 +1,44 @@
+Paint: licence
+==============
+
+This pack contains JS Paint, a web-based paint program by Isaiah Odhner,
+from https://github.com/1j01/jspaint, as daedalOS bundled it (the folder
+public/Program Files/jspaint of daedalOS, now apps/jspaint in the Autonomi
+OS repository). The program's About box says it is "open source under the
+permissive MIT License" and links to the project's LICENSE.txt
+(https://github.com/1j01/jspaint/blob/master/LICENSE.txt).
+
+The copy that daedalOS bundled did not include that LICENSE.txt file. Below
+is the project's LICENSE.txt word for word (fetched from the master branch
+of github.com/1j01/jspaint on 2026-10-05, sha256
+a20787b43a809509...).
+
+The Windows 98 artwork, help pages and sounds that JS Paint carried for its
+classic look were removed from this copy on 2026-10-05 and replaced by free
+pictures and our own text; CHANGES.txt lists every change, and
+THIRD_PARTY_NOTICES.txt holds the notices for the icon sets, for the other
+free software inside the pack, and for the pack's own files.
+
+------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2022 Isaiah Odhner
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

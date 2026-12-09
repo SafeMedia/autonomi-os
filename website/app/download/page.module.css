@@ -1,0 +1,147 @@
+.head {
+  padding-top: clamp(56px, 9vw, 112px);
+  padding-bottom: clamp(40px, 5vw, 64px);
+  display: grid;
+  gap: 20px;
+}
+
+.head > * {
+  max-width: 860px;
+}
+
+.h1 {
+  font-size: clamp(40px, 6vw, 72px);
+  letter-spacing: -0.03em;
+}
+
+.lead {
+  color: var(--text-2);
+  font-size: 18px;
+  max-width: 62ch;
+}
+
+.detectedPanel {
+  background: var(--bg-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(24px, 4vw, 44px);
+}
+
+.section {
+  padding-block: clamp(48px, 7vw, 96px) 0;
+}
+
+.sectionHead {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.platforms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.platform {
+  background: var(--bg-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.platform:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glow);
+}
+
+.platform h3 {
+  font-size: 22px;
+}
+
+.arch {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  margin-top: 4px;
+}
+
+.sum {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: var(--bg-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(24px, 3.5vw, 36px);
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.card p {
+  color: var(--text-2);
+}
+
+.online {
+  padding-block: clamp(48px, 7vw, 96px) var(--section-y);
+}
+
+.onlineInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  padding: clamp(28px, 4vw, 48px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(60% 120% at 0% 0%, rgba(34, 211, 238, 0.1), transparent 70%),
+    var(--bg-2);
+}
+
+.onlineInner h2 {
+  font-size: clamp(26px, 3vw, 36px);
+}
+
+.onlineInner p {
+  color: var(--text-2);
+  margin-top: 8px;
+}
+
+@media (max-width: 960px) {
+  .platforms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .platforms,
+  .two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

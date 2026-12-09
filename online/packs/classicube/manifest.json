@@ -1,0 +1,24 @@
+{
+  "sdk": 1,
+  "id": "classicube",
+  "name": "ClassiCube",
+  "version": "1.0.0",
+  "publisher": "Autonomi OS",
+  "entry": "index.html",
+  "icon": "icon.webp",
+  "permissions": [
+    {
+      "key": "pointerLock",
+      "reason": "Captures the mouse to look around."
+    },
+    {
+      "key": "storage",
+      "reason": "Keeps settings on this computer (saved maps are not kept yet)"
+    }
+  ],
+  "window": {
+    "defaultSize": { "width": 640, "height": 420 }
+  },
+  "wasm": true,
+  "bootstrap": { "emscripten": true }
+}

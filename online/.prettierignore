@@ -1,0 +1,10 @@
+.husky
+.next
+/apps/*
+!/apps/autotube
+node_modules
+out
+playwright-report
+/public
+test-results
+/scripts/snake/crate/target

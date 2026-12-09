@@ -1,0 +1,65 @@
+* text=auto eol=crlf
+.husky/* text eol=lf
+public/autonomi-stream-sw.js -text
+public/System/Ant/docs/** -text
+*.sh text eol=lf
+*.diff text eol=lf
+*.patch text eol=lf
+Dockerfile text eol=lf
+Caddyfile text eol=lf
+.gitignore -text
+__tests__/components/apps/backUpAfterUploads.spec.ts -text
+__tests__/public/System/sandbox/bootstrap.spec.ts -text
+apps/Sandspiel/LICENSE -text
+apps/Sandspiel/styles.css -text
+apps/automusic/App.tsx -text
+apps/automusic/OpenCatalog.tsx -text
+apps/automusic/SettingsPage.tsx -text
+apps/automusic/StyledAutoMusic.ts -text
+apps/automusic/os.ts -text
+apps/automusic/remoteMedia.ts -text
+apps/automusic/useViewHistory.ts -text
+components/apps/FilesToUpdate/StyledFilesToUpdate.ts -text
+hooks/useHiddenCatalogs.ts -text
+icons/custom/catalog_crafter.svg -text
+icons/custom/site_maker.svg -text
+packs/automusic/manifest.json -text
+packs/autonomi-addresses.json -text
+packs/cube-racer/THIRD_PARTY_NOTICES.txt -text
+packs/penguin-glide/THIRD_PARTY_NOTICES.txt -text
+packs/pinball/THIRD_PARTY_NOTICES.txt -text
+packs/sandspiel/LICENSE.txt -text
+packs/sandspiel/THIRD_PARTY_NOTICES.txt -text
+packs/snake/THIRD_PARTY_NOTICES.txt -text
+packs/supertux/LICENSE.txt -text
+packs/supertux/SOURCE.txt -text
+packs/supertux/THIRD_PARTY_NOTICES.txt -text
+public/System/Ant/os-help.md -text
+public/System/magika/LICENSE.txt -text
+public/System/magika/NOTICE.txt -text
+public/System/magika/standard_v3_3/config.min.json -text
+public/System/sandbox/bootstrap.js -text
+public/Users/Public/Documents/Websites/Lighthouse/about.md -text
+public/Users/Public/Documents/Websites/Lighthouse/art/address.svg -text
+public/Users/Public/Documents/Websites/Lighthouse/art/banner-about.svg -text
+public/Users/Public/Documents/Websites/Lighthouse/art/banner-links.svg -text
+public/Users/Public/Documents/Websites/Lighthouse/art/banner-media.svg -text
+public/Users/Public/Documents/Websites/Lighthouse/art/banner-pictures.svg -text
+public/Users/Public/Documents/Websites/Lighthouse/art/banner-publish.svg -text
+public/Users/Public/Documents/Websites/Lighthouse/art/banner-writing.svg -text
+public/Users/Public/Documents/Websites/Lighthouse/art/hero.svg -text
+public/Users/Public/Documents/Websites/Lighthouse/art/how-it-works.svg -text
+public/Users/Public/Documents/Websites/Lighthouse/art/palette.svg -text
+public/Users/Public/Documents/Websites/Lighthouse/art/publish-order.svg -text
+public/Users/Public/Documents/Websites/Lighthouse/index.md -text
+public/Users/Public/Documents/Websites/Lighthouse/links.md -text
+public/Users/Public/Documents/Websites/Lighthouse/media.md -text
+public/Users/Public/Documents/Websites/Lighthouse/pictures.md -text
+public/Users/Public/Documents/Websites/Lighthouse/publish.md -text
+public/Users/Public/Documents/Websites/Lighthouse/writing.md -text
+public/Users/Public/Start[[:space:]]Menu/Games/Cube[[:space:]]Racer.url -text
+public/Users/Public/Start[[:space:]]Menu/Games/Sandspiel.url -text
+public/Users/Public/Start[[:space:]]Menu/Games/Snake.url -text
+scripts/snake/crate/.gitignore -text
+scripts/snake/crate/Cargo.toml -text
+scripts/snake/crate/src/lib.rs -text

@@ -1,0 +1,567 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animations xmlns="https://esheep.petrucci.ch/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://esheep.petrucci.ch/ https://raw.githubusercontent.com/Adrianotiger/desktopPet/master/Resources/animations.xsd">
+  <header>
+    <author>Autonomi OS</author>
+    <title>Sheep</title>
+    <petname>Sheep</petname>
+    <version>1.0</version>
+    <info>A small white sheep drawn for Autonomi OS by scripts/buildSheep.js (MIT). It drops in from the top of the screen or comes up out of the taskbar, walks along the taskbar and the window tops, grazes, sleeps, climbs the sides of the screen and falls when its window goes.</info>
+    <application>1</application>
+  </header>
+  <image>
+    <tilesx>7</tilesx>
+    <tilesy>4</tilesy>
+    <png><![CDATA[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]]></png>
+  </image>
+  <spawns>
+    <spawn id="1" probability="50">
+      <x>random/100*(screenW-imageW)</x>
+      <y>-imageH*2</y>
+      <next probability="100">1</next>
+    </spawn>
+    <spawn id="2" probability="50">
+      <x>random/100*(screenW-imageW)</x>
+      <y>screenH-imageH</y>
+      <next probability="100">18</next>
+    </spawn>
+  </spawns>
+  <animations>
+    <animation id="1">
+      <name>fall</name>
+      <start>
+        <x>0</x>
+        <y>3</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>60</interval>
+      </start>
+      <end>
+        <x>0</x>
+        <y>8</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>40</interval>
+      </end>
+      <sequence repeatfrom="0" repeat="6">
+        <frame>16</frame>
+        <frame>17</frame>
+        <next probability="100">2</next>
+        <action>none</action>
+      </sequence>
+      <border>
+        <next probability="100">3</next>
+      </border>
+    </animation>
+    <animation id="2">
+      <name>fall_fast</name>
+      <start>
+        <x>0</x>
+        <y>9</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>35</interval>
+      </start>
+      <end>
+        <x>0</x>
+        <y>9</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>35</interval>
+      </end>
+      <sequence repeatfrom="0" repeat="400">
+        <frame>16</frame>
+        <frame>17</frame>
+        <next probability="100">2</next>
+        <action>none</action>
+      </sequence>
+      <border>
+        <next probability="100">3</next>
+      </border>
+    </animation>
+    <animation id="3">
+      <name>land</name>
+      <start>
+        <x>0</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>120</interval>
+      </start>
+      <end>
+        <x>0</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>120</interval>
+      </end>
+      <sequence repeatfrom="0" repeat="0">
+        <frame>18</frame>
+        <frame>18</frame>
+        <frame>19</frame>
+        <frame>0</frame>
+        <next probability="60">4</next>
+        <next probability="40">5</next>
+        <action>none</action>
+      </sequence>
+      <gravity>
+        <next probability="100">1</next>
+      </gravity>
+    </animation>
+    <animation id="4">
+      <name>stand</name>
+      <start>
+        <x>0</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>300</interval>
+      </start>
+      <end>
+        <x>0</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>300</interval>
+      </end>
+      <sequence repeatfrom="0" repeat="random/40">
+        <frame>0</frame>
+        <frame>0</frame>
+        <frame>0</frame>
+        <frame>6</frame>
+        <next probability="45">5</next>
+        <next probability="15">12</next>
+        <next probability="12">13</next>
+        <next probability="10">7</next>
+        <next probability="8">14</next>
+        <next probability="6">15</next>
+        <next probability="4">6</next>
+        <action>none</action>
+      </sequence>
+      <gravity>
+        <next probability="100">1</next>
+      </gravity>
+    </animation>
+    <animation id="5">
+      <name>walk</name>
+      <start>
+        <x>-2</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>100</interval>
+      </start>
+      <end>
+        <x>-2</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>100</interval>
+      </end>
+      <sequence repeatfrom="0" repeat="3+random/8">
+        <frame>1</frame>
+        <frame>2</frame>
+        <frame>3</frame>
+        <frame>2</frame>
+        <next probability="40">5</next>
+        <next probability="22">4</next>
+        <next probability="14">12</next>
+        <next probability="12">7</next>
+        <next probability="12">6</next>
+        <action>none</action>
+      </sequence>
+      <border>
+        <next probability="60">7</next>
+        <next probability="25">8</next>
+        <next probability="15">9</next>
+      </border>
+      <gravity>
+        <next probability="100">1</next>
+      </gravity>
+    </animation>
+    <animation id="6">
+      <name>run</name>
+      <start>
+        <x>-4</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>70</interval>
+      </start>
+      <end>
+        <x>-4</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>70</interval>
+      </end>
+      <sequence repeatfrom="0" repeat="6+random/5">
+        <frame>4</frame>
+        <frame>2</frame>
+        <frame>5</frame>
+        <frame>2</frame>
+        <next probability="40">6</next>
+        <next probability="40">5</next>
+        <next probability="20">4</next>
+        <action>none</action>
+      </sequence>
+      <border>
+        <next probability="100">7</next>
+      </border>
+      <gravity>
+        <next probability="100">1</next>
+      </gravity>
+    </animation>
+    <animation id="7">
+      <name>turn</name>
+      <start>
+        <x>0</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>250</interval>
+      </start>
+      <end>
+        <x>0</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>250</interval>
+      </end>
+      <sequence repeatfrom="0" repeat="0">
+        <frame>7</frame>
+        <frame>7</frame>
+        <frame>8</frame>
+        <frame>7</frame>
+        <next probability="70">5</next>
+        <next probability="30">4</next>
+        <action>flip</action>
+      </sequence>
+      <gravity>
+        <next probability="100">1</next>
+      </gravity>
+    </animation>
+    <animation id="8">
+      <name>peek</name>
+      <start>
+        <x>0</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>350</interval>
+      </start>
+      <end>
+        <x>0</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>350</interval>
+      </end>
+      <sequence repeatfrom="0" repeat="0">
+        <frame>9</frame>
+        <frame>9</frame>
+        <frame>9</frame>
+        <frame>0</frame>
+        <next probability="100">7</next>
+        <action>none</action>
+      </sequence>
+      <gravity>
+        <next probability="100">1</next>
+      </gravity>
+    </animation>
+    <animation id="9">
+      <name>feel_wall</name>
+      <start>
+        <x>-1</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>150</interval>
+      </start>
+      <end>
+        <x>-1</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>150</interval>
+      </end>
+      <sequence repeatfrom="0" repeat="0">
+        <frame>0</frame>
+        <next probability="100">7</next>
+        <action>none</action>
+      </sequence>
+      <border>
+        <next probability="100">10</next>
+      </border>
+      <gravity>
+        <next probability="100">1</next>
+      </gravity>
+    </animation>
+    <animation id="10">
+      <name>climb</name>
+      <start>
+        <x>0</x>
+        <y>-3</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>120</interval>
+      </start>
+      <end>
+        <x>0</x>
+        <y>-3</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>120</interval>
+      </end>
+      <sequence repeatfrom="0" repeat="8+random/6">
+        <frame>22</frame>
+        <frame>23</frame>
+        <next probability="45">10</next>
+        <next probability="55">11</next>
+        <action>none</action>
+      </sequence>
+      <border>
+        <next probability="100">11</next>
+      </border>
+    </animation>
+    <animation id="11">
+      <name>let_go</name>
+      <start>
+        <x>0</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>120</interval>
+      </start>
+      <end>
+        <x>0</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>120</interval>
+      </end>
+      <sequence repeatfrom="0" repeat="0">
+        <frame>16</frame>
+        <frame>16</frame>
+        <next probability="100">1</next>
+        <action>none</action>
+      </sequence>
+    </animation>
+    <animation id="12">
+      <name>graze</name>
+      <start>
+        <x>0</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>230</interval>
+      </start>
+      <end>
+        <x>0</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>230</interval>
+      </end>
+      <sequence repeatfrom="0" repeat="random/60">
+        <frame>9</frame>
+        <frame>10</frame>
+        <frame>11</frame>
+        <frame>10</frame>
+        <frame>11</frame>
+        <frame>10</frame>
+        <frame>11</frame>
+        <frame>10</frame>
+        <frame>10</frame>
+        <frame>9</frame>
+        <next probability="45">4</next>
+        <next probability="35">5</next>
+        <next probability="20">12</next>
+        <action>none</action>
+      </sequence>
+      <gravity>
+        <next probability="100">1</next>
+      </gravity>
+    </animation>
+    <animation id="13">
+      <name>look</name>
+      <start>
+        <x>0</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>220</interval>
+      </start>
+      <end>
+        <x>0</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>220</interval>
+      </end>
+      <sequence repeatfrom="0" repeat="0">
+        <frame>7</frame>
+        <frame>7</frame>
+        <frame>7</frame>
+        <frame>8</frame>
+        <frame>7</frame>
+        <frame>7</frame>
+        <next probability="50">4</next>
+        <next probability="30">5</next>
+        <next probability="20">7</next>
+        <action>none</action>
+      </sequence>
+      <gravity>
+        <next probability="100">1</next>
+      </gravity>
+    </animation>
+    <animation id="14">
+      <name>bleat</name>
+      <start>
+        <x>0</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>140</interval>
+      </start>
+      <end>
+        <x>0</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>140</interval>
+      </end>
+      <sequence repeatfrom="0" repeat="0">
+        <frame>0</frame>
+        <frame>12</frame>
+        <frame>12</frame>
+        <frame>12</frame>
+        <frame>0</frame>
+        <frame>0</frame>
+        <frame>12</frame>
+        <frame>12</frame>
+        <frame>0</frame>
+        <next probability="60">4</next>
+        <next probability="40">5</next>
+        <action>none</action>
+      </sequence>
+      <gravity>
+        <next probability="100">1</next>
+      </gravity>
+    </animation>
+    <animation id="15">
+      <name>sit</name>
+      <start>
+        <x>0</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>500</interval>
+      </start>
+      <end>
+        <x>0</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>500</interval>
+      </end>
+      <sequence repeatfrom="0" repeat="2+random/20">
+        <frame>13</frame>
+        <frame>13</frame>
+        <next probability="55">16</next>
+        <next probability="45">4</next>
+        <action>none</action>
+      </sequence>
+      <gravity>
+        <next probability="100">1</next>
+      </gravity>
+    </animation>
+    <animation id="16">
+      <name>sleep</name>
+      <start>
+        <x>0</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>650</interval>
+      </start>
+      <end>
+        <x>0</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>650</interval>
+      </end>
+      <sequence repeatfrom="0" repeat="8+random/4">
+        <frame>14</frame>
+        <frame>15</frame>
+        <next probability="100">15</next>
+        <action>none</action>
+      </sequence>
+      <gravity>
+        <next probability="100">1</next>
+      </gravity>
+    </animation>
+    <animation id="17">
+      <name>drag</name>
+      <start>
+        <x>0</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>100</interval>
+      </start>
+      <end>
+        <x>0</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>100</interval>
+      </end>
+      <sequence repeatfrom="0" repeat="0">
+        <frame>20</frame>
+        <frame>20</frame>
+        <frame>21</frame>
+        <frame>21</frame>
+        <next probability="100">1</next>
+        <action>none</action>
+      </sequence>
+    </animation>
+    <animation id="18">
+      <name>emerge</name>
+      <start>
+        <x>0</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>160</interval>
+      </start>
+      <end>
+        <x>0</x>
+        <y>0</y>
+        <offsety>0</offsety>
+        <opacity>1</opacity>
+        <interval>160</interval>
+      </end>
+      <sequence repeatfrom="0" repeat="0">
+        <frame>24</frame>
+        <frame>24</frame>
+        <frame>25</frame>
+        <frame>25</frame>
+        <frame>26</frame>
+        <frame>0</frame>
+        <frame>0</frame>
+        <frame>7</frame>
+        <frame>7</frame>
+        <frame>7</frame>
+        <frame>0</frame>
+        <next probability="60">5</next>
+        <next probability="40">4</next>
+        <action>none</action>
+      </sequence>
+      <gravity>
+        <next probability="100">1</next>
+      </gravity>
+    </animation>
+  </animations>
+  <childs></childs>
+</animations>

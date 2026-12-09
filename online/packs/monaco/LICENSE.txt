@@ -1,0 +1,39 @@
+Monaco Editor: licence
+======================
+
+This pack contains Monaco Editor 0.32.1, the code editor of Visual Studio
+Code, from https://github.com/microsoft/monaco-editor. Its files are 91 of
+the 100 files of the "min" build in the monaco-editor 0.32.1 npm package
+(their banners name VS Code commit
+8ad5e3bceab16a4d0856c43a374b511dffb1e795), with Windows line endings and,
+in four of them, without the source map comment at the end.
+
+Monaco Editor is licensed under the MIT License. Below is the LICENSE file
+of the monaco-editor 0.32.1 npm package, word for word.
+
+Code from other projects inside Monaco Editor, the Codicons icon font, and
+the licence of the pack's own files are in THIRD_PARTY_NOTICES.txt.
+
+------------------------------------------------------------------------------
+
+The MIT License (MIT)
+
+Copyright (c) 2016 - present Microsoft Corporation
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

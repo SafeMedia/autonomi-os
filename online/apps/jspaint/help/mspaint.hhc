@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- Contents of the Paint help, in the sitemap layout the help window reads: a list of
+     folders, each a list of pages (Name, Local). Written for Autonomi OS, 2026-10-05. -->
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>Paint Help contents</title>
+</head>
+<body>
+<object type="text/site properties">
+	<param name="Window Styles" value="0x800624">
+</object>
+<ul>
+	<li><object type="text/sitemap">
+		<param name="Name" value="Getting started">
+	</object>
+		<ul>
+			<li><object type="text/sitemap">
+				<param name="Name" value="The Paint window">
+				<param name="Local" value="paint_window.html">
+			</object></li>
+			<li><object type="text/sitemap">
+				<param name="Name" value="Open, save and wallpaper">
+				<param name="Local" value="paint_files.html">
+			</object></li>
+		</ul>
+	</li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="Drawing">
+	</object>
+		<ul>
+			<li><object type="text/sitemap">
+				<param name="Name" value="Pencil, Brush and Airbrush">
+				<param name="Local" value="paint_freehand.html">
+			</object></li>
+			<li><object type="text/sitemap">
+				<param name="Name" value="Lines and curves">
+				<param name="Local" value="paint_lines.html">
+			</object></li>
+			<li><object type="text/sitemap">
+				<param name="Name" value="Rectangles, polygons and ellipses">
+				<param name="Local" value="paint_shapes.html">
+			</object></li>
+			<li><object type="text/sitemap">
+				<param name="Name" value="Text">
+				<param name="Local" value="paint_text.html">
+			</object></li>
+		</ul>
+	</li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="Colors">
+	</object>
+		<ul>
+			<li><object type="text/sitemap">
+				<param name="Name" value="Choosing, picking and filling with color">
+				<param name="Local" value="paint_colors.html">
+			</object></li>
+		</ul>
+	</li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="Editing">
+	</object>
+		<ul>
+			<li><object type="text/sitemap">
+				<param name="Name" value="Select part of a picture">
+				<param name="Local" value="paint_select.html">
+			</object></li>
+			<li><object type="text/sitemap">
+				<param name="Name" value="Erasing and undoing">
+				<param name="Local" value="paint_erase_undo.html">
+			</object></li>
+		</ul>
+	</li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="Changing the picture">
+	</object>
+		<ul>
+			<li><object type="text/sitemap">
+				<param name="Name" value="Flip, rotate, stretch and skew">
+				<param name="Local" value="paint_image.html">
+			</object></li>
+			<li><object type="text/sitemap">
+				<param name="Name" value="Zoom and view">
+				<param name="Local" value="paint_view.html">
+			</object></li>
+		</ul>
+	</li>
+	<li><object type="text/sitemap">
+		<param name="Name" value="Reference">
+	</object>
+		<ul>
+			<li><object type="text/sitemap">
+				<param name="Name" value="Keyboard shortcuts">
+				<param name="Local" value="paint_shortcuts.html">
+			</object></li>
+			<li><object type="text/sitemap">
+				<param name="Name" value="Extras, and what is not available">
+				<param name="Local" value="paint_extras.html">
+			</object></li>
+		</ul>
+	</li>
+</ul>
+</body>
+</html>

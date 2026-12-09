@@ -1,0 +1,330 @@
+{
+  "version": 1,
+  "kind": "programs",
+  "title": "Open-source programs",
+  "programs": [
+    {
+      "id": "p-exf77fnaoviq",
+      "title": "AbiWord 2.4.6",
+      "description": "Word processor, GDI.\nLicence: GPL-2.0-or-later. By AbiSource, abisource.com.\nSource: Autonomi 4785881bf3a3c9deab5b2437f663cc8684f096fd757cd7ebdaf4b7211cd4cf85 (abiword-2.4.6.tar.gz).\nRun: AbiWord-2.4.6/AbiWord/bin/AbiWord.exe.",
+      "tags": [
+        "gpl-2.0-or-later",
+        "program",
+        "win32"
+      ],
+      "source": {
+        "address": "c16e899b54b1d500b0c3fbc954aa65f2c6b9d21bd72a319e67e9a15b817cf40c"
+      },
+      "contentType": "application/zip",
+      "size": 7313877,
+      "platform": "win32",
+      "version": "2.4.6",
+      "publisher": "AbiSource",
+      "addedAt": "2026-11-16T11:25:57Z"
+    },
+    {
+      "id": "p-efg4a5zq4yo5",
+      "title": "NetHack 3.4.3",
+      "description": "Pure GDI and very light: the best game fit for BoxedWine.\nLicence: NetHack General Public License (NGPL), Copyright 1989 M. Stephenson, based on the Bison general public license. By The NetHack DevTeam, https://www.nethack.org/v343/ports/download-win.html.\nSource: Autonomi 540d6584e7a58b6fd3fa0142456386e22dc30095352a5bfce74e6cbef339719b (nethack-343-src.tgz).\nRun: nethack-3.4.3/NetHackW.exe.",
+      "tags": [
+        "nethack",
+        "game",
+        "win32"
+      ],
+      "source": {
+        "address": "df2197f695c384c4cc32e9125e572154b4eab99f5c39120d98cd6e3211b773d9"
+      },
+      "contentType": "application/zip",
+      "size": 2054577,
+      "platform": "win32",
+      "version": "3.4.3",
+      "publisher": "The NetHack DevTeam",
+      "addedAt": "2026-11-16T08:58:22Z"
+    },
+    {
+      "id": "p-54zixhm2vkjo",
+      "title": "Simutrans 120.4.1 with pak64",
+      "description": "Transport tycoon game.\nIts screen drawn in the game's main thread for BoxedWine (AUTONOMI-OS-CHANGES.txt in its folder).\nLicence: Artistic License (engine); pak64: Artistic License 1.0 (Debian's copyright file for simutrans-pak64 120.4.1). By The Simutrans team, https://sourceforge.net/projects/simutrans/files/simutrans/120-4-1/.\nSource: Autonomi 75d94c5bf52c52c8efe3a4c28a95203687dfea7edb8b58a6fa7f3afebae8afb9 (simutrans-src-120-4-1.zip).\nRun: simutrans/simutrans-boxedwine.exe.",
+      "tags": [
+        "artistic",
+        "game",
+        "win32"
+      ],
+      "source": {
+        "address": "66439e0432575410707710798175e231045ac1e795abc42e1eebf512770e2a4c"
+      },
+      "contentType": "application/zip",
+      "size": 11564606,
+      "platform": "win32",
+      "version": "120.4.1",
+      "publisher": "The Simutrans team",
+      "addedAt": "2026-11-17T23:55:59Z"
+    },
+    {
+      "id": "p-wtn7gtzrvktp",
+      "title": "SumatraPDF 3.1.2",
+      "description": "PDF, DjVu, CBZ viewer.\nLicence: GPL v3 for most of src, BSD 2-clause for src/utils and src/mui, with AGPL v3 section 13 applying to the whole through the bundled MuPDF and jbig2dec; the program icon and the Fugue toolbar icons are CC BY 3.0. By Krzysztof Kowalczyk, https://www.sumatrapdfreader.org/download-prev.\nSource: Autonomi f5b1650ac79eaf6c89a4a6a1aa0ae60947b45efab2030f546d7aba487bc72dae (sumatrapdf-3.1.2rel.zip).\nRun: SumatraPDF-3.1.2/SumatraPDF.exe.",
+      "tags": [
+        "gpl",
+        "program",
+        "win32"
+      ],
+      "source": {
+        "address": "6d013ab029afd7ee45acac86ffb82b34190a96cd84cbe14466424824b8b82121"
+      },
+      "contentType": "application/zip",
+      "size": 3778378,
+      "platform": "win32",
+      "version": "3.1.2",
+      "publisher": "Krzysztof Kowalczyk",
+      "addedAt": "2026-11-16T09:16:48Z"
+    },
+    {
+      "id": "p-swhmggf2637h",
+      "title": "Chocolate Doom 2.3.0 with Freedoom 0.13.0",
+      "description": "A complete free Doom.\nLicence: GPL-2.0-or-later (Chocolate Doom engine; COPYING.txt is the GPL v2 text, source headers say \"version 2 ... or (at your option) any later version\"); BSD-3-Clause (Freedoom data, \"Copyright 2001-2024 Contributors to the Freedoom project\"). By Simon Howard; the Freedoom project, https://www.chocolate-doom.org/downloads/2.3.0/.\nSource: Autonomi cc2004177905252cf7ef2c504400f1c8e9a80b9afb803665fc778ae485d20ceb (chocolate-doom-2.3.0.tar.gz).\nRun: chocolate-doom-freedoom/chocolate-doom.exe.",
+      "tags": [
+        "gpl-2.0-or-later",
+        "game",
+        "win32"
+      ],
+      "source": {
+        "address": "5ffae89b58cc1b5a9c073f32a4d067608c49651ae6c0f68ddfadbb0cbe5f9b2f"
+      },
+      "contentType": "application/zip",
+      "size": 12185736,
+      "platform": "win32",
+      "version": "2.3.0",
+      "publisher": "Simon Howard; the Freedoom project",
+      "addedAt": "2026-11-16T09:23:44Z"
+    },
+    {
+      "id": "p-gywuwvtuzhb6",
+      "title": "Angband 4.2.5",
+      "description": "Roguelike, GDI.\nLicence: GPL-2.0 or the Angband licence (dual, program's choice); per the project's copying statement: Adam Bolt 16x16 tiles free for any purpose, David Gervais 32x32 tiles CC-BY-3.0, fonts GPL, Shockbolt 64x64 tiles restricted (removed), sounds CC-BY-NC-SA, Nomad 8x16 tiles not covered by any statement. By The Angband team, https://github.com/angband/angband/releases/tag/4.2.5.\nSource: Autonomi d28e6c50da2b4a79f5214d1dbd97b59648d57d1e4821223d8cc3e73232c7b9b2 (Angband-4.2.5.tar.gz).\nRun: Angband-4.2.5/angband.exe.",
+      "tags": [
+        "gpl-2.0",
+        "game",
+        "win32"
+      ],
+      "source": {
+        "address": "a4a7639b988014b1bff809a41440d9083c4db7a4cb6105631540201cbb6bedca"
+      },
+      "contentType": "application/zip",
+      "size": 6942994,
+      "platform": "win32",
+      "version": "4.2.5",
+      "publisher": "The Angband team",
+      "addedAt": "2026-11-16T09:33:59Z"
+    },
+    {
+      "id": "p-rfvs6mcmf33g",
+      "title": "7-Zip 9.20",
+      "description": "Archive manager; long or odd paths fail.\nLicence: LGPL-2.1-or-later, with the unRAR restriction on the RAR decoder in 7z.dll. By Igor Pavlov, https://www.7-zip.org/a/7z920.exe.\nSource: Autonomi 6b73e28384878655293f29850be5d0fd7a39b2e5f2b2c6fe1a8a19974d09bfd0 (7z920.tar.bz2).\nRun: 7-Zip-9.20/7zFM.exe.",
+      "tags": [
+        "lgpl-2.1-or-later",
+        "program",
+        "win32"
+      ],
+      "source": {
+        "address": "ed0a1fda1ce2d638a1387c8d767285ccc7dbb5f4c70eee0264ac61c3d4ab3450"
+      },
+      "contentType": "application/zip",
+      "size": 1525168,
+      "platform": "win32",
+      "version": "9.20",
+      "publisher": "Igor Pavlov",
+      "addedAt": "2026-11-16T11:31:55Z"
+    },
+    {
+      "id": "p-dgeicspgqzql",
+      "title": "Notepad++ 7.5.9",
+      "description": "Code editor.\nLicence: GPL-2.0-or-later. By Don Ho, https://github.com/notepad-plus-plus/notepad-plus-plus/releases/tag/v7.5.9.\nSource: Autonomi f37c754b60e4fe98bde282f08030aa527be30dda0c5ea339eb2af86e3309cbdd (notepad-plus-plus-7.5.9-source.tar.gz).\nRun: notepad-plus-plus-7.5.9/notepad++.exe.",
+      "tags": [
+        "gpl-2.0-or-later",
+        "program",
+        "win32"
+      ],
+      "source": {
+        "address": "c1cdb86b5df9050689815c13dfd42b0ac0d961cb9c94f85f3cd17d5e7c7ce0ca"
+      },
+      "contentType": "application/zip",
+      "size": 2928790,
+      "platform": "win32",
+      "version": "7.5.9",
+      "publisher": "Don Ho",
+      "addedAt": "2026-11-16T09:43:57Z"
+    },
+    {
+      "id": "p-y27mzfh6ecd7",
+      "title": "Frhed 1.6.0",
+      "description": "Hex editor, tiny.\nLicence: GPL-2.0 (GNU General Public License version 2, June 1991). By Raihan Kibria and the Frhed team, https://sourceforge.net/projects/frhed/files/1.%20Stable%20Releases/1.6.0/.\nSource: Autonomi 21ded372304b1783cab93bb2e30a334902d026a5025ba9b19dbce092c0b2d476 (Frhed-1.6.0-src.7z).\nRun: Frhed-1.6.0-exe/Frhed.exe.",
+      "tags": [
+        "gpl-2.0",
+        "program",
+        "win32"
+      ],
+      "source": {
+        "address": "841aa96ade48ba6528bc985a994dd2576bc7f2cc6364dc58e4f31ca67faa0a5c"
+      },
+      "contentType": "application/zip",
+      "size": 316698,
+      "platform": "win32",
+      "version": "1.6.0",
+      "publisher": "Raihan Kibria and the Frhed team",
+      "addedAt": "2026-11-16T09:50:31Z"
+    },
+    {
+      "id": "p-oribknshjyth",
+      "title": "KeePass Classic 1.44",
+      "description": "Password manager; auto-type does not work under Wine.\nLicence: GPL-2.0-or-later. By Dominik Reichl, https://sourceforge.net/projects/keepass/files/KeePass%201.x/1.44/.\nSource: Autonomi bf1acd225bdb846f99253b7f09852402f070d0012ffccb871a0830446c802e2b (KeePass-1.44-Src.zip).\nRun: KeePass-1.44/KeePass.exe.",
+      "tags": [
+        "gpl-2.0-or-later",
+        "program",
+        "win32"
+      ],
+      "source": {
+        "address": "f337edff6f3833224e94bb60e56b0b42c0e2336d2390794f3843ee26c0c5c665"
+      },
+      "contentType": "application/zip",
+      "size": 1683967,
+      "platform": "win32",
+      "version": "1.44",
+      "publisher": "Dominik Reichl",
+      "addedAt": "2026-11-16T09:56:34Z"
+    },
+    {
+      "id": "p-mlactl4vmcyo",
+      "title": "VirtualDub 1.10.4",
+      "description": "Video editor; very slow on video in an emulated CPU, fine for a short clip.\nLicence: GPL-2.0-or-later. By Avery Lee, https://sourceforge.net/projects/virtualdub/files/virtualdub-win/1.10.4.35491/.\nSource: Autonomi aa873ee8c9778214cfb9ed64147470b4bb2d5f2cc9e692ecafaaa1bb3aab4827 (VirtualDub-1.10.4-src.7z).\nRun: virtualdub-1.10.4/VirtualDub.exe.",
+      "tags": [
+        "gpl-2.0-or-later",
+        "program",
+        "win32"
+      ],
+      "source": {
+        "address": "624addada64cc03ca598ebf6ed4016788cd476f68eb291fafd4a263fabf0dd79"
+      },
+      "contentType": "application/zip",
+      "size": 1913744,
+      "platform": "win32",
+      "version": "1.10.4",
+      "publisher": "Avery Lee",
+      "addedAt": "2026-11-16T10:02:42Z"
+    },
+    {
+      "id": "p-vkunzagln2d5",
+      "title": "gVim 7.4",
+      "description": "Editor.\nLicence: Vim licence (charityware; doc/uganda.txt). By Bram Moolenaar, https://ftp.nluug.nl/pub/vim/pc/.\nSource: https://ftp.nluug.nl/pub/vim/unix/vim-7.4.tar.bz2.\nRun: vim/vim74/gvim.exe.",
+      "tags": [
+        "vim",
+        "program",
+        "win32"
+      ],
+      "source": {
+        "address": "ff11adfd42950130c31ee43a1e5596d8a49b079ec5b1f7706e2907998a407f1e"
+      },
+      "contentType": "application/zip",
+      "size": 10599352,
+      "platform": "win32",
+      "version": "7.4",
+      "publisher": "Bram Moolenaar",
+      "addedAt": "2026-11-16T10:08:44Z"
+    },
+    {
+      "id": "p-gm46j5nxone2",
+      "title": "LTris 1.2.8",
+      "description": "Falling-block puzzle.\nLicence: GPL-2.0-or-later. By Michael Speck (LGames), https://sourceforge.net/projects/lgames/files/ltris/.\nSource: Autonomi c7b640364a8c45aad58e940a7191d1ac04e0823d4040e8c7ffbb8def93db7f8a (ltris-1.2.8.tar.gz).\nRun: ltris-1.2.8/ltris.exe.",
+      "tags": [
+        "gpl-2.0-or-later",
+        "game",
+        "win32"
+      ],
+      "source": {
+        "address": "0082197f9a50cbf2f494c93fa44dc7d59c9223c3e6cfaced4c55568220cef673"
+      },
+      "contentType": "application/zip",
+      "size": 2338589,
+      "platform": "win32",
+      "version": "1.2.8",
+      "publisher": "Michael Speck (LGames)",
+      "addedAt": "2026-11-16T10:11:47Z"
+    },
+    {
+      "id": "p-lpoftbyaxprh",
+      "title": "OpenTTD 1.10.3 with OpenGFX 7.1",
+      "description": "Transport tycoon.\nLicence: GPL-2.0 (engine and OpenGFX). By The OpenTTD team; OpenGFX team, https://cdn.openttd.org/openttd-releases/1.10.3/.\nSource: Autonomi c4c0b3515212933b4222cfb765e3f930ce0859f8eb9fa5402325ddf5c7f7f965 (openttd-1.10.3-source.tar.xz); Autonomi 02f81f9eae5ae59c9d1f326272a26142581dd6707544ec29ef290b0662e81c98 (opengfx-7.1-source.tar.xz).\nRun: openttd-1.10.3/openttd.exe.",
+      "tags": [
+        "gpl-2.0",
+        "game",
+        "win32"
+      ],
+      "source": {
+        "address": "99542375590a7fbcfb0a24ed9353bf6e5276f661e17618ff1c874605bc0ee73c"
+      },
+      "contentType": "application/zip",
+      "size": 9200427,
+      "platform": "win32",
+      "version": "1.10.3",
+      "publisher": "The OpenTTD team; OpenGFX team",
+      "addedAt": "2026-11-16T10:17:24Z"
+    },
+    {
+      "id": "p-u5kxni5i5gcv",
+      "title": "Notepad2 4.2.25",
+      "description": "Tiny text editor.\nLicence: BSD-3-Clause. By Florian Balmer, https://www.flos-freeware.ch/notepad2.html.\nSource: https://www.flos-freeware.ch/zip/notepad2_4.2.25_src.zip.\nRun: notepad2-4.2.25/Notepad2.exe.",
+      "tags": [
+        "bsd-3-clause",
+        "program",
+        "win32"
+      ],
+      "source": {
+        "address": "dc94a78a4844c9f17f14c480163ac9ec609df3edd6f2d34ba3bc9619525148c4"
+      },
+      "contentType": "application/zip",
+      "size": 327025,
+      "platform": "win32",
+      "version": "4.2.25",
+      "publisher": "Florian Balmer",
+      "addedAt": "2026-11-16T10:40:41Z"
+    },
+    {
+      "id": "p-6dc4e23viter",
+      "title": "Tux Paint 0.9.22",
+      "description": "Drawing for children, SDL 1.2 with its DLLs bundled.\nFive of its DLLs moved to free load addresses and its window set to 640 by 480 for BoxedWine (AUTONOMI-OS-CHANGES.txt in its folder).\nLicence: GPL-2.0-or-later (program); art: see notes. By New Breed Software (Bill Kendrick), https://sourceforge.net/projects/tuxpaint/files/tuxpaint/0.9.22/.\nSource: Autonomi 334a7a2b45114baa0d8dd72a3f6ddfc5cc19c02848cfaa62986a5b1a983b651c (tuxpaint-0.9.22.tar.gz).\nRun: tuxpaint/tuxpaint.exe.",
+      "tags": [
+        "gpl-2.0-or-later",
+        "program",
+        "win32"
+      ],
+      "source": {
+        "address": "130f8b16b0fdc0477c2f7b74d97ae5eb7022a1e372bbd5b8052f50e3f34b2728"
+      },
+      "contentType": "application/zip",
+      "size": 18593738,
+      "platform": "win32",
+      "version": "0.9.22",
+      "publisher": "New Breed Software (Bill Kendrick)",
+      "addedAt": "2026-11-17T22:21:46Z"
+    },
+    {
+      "id": "p-y3epxur6duad",
+      "title": "NetSurf 3.6",
+      "description": "Web browser, but the web build has no network sockets: it browses local HTML files only.\nLicence: GPL-2.0. By The NetSurf developers, https://download.netsurf-browser.org/netsurf/releases/pre-built/windows/.\nSource: Autonomi 88e1aa13e2adfa1eb4deb78f26bf448f83899440c80380f3702a4b84447e5579 (netsurf-all-3.6.tar.gz).\nRun: NetSurf-3.6/NetSurf.exe.",
+      "tags": [
+        "gpl-2.0",
+        "program",
+        "win32"
+      ],
+      "source": {
+        "address": "d5e0cad53b5ed06a9cd3943c6d7f9402518a8f6f43432d2266599c49ff51aef2"
+      },
+      "contentType": "application/zip",
+      "size": 5614459,
+      "platform": "win32",
+      "version": "3.6",
+      "publisher": "The NetSurf developers",
+      "addedAt": "2026-11-16T11:41:28Z"
+    }
+  ]
+}

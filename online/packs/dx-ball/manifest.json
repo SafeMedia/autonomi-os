@@ -1,0 +1,25 @@
+{
+  "sdk": 1,
+  "id": "dx-ball",
+  "name": "DX-Ball",
+  "version": "1.0.0",
+  "publisher": "Autonomi OS",
+  "entry": "index.html",
+  "adapter": "adapter.js",
+  "icon": "icon.webp",
+  "permissions": [
+    {
+      "key": "audio",
+      "reason": "Plays the game's music and sound effects."
+    },
+    {
+      "key": "storage",
+      "reason": "Keeps the high score table on this computer."
+    }
+  ],
+  "window": {
+    "defaultSize": { "width": 640, "height": 480 },
+    "lockAspectRatio": true,
+    "singleton": true
+  }
+}

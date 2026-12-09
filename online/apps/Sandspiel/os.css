@@ -1,0 +1,54 @@
+/* The OS's additions to Sandspiel's styles.css: the line that says what
+   happened (saved, opened, an error) and the panel for About and an
+   Autonomi address. */
+.os-message {
+  flex-basis: 100%;
+  font-size: 14px;
+  margin: 4px 2px;
+}
+
+.os-panel {
+  background: #efe5e5;
+  border: 2px solid #4a4a4a;
+  bottom: 12px;
+  left: 12px;
+  max-width: 420px;
+  padding: 10px 14px;
+  position: fixed;
+  z-index: 100;
+}
+
+.os-panel h4 {
+  margin: 0 0 6px;
+}
+
+.os-panel p {
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+.os-address {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+
+.os-close {
+  margin-top: 6px;
+}
+
+/* The OS's longer buttons (Upload to Autonomi, Open address) on one line, as
+   upstream's one-word ones are */
+#ui button {
+  /* upstream's min-width: 30px lets flex shrink a button below its text;
+     a long one wraps to the next row instead */
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Upstream caps a button at 150px, which Upload to Autonomi and Open
+   address need more than */
+#ui button.os-wide {
+  max-width: none;
+}

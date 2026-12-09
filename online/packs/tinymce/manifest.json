@@ -1,0 +1,29 @@
+{
+  "sdk": 1,
+  "id": "tinymce",
+  "name": "TinyMCE",
+  "version": "1.0.0",
+  "publisher": "Autonomi OS",
+  "entry": "index.html",
+  "adapter": "adapter.js",
+  "icon": "icon.webp",
+  "permissions": [
+    {
+      "key": "files",
+      "reason": "Saves the document you are editing back to where it came from, or to a place you choose."
+    },
+    {
+      "key": "files.types",
+      "types": [".whtml"],
+      "reason": "Rich text documents."
+    },
+    {
+      "key": "storage",
+      "reason": "Keeps the custom colours you pick for text and highlights on this computer."
+    },
+    {
+      "key": "links",
+      "reason": "Opens a link in the document when you Ctrl+click it."
+    }
+  ]
+}

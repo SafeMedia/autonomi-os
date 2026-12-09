@@ -1,0 +1,22 @@
+DX-Ball
+=======
+
+The game's main menu shows these two lines (game.js):
+
+  Copyright  1996-98  by Michael P. Welch,  All Rights Reserved.
+  You may freely distribute this game so long as it's not sold for profit without the author's written consent.
+
+The game, its pictures, fonts, levels, sound effects and music are Michael P.
+Welch's work. The menu also says it is based on Megaball by Ed and Al
+Mackey, and some of the music may be other people's songs. game.js is a
+JavaScript version of the game, described at
+https://habr.com/en/post/147339/, which names no licence of its own;
+daedalOS and Autonomi OS changed it to run in their windows (CHANGES.txt
+lists the changes made for this pack).
+
+Autonomi OS publishes this pack under the terms above (decided 2026-10-04):
+the game is given away free of charge and is not sold. The two lines
+changed for this pack are listed in CHANGES.txt.
+
+The pack's own files (manifest.json, index.html, adapter.js and CHANGES.txt)
+are covered by THIRD_PARTY_NOTICES.txt.

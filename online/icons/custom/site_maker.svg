@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f6e5a"/><stop offset="1" stop-color="#0b1b33"/></linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd166" stop-opacity="0.55"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="12" fill="url(#bg)"/>
+  <polygon points="40,16 64,6 64,26" fill="url(#beam)"/>
+  <path d="M14 10 h26 l8 8 v36 a2 2 0 0 1 -2 2 h-32 a2 2 0 0 1 -2 -2 v-42 a2 2 0 0 1 2 -2 z" fill="#f8fafc"/>
+  <path d="M40 10 v8 h8 z" fill="#cbd5e1"/>
+  <rect x="18" y="22" width="18" height="4" rx="2" fill="#0b1b33"/>
+  <rect x="18" y="30" width="26" height="3" rx="1.5" fill="#94a3b8"/>
+  <rect x="18" y="36" width="22" height="3" rx="1.5" fill="#94a3b8"/>
+  <rect x="18" y="42" width="24" height="3" rx="1.5" fill="#94a3b8"/>
+  <g transform="translate(46 44) rotate(45)">
+    <rect x="-3.5" y="-16" width="7" height="22" rx="1.5" fill="#ffd166"/>
+    <rect x="-3.5" y="-16" width="7" height="5" rx="1.5" fill="#e0b24f"/>
+    <path d="M-3.5 6 L3.5 6 L0 12 Z" fill="#78350f"/>
+    <path d="M-1.2 10 L1.2 10 L0 12 Z" fill="#1f2937"/>
+  </g>
+</svg>

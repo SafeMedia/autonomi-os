@@ -1,0 +1,23 @@
+{
+  "sdk": 1,
+  "id": "pinball",
+  "name": "Pinball",
+  "version": "1.0.0",
+  "publisher": "Autonomi OS",
+  "entry": "index.html",
+  "icon": "icon.webp",
+  "permissions": [
+    {
+      "key": "audio",
+      "reason": "Plays the table's sounds."
+    },
+    {
+      "key": "storage",
+      "reason": "Keeps your best score on this computer."
+    }
+  ],
+  "window": {
+    "defaultSize": { "width": 470, "height": 820 },
+    "singleton": true
+  }
+}

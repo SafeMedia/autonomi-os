@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignoreFiles": [
+    "apps/**/*.js",
+    "public/Program Files/**/*.js",
+    "public/Program Files/**/*.mjs",
+    "public/System/**/*.js"
+  ],
+  "tags": ["-lintignore"]
+}

@@ -1,0 +1,42 @@
+{
+  "free-music": {
+    "address": "09d605e4fe463a66a3bb8f6d1987fb2f8eafad5760b8fed569baf96ee2ca29e8",
+    "sha256": "f891ce5d3526419f25b3d503d5e4f36cf9680a36527ba4f2569e383fce332fca",
+    "pointer": "7fe8a23c567d2a3ccc832fc3d595a3aecd9d00e9663136581282796bd18f9c70"
+  },
+  "free-videos": {
+    "address": "9d3424b29567009497ad1c42acc29b5fc4ef612a84e96733a4ef47882cc31ae5",
+    "sha256": "60dbd4ef95453d1518f9c5a0026d8f10baa8bb229892c98033f486baa4af509a",
+    "pointer": "3e59cb09678a26125f68ef2402f78b5f616cd0acfbe42989e52cae7c74969d8f"
+  },
+  "homebrew-games": {
+    "address": "11cf4c8999e5633370d82dfe4cab6ea0ce94ef3b8b95039509a08dd088e1e5a5",
+    "sha256": "e883ff827251916083885a322931a880977fa2d5c09507680e5a4f7d22bf8d28",
+    "pointer": "441f8e94f6252d83d3b4afecd36adc4fadc9086e8eebe558c28e44d48e941561"
+  },
+  "known-addresses": {
+    "address": "37d000fa7a2c47271f819e75ff677d129f655224de8b1490e25f5210176de7e0",
+    "sha256": "c1348305c25c141cace4c75aa0cdff14e0c91d7d4ffbf18e08d156ce2da2b961",
+    "pointer": "b8c945f93bfce43269235853a3f16279ce6f72f52d76b12fa97322dafe2eaf79"
+  },
+  "open-flash": {
+    "address": "ad840f8391dded0568d948ec23498bdb1cf028a157e9cdeb32e329b4b5ca7eb4",
+    "sha256": "2ad21c8316b141ef67771855cfdb5bacf41e3c3798f25cab9ad749564cf0771c",
+    "pointer": "4d3ee24659e9bc18f316653698e1ded937d2191624dde1ce92614a5d64da4fba"
+  },
+  "open-library": {
+    "address": "d967e5e81f169eba4bf4095795089574ffd9aaf90ba809af888347e67c8408f1",
+    "sha256": "21191f8024b1a32dfda2ce110fe5b54b0e92d4beb1ef4c2a88d187b7bca86e8d",
+    "pointer": "61198dd74710537149d939a88436b0a6cf73db8ca4ee446bd708ed47ce570e06"
+  },
+  "open-source-programs": {
+    "address": "30fb4773b206fed231791709978f362466279f1df697e9b3a8533c85a913db74",
+    "sha256": "4bbc9769eb74ae5cfafd8a4dd45eb736bd3f91e9ad75a967f088a66e0e085923",
+    "pointer": "eea5666814dfa53d452ff91317d5991f757168727905b7d655d1dfea5b7c52c7"
+  },
+  "open-systems": {
+    "address": "41557645dd09c4abc0d8f31209b435e7dcad0170b855e794997ed323f39be951",
+    "sha256": "8c6f58c3578d19f99095bbdb0eb5af7c853b7be2f4f7545bb1026c410005e985",
+    "pointer": "09af11575a8e6fc9ea78c45ac5398df1b89dd2b54cad27814a2b34c0a944d738"
+  }
+}
