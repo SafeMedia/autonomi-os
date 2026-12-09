@@ -4,6 +4,8 @@ import { ThemeProvider } from "styled-components";
 import RestoreFiles, {
   ANT_HERE_TEXT,
   ANT_KEY_WORD,
+  CATALOG_ADDED_TEXT,
+  CATALOG_HERE_TEXT,
   IN_OS_TEXT,
   NO_LIST_TEXT as NO_LIST_OPEN_TEXT,
   RESTORE_SELECTED_LABEL,
@@ -17,6 +19,10 @@ import {
   RESTORE_LABEL,
   startOfferingRestore,
 } from "components/apps/RestoreFiles/restoreOffer";
+import {
+  MISSING_TEXT,
+  ownDataText,
+} from "components/apps/RestoreFiles/SavedAppRow";
 import { RESTORE_FILES_PID } from "components/apps/RestoreFiles/useOpenRestoreFiles";
 import useRestoreOffer from "components/apps/RestoreFiles/useRestoreOffer";
 import Settings, { RESTORE_BUTTON_LABEL } from "components/apps/Settings";
@@ -32,6 +38,16 @@ import type * as SessionContext from "contexts/session";
 import type * as IconModule from "styles/common/Icon";
 import defaultTheme from "styles/defaultTheme";
 import { encodeDataMap, encodeManifest } from "utils/apps/antManifest";
+import type * as AppRestore from "utils/apps/appRestore";
+import {
+  NO_ADDRESS_TEXT,
+  noteAppRestore,
+  OTHER_PUBLISHER_TEXT,
+  REINSTALL_ASKED_TEXT,
+  reinstallRequestOf,
+  resetAppRestore,
+} from "utils/apps/appRestore";
+import { type SavedApp, type SavedCatalog } from "utils/apps/appSnapshot";
 import {
   loadSyncRecords,
   recordUploaded,
@@ -39,6 +55,9 @@ import {
   setSyncStorage,
   type SyncRecord,
 } from "utils/apps/fileSync";
+import { validateManifest } from "utils/apps/manifest";
+import type * as PackStore from "utils/apps/packStore";
+import { type InstalledApp } from "utils/apps/packStore";
 import { type KeptAntFile } from "utils/apps/privateAntFiles";
 import type * as RestoreListModule from "utils/apps/restoreList";
 import {
@@ -53,6 +72,7 @@ import {
   type RestoreList,
   type RestoreSnapshot,
 } from "utils/apps/restoreList";
+import { keyFingerprint } from "utils/apps/signature";
 import { PRIVATE_UPLOAD_WORD } from "utils/apps/uploads";
 import { getFormattedSize } from "utils/functions";
 import {
@@ -138,6 +158,18 @@ const mockProcessesRef: { current: Record<string, object> } = { current: {} };
 const mockFind = jest.fn((): Promise<RestoreFindEnd> =>
   Promise.resolve({ list: LIST, status: "found" })
 );
+const mockInstalledApps: InstalledApp[] = [];
+const mockCatalogsHere = new Set<string>();
+const mockAddCatalogBack = jest.fn((_catalog: SavedCatalog, _fs: unknown) =>
+  Promise.resolve({ state: "added" as const })
+);
+const mockOwnData = jest.fn((_app: SavedApp, _savedAt: number) =>
+  Promise.resolve({ newer: false, replaces: false })
+);
+const mockPutBack = jest.fn(
+  (_app: SavedApp, _fs: unknown, _options?: { grants?: boolean }) =>
+    Promise.resolve("Its settings and data are back.")
+);
 
 jest.mock<Partial<typeof RestoreListModule>>("utils/apps/restoreList", () => ({
   ...jest.requireActual<typeof RestoreListModule>("utils/apps/restoreList"),
@@ -200,6 +232,17 @@ jest.mock<Partial<typeof RestoreListModule>>("utils/apps/restoreList", () => ({
       mockStore.listeners.delete(listener);
     };
   },
+}));
+jest.mock<Partial<typeof AppRestore>>("utils/apps/appRestore", () => ({
+  ...jest.requireActual<typeof AppRestore>("utils/apps/appRestore"),
+  addCatalogBack: (catalog, fs) => mockAddCatalogBack(catalog, fs),
+  isCatalogHere: (catalog) => mockCatalogsHere.has(catalog.address),
+  ownDataOf: (app, savedAt) => mockOwnData(app, savedAt),
+  putBackApp: (app, fs, options) => mockPutBack(app, fs, options),
+}));
+jest.mock<Partial<typeof PackStore>>("utils/apps/packStore", () => ({
+  ...jest.requireActual<typeof PackStore>("utils/apps/packStore"),
+  listInstalledApps: () => Promise.resolve([...mockInstalledApps]),
 }));
 jest.mock<Partial<typeof ProcessContext>>("contexts/process", () => ({
   getProcesses: () =>
@@ -301,6 +344,19 @@ const chosenText = (): null | string | undefined =>
 const statusOf = (path: string): null | string | undefined =>
   rowOf(path).querySelector(".status")?.textContent;
 
+const appRow = (id: string): HTMLElement => {
+  const found = container.querySelector<HTMLElement>(`li[data-app="${id}"]`);
+
+  if (!found) throw new Error(`No row for the app ${id}`);
+
+  return found;
+};
+
+const appStatus = (id: string): string[] =>
+  [...appRow(id).querySelectorAll(".status")].map(
+    ({ textContent }) => textContent ?? ""
+  );
+
 const readRecords = async (
   records: readonly SyncRecord[] = []
 ): Promise<void> => {
@@ -358,9 +414,18 @@ describe("restoring the file list", () => {
     mockDownloads.length = 0;
     mockWhileDownloading.until = undefined;
     mockProcessesRef.current = {};
-    [mockOpen, mockFind, mockMinimize, mockSetForegroundId].forEach((mock) =>
-      mock.mockClear()
-    );
+    mockInstalledApps.length = 0;
+    mockCatalogsHere.clear();
+    resetAppRestore();
+    [
+      mockOpen,
+      mockFind,
+      mockMinimize,
+      mockSetForegroundId,
+      mockAddCatalogBack,
+      mockOwnData,
+      mockPutBack,
+    ].forEach((mock) => mock.mockClear());
     getNotices().forEach(({ id }) => endNotice(id, "closed"));
     container = document.createElement("div");
     document.body.append(container);
@@ -817,6 +882,219 @@ describe("restoring the file list", () => {
         expect(mockRestoreCalls).toStrictEqual([
           { antFiles: [KEY], records: [] },
         ]);
+      });
+    });
+
+    describe("the apps and the app catalogs the snapshot keeps", () => {
+      const PUBLISHER_KEY = Buffer.alloc(32, 2).toString("base64url");
+      const STAR_CHART: SavedApp = {
+        address: hex64(0xa1),
+        files: [
+          {
+            bytes: Uint8Array.from(Buffer.from('{"stars":3}')),
+            mtimeMs: 1,
+            path: "catalogs/stars.json",
+          },
+        ],
+        grants: { storage: true },
+        id: "star-chart",
+        leftOut: { files: 2, paths: ["a.bin", "b.bin"], settings: false },
+        name: "Star Chart",
+        packHash: hex64(0xa2),
+        publisher: "Sky Maps",
+        publisherKey: PUBLISHER_KEY,
+        source: "autonomi",
+        storage: { zoom: "2" },
+        version: "1.2.0",
+      };
+      const SKY_MAPS: SavedApp = {
+        ...STAR_CHART,
+        address: undefined,
+        id: "sky-maps",
+        leftOut: undefined,
+        name: "Sky Maps",
+        source: "file",
+      };
+      const TOOLS: SavedCatalog = { address: hex64(0xc1), title: "Tools" };
+      const GAMES: SavedCatalog = {
+        address: hex64(0xc2),
+        lasting: true,
+        title: "Games",
+      };
+      const WITH_APPS: RestoreList = {
+        ...LIST,
+        apps: [STAR_CHART, SKY_MAPS],
+        catalogs: [TOOLS, GAMES],
+      };
+
+      const installedHere = (publisherKey: string): InstalledApp => {
+        const validation = validateManifest({
+          entry: "index.html",
+          id: "star-chart",
+          name: "Star Chart",
+          permissions: [{ key: "storage" }],
+          publisher: "Sky Maps",
+          sdk: 1,
+          version: "1.2.0",
+        });
+
+        if (!validation.ok) throw new Error(validation.errors.join("; "));
+
+        return {
+          grants: { storage: true },
+          identity: "star-chart",
+          installedAt: 1,
+          manifest: validation.manifest,
+          packHash: hex64(0xa2),
+          publisherKey,
+          source: "autonomi",
+          updatedAt: 1,
+          version: "1.2.0",
+        };
+      };
+
+      it("lists them after the files, counted in the window's line, each app with its version, publisher and key", async () => {
+        publishRestore({ list: WITH_APPS });
+        await render(<RestoreFiles id="RestoreFiles" />);
+
+        expect(container.querySelector(".intro")?.textContent).toMatch(
+          /: 2 files, 2 app catalogs and 2 apps\.$/
+        );
+        expect(appRow("star-chart").querySelector(".folder")?.textContent).toBe(
+          `App · version 1.2.0 · Sky Maps · key ${keyFingerprint(PUBLISHER_KEY)}`
+        );
+        expect(rowOf(`catalog:${GAMES.address}`).textContent).toContain(
+          "followed at its lasting address"
+        );
+      });
+
+      it("has its catalogs chosen with the files, but one the App Store keeps already, and Restore selected adds them back", async () => {
+        mockCatalogsHere.add(GAMES.address);
+        publishRestore({ list: WITH_APPS });
+        await render(<RestoreFiles id="RestoreFiles" />);
+
+        expect([
+          boxOf(`catalog:${TOOLS.address}`).checked,
+          boxOf(`catalog:${GAMES.address}`).disabled,
+          statusOf(`catalog:${GAMES.address}`),
+          chosenText(),
+        ]).toStrictEqual([
+          true,
+          true,
+          CATALOG_HERE_TEXT,
+          "2 files and 1 app catalog chosen",
+        ]);
+
+        await click(button(RESTORE_SELECTED_LABEL));
+
+        expect(
+          mockAddCatalogBack.mock.calls.map(([catalog]) => catalog)
+        ).toStrictEqual([TOOLS]);
+        expect(statusOf(`catalog:${TOOLS.address}`)).toBe(CATALOG_ADDED_TEXT);
+        expect(container.querySelector(".ended")?.textContent).toContain(
+          "1 app catalog added to the App Store"
+        );
+      });
+
+      it("says of an app how it stands here, what the snapshot left out of it, and that one installed from a file has nothing to come back from", async () => {
+        publishRestore({ list: WITH_APPS });
+        await render(<RestoreFiles id="RestoreFiles" />);
+
+        expect(appStatus("star-chart")).toStrictEqual([
+          MISSING_TEXT,
+          "Too large for the snapshot, so not kept: 2 of its files.",
+        ]);
+        expect(appStatus("sky-maps")).toStrictEqual([NO_ADDRESS_TEXT]);
+        expect(appRow("sky-maps").querySelector("button")).toBeNull();
+      });
+
+      it("has the App Store install one again with Reinstall, and says how it goes", async () => {
+        publishRestore({ list: WITH_APPS });
+        await render(<RestoreFiles id="RestoreFiles" />);
+        await click(button("Reinstall Star Chart"));
+
+        expect(reinstallRequestOf("star-chart")).toBe(STAR_CHART);
+        expect(mockOpen).toHaveBeenCalledWith("AppStore", {
+          appStore: { reinstall: "star-chart" },
+        });
+        expect(appStatus("star-chart")[0]).toBe(REINSTALL_ASKED_TEXT);
+
+        act(() =>
+          noteAppRestore("star-chart", {
+            state: "back",
+            text: "Reinstalled. Its settings and data are back.",
+          })
+        );
+
+        expect(appStatus("star-chart")[0]).toBe(
+          "Reinstalled. Its settings and data are back."
+        );
+        expect(appRow("star-chart").querySelector("button")).toBeNull();
+      });
+
+      it("leaves the settings and data of an app installed here from another publisher as they are", async () => {
+        mockInstalledApps.push(
+          installedHere(Buffer.alloc(32, 9).toString("base64url"))
+        );
+        publishRestore({ list: WITH_APPS });
+        await render(<RestoreFiles id="RestoreFiles" />);
+
+        expect(appStatus("star-chart")[0]).toBe(OTHER_PUBLISHER_TEXT);
+        expect(appRow("star-chart").querySelector("button")).toBeNull();
+      });
+
+      it("puts the snapshot's settings and data back in an app installed here from the same publisher, asking first when they would replace its own", async () => {
+        mockInstalledApps.push(installedHere(PUBLISHER_KEY));
+        mockOwnData.mockResolvedValueOnce({ newer: true, replaces: true });
+        publishRestore({ list: WITH_APPS });
+        await render(<RestoreFiles id="RestoreFiles" />);
+        await click(button("Put back Star Chart's settings and data"));
+
+        expect(
+          appRow("star-chart").querySelector(".question")?.textContent
+        ).toContain(ownDataText("Star Chart", true));
+        expect(mockPutBack).not.toHaveBeenCalled();
+
+        const question = appRow("star-chart").querySelector(
+          ".question"
+        ) as HTMLElement;
+
+        await click(
+          [...question.querySelectorAll("button")].find(
+            ({ textContent }) => textContent === "Put back"
+          ) as HTMLButtonElement
+        );
+
+        expect(mockPutBack.mock.calls[0]?.[0]).toBe(STAR_CHART);
+        expect(mockPutBack.mock.calls[0]?.[2]).toStrictEqual({ grants: true });
+        expect(appStatus("star-chart")[0]).toBe(
+          "Its settings and data are back."
+        );
+      });
+
+      it("puts them back without asking when the app has nothing of its own they would replace, and asks nothing on Cancel", async () => {
+        mockInstalledApps.push(installedHere(PUBLISHER_KEY));
+        mockOwnData.mockResolvedValueOnce({ newer: false, replaces: true });
+        publishRestore({ list: WITH_APPS });
+        await render(<RestoreFiles id="RestoreFiles" />);
+        await click(button("Put back Star Chart's settings and data"));
+
+        const question = appRow("star-chart").querySelector(
+          ".question"
+        ) as HTMLElement;
+
+        await click(
+          [...question.querySelectorAll("button")].find(
+            ({ textContent }) => textContent === "Cancel"
+          ) as HTMLButtonElement
+        );
+
+        expect(mockPutBack).not.toHaveBeenCalled();
+        expect(appRow("star-chart").querySelector(".question")).toBeNull();
+
+        await click(button("Put back Star Chart's settings and data"));
+
+        expect(mockPutBack).toHaveBeenCalledTimes(1);
       });
     });
   });

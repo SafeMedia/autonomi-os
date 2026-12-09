@@ -9,6 +9,15 @@ import {
   portableAntName,
 } from "utils/apps/antManifest";
 import {
+  readSavedApps,
+  readSavedCatalogs,
+  type SavedApp,
+  savedAppFields,
+  type SavedCatalog,
+  savedCatalogFields,
+  withoutData,
+} from "utils/apps/appSnapshot";
+import {
   MAX_SYNC_RECORDS,
   syncPath,
   type SyncRecord,
@@ -31,7 +40,9 @@ export const LIST_HEADER_LENGTH = LIST_MAGIC.length + 1 + LIST_NONCE_LENGTH;
 export const MAX_LIST_PAYLOAD_BYTES = 16 * 1024 * 1024;
 
 export type ListPayload = {
+  apps?: SavedApp[];
   autonomiFiles?: KeptAntFile[];
+  catalogs?: SavedCatalog[];
   manifest: AntManifest;
   records: SyncRecord[];
   savedAt: number;
@@ -197,11 +208,20 @@ const antFilesToKeep = (files: readonly KeptAntFile[]): KeptAntFile[] => {
 const recordFields = (record: SyncRecord): Record<string, unknown> =>
   Object.fromEntries(RECORD_FIELDS.map((field) => [field, record[field]]));
 
+export type ListApps = {
+  apps?: readonly SavedApp[];
+  catalogs?: readonly SavedCatalog[];
+};
+
+const tooLarge = (plaintext: Uint8Array): boolean =>
+  LIST_HEADER_LENGTH + plaintext.length + TAG_LENGTH > MAX_LIST_PAYLOAD_BYTES;
+
 export const buildListPayload = async (
   records: Iterable<SyncRecord>,
   { listKey, wallet }: { listKey: CryptoKey; wallet: string },
   savedAt = Date.now(),
-  autonomiFiles: readonly KeptAntFile[] = []
+  autonomiFiles: readonly KeptAntFile[] = [],
+  { apps = [], catalogs = [] }: ListApps = {}
 ): Promise<Uint8Array<ArrayBuffer>> => {
   const kept = recordsToKeep(records);
   const antFiles = antFilesToKeep(autonomiFiles);
@@ -211,34 +231,49 @@ export const buildListPayload = async (
     throw new TypeError("A file list belongs to a wallet's address");
   }
 
-  const fields: [string, unknown][] = [
-    ["version", LIST_FORMAT_VERSION],
-    ["savedAt", savedAt],
-    ["wallet", owner],
-    ["records", kept.map(recordFields)],
-    ["manifest", Buffer.from(manifestBytes(kept)).toString("base64")],
-    ...(antFiles.length > 0
-      ? [
-          [
-            "autonomiFiles",
-            antFiles.map(({ bytes, path }) => ({
-              ant: Buffer.from(bytes).toString("base64"),
-              path,
-            })),
-          ] satisfies [string, unknown],
-        ]
-      : []),
-  ];
-  const plaintext = Uint8Array.from(
-    Buffer.from(JSON.stringify(Object.fromEntries(fields)), "utf8")
-  );
+  const plaintextOf = (
+    keptApps: readonly SavedApp[]
+  ): Uint8Array<ArrayBuffer> => {
+    const fields: [string, unknown][] = [
+      ["version", LIST_FORMAT_VERSION],
+      ["savedAt", savedAt],
+      ["wallet", owner],
+      ["records", kept.map(recordFields)],
+      ["manifest", Buffer.from(manifestBytes(kept)).toString("base64")],
+      ...(antFiles.length > 0
+        ? [
+            [
+              "autonomiFiles",
+              antFiles.map(({ bytes, path }) => ({
+                ant: Buffer.from(bytes).toString("base64"),
+                path,
+              })),
+            ] satisfies [string, unknown],
+          ]
+        : []),
+      ...(keptApps.length > 0
+        ? [["apps", keptApps.map(savedAppFields)] satisfies [string, unknown]]
+        : []),
+      ...(catalogs.length > 0
+        ? [
+            ["catalogs", catalogs.map(savedCatalogFields)] satisfies [
+              string,
+              unknown,
+            ],
+          ]
+        : []),
+    ];
 
-  if (
-    LIST_HEADER_LENGTH + plaintext.length + TAG_LENGTH >
-    MAX_LIST_PAYLOAD_BYTES
-  ) {
-    throw listPayloadError("too-large");
+    return Uint8Array.from(
+      Buffer.from(JSON.stringify(Object.fromEntries(fields)), "utf8")
+    );
+  };
+  let plaintext = plaintextOf(apps);
+
+  if (tooLarge(plaintext) && apps.length > 0) {
+    plaintext = plaintextOf(apps.map(withoutData));
   }
+  if (tooLarge(plaintext)) throw listPayloadError("too-large");
 
   const header = sealedHeader();
   const nonce = crypto.getRandomValues(new Uint8Array(LIST_NONCE_LENGTH));
@@ -328,7 +363,16 @@ const payloadOf = (plaintext: Uint8Array): ListPayload => {
 
   if (!isRecord(value)) throw listPayloadError("invalid");
 
-  const { autonomiFiles, manifest, records, savedAt, version, wallet } = value;
+  const {
+    apps,
+    autonomiFiles,
+    catalogs,
+    manifest,
+    records,
+    savedAt,
+    version,
+    wallet,
+  } = value;
 
   if (version !== LIST_FORMAT_VERSION) throw listPayloadError("version");
   if (
@@ -363,7 +407,9 @@ const payloadOf = (plaintext: Uint8Array): ListPayload => {
   }
 
   return {
+    apps: readSavedApps(apps),
     autonomiFiles: antFilesOf(autonomiFiles),
+    catalogs: readSavedCatalogs(catalogs),
     manifest: decoded,
     records: kept as SyncRecord[],
     savedAt,

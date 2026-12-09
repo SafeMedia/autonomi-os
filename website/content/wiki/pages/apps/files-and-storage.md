@@ -59,6 +59,8 @@ const { handle } = await os.request("fs.create", { path: "backups/notes.json", b
 
 At most 10,000 files and folders fit in the data folder. Uninstalling the app deletes the folder, and so does Clear app data in the App Store.
 
+The user's OS snapshot, which their wallet encrypts, keeps an app from another publisher than the OS with its settings and the small files of its data folder: up to 1 MB in all, none over 256 KB. Restoring the snapshot in another browser installs the app again and puts them back. Keep what the user would miss there, small; a larger file stays in this browser alone.
+
 ## Files the user opens and saves
 
 With the `files` permission, an app reaches the files the user chooses in the OS's own dialogs. Both pickers need a [user gesture](/developers/apps/os-api/#user-gestures), and an app may have one open at a time.

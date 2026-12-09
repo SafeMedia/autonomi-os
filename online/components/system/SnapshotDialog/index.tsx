@@ -74,8 +74,20 @@ const Spinner: FC = () => (
 export const LOAD_LABEL = "Load existing OS snapshot";
 export const REPLACE_LABEL = "Replace this OS";
 export const ADD_LABEL = "Add to this OS";
-export const CHOOSE_TEXT = (files: number): string =>
-  `The snapshot lists ${files} ${files === 1 ? "file" : "files"}. Replace this OS clears your files first, so the OS holds the snapshot alone; Add to this OS restores it among the files you have.`;
+const countOf = (count: number, one: string, many: string): string =>
+  `${count} ${count === 1 ? one : many}`;
+export const CHOOSE_TEXT = (files: number, apps = 0): string => {
+  const listed =
+    apps > 0
+      ? `${countOf(files, "file", "files")} and ${countOf(apps, "app", "apps")}`
+      : countOf(files, "file", "files");
+  const offered =
+    apps > 0
+      ? ` Either way, Restore files then offers ${apps === 1 ? "its app" : "its apps"} to install again, with ${apps === 1 ? "its" : "their"} settings.`
+      : "";
+
+  return `The snapshot lists ${listed}. Replace this OS clears your files first, so the OS holds the snapshot alone; Add to this OS restores it among the files you have.${offered}`;
+};
 export const LOOKING_AT_FILES_TEXT = "Looking at your files…";
 export const DELETE_LABEL = "Delete and replace";
 export const BACK_LABEL = "Back";
@@ -284,7 +296,12 @@ export const SnapshotDialog = (): React.ReactElement => {
               className="grid gap-2"
               role="group"
             >
-              <p>{CHOOSE_TEXT(stage.list.records.length)}</p>
+              <p>
+                {CHOOSE_TEXT(
+                  stage.list.records.length,
+                  stage.list.apps?.length ?? 0
+                )}
+              </p>
               <div className="flex gap-2">
                 <Button onClick={() => replace(stage.list)} variant="default">
                   {REPLACE_LABEL}

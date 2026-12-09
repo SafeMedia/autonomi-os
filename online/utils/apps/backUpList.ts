@@ -1,4 +1,13 @@
 import {
+  mergeSavedApps,
+  mergeSavedCatalogs,
+  type SavedApp,
+  savedAppsHere,
+  type SavedCatalog,
+  savedCatalogsHere,
+  savedText,
+} from "utils/apps/appSnapshot";
+import {
   downloadFromAutonomi,
   isAutonomiDownloadError,
 } from "utils/apps/autonomiSource";
@@ -114,11 +123,20 @@ const UPLOAD_FIELDS: (keyof SyncRecord)[] = [
   "name",
 ];
 
-export const backedUpText = (files: number): string =>
-  `The OS snapshot is saved: ${files} ${files === 1 ? "file" : "files"}.`;
+export const backedUpText = (files: number, apps = 0): string =>
+  `The OS snapshot is saved: ${[
+    (files > 0 || apps === 0) && `${files} ${files === 1 ? "file" : "files"}`,
+    apps > 0 && `${apps} ${apps === 1 ? "app" : "apps"}`,
+  ]
+    .filter(Boolean)
+    .join(" and ")}.`;
 export const CHECKING_TEXT = "Checking that a new browser finds it…";
-export const unseenText = (files: number, listAddress: string): string =>
-  `${backedUpText(files)} A new browser does not find it through your wallet yet. Keep this address: with your wallet connected, Load OS snapshot opens it from any browser: ${listAddress}`;
+export const unseenText = (
+  files: number,
+  listAddress: string,
+  apps = 0
+): string =>
+  `${backedUpText(files, apps)} A new browser does not find it through your wallet yet. Keep this address: with your wallet connected, Load OS snapshot opens it from any browser: ${listAddress}`;
 
 const isLastBackup = (value: unknown): value is LastListBackup => {
   if (typeof value !== "object" || value === null) return false;
@@ -241,7 +259,8 @@ const mergeRecords = (
 
 const recordsHashOf = (
   records: readonly SyncRecord[],
-  antFiles: readonly KeptAntFile[] = []
+  antFiles: readonly KeptAntFile[] = [],
+  saved = ""
 ): Promise<string> =>
   blake3Hex(
     Buffer.from(
@@ -258,7 +277,8 @@ const recordsHashOf = (
                 Buffer.from(bytes).toString("base64"),
               ])
             )
-          : "")
+          : "") +
+        saved
     )
   );
 
@@ -408,11 +428,28 @@ const runBackup = async (
   const readAt = Date.now();
   const here = [...syncSnapshot().records.values()];
   const antFilesHere = await privateAntFiles();
+  const appsHere = await savedAppsHere().catch(
+    (): SavedApp[] | undefined => undefined
+  );
+  let catalogsHere: SavedCatalog[] | undefined;
+
+  try {
+    catalogsHere = savedCatalogsHere();
+  } catch {
+    // empty
+  }
+
   const merged = mergeRecords(here, backedUp?.payload.records ?? []);
   const antFiles = mergeAntFiles(
     antFilesHere,
     backedUp?.payload.autonomiFiles ?? []
   );
+  const apps = mergeSavedApps(appsHere ?? [], backedUp?.payload.apps ?? []);
+  const catalogs = mergeSavedCatalogs(
+    catalogsHere ?? [],
+    backedUp?.payload.catalogs ?? []
+  );
+  const saved = savedText(apps, catalogs);
   const files = merged.length + antFiles.length;
   const included: BackupIncluded = {
     antPaths: new Set(antFiles.map(({ path }) => path)),
@@ -420,23 +457,30 @@ const runBackup = async (
     wallet: keys.wallet,
   };
 
-  if (files === 0) return end("unchanged", NOTHING_TO_BACK_UP_TEXT);
+  if (files === 0 && saved === "") {
+    return end("unchanged", NOTHING_TO_BACK_UP_TEXT);
+  }
   if (
     backedUp &&
     sameList(merged, backedUp.payload.records) &&
-    sameAntFiles(antFiles, backedUp.payload.autonomiFiles ?? [])
+    sameAntFiles(antFiles, backedUp.payload.autonomiFiles ?? []) &&
+    saved ===
+      savedText(backedUp.payload.apps ?? [], backedUp.payload.catalogs ?? [])
   ) {
     publish({ included });
 
     return end("unchanged", UP_TO_DATE_TEXT);
   }
 
-  const bytes = await buildListPayload(merged, keys, undefined, antFiles);
+  const bytes = await buildListPayload(merged, keys, undefined, antFiles, {
+    apps,
+    catalogs,
+  });
   const outcome = await publishList(
     bytes,
     keys,
     { askedIn, confirm: ask, onStatus: say, signal },
-    { files, recordsHash: await recordsHashOf(merged, antFiles) }
+    { files, recordsHash: await recordsHashOf(merged, antFiles, saved) }
   );
 
   if (outcome.status !== "published") return end(outcome.status, outcome.text);
@@ -459,8 +503,8 @@ const runBackup = async (
   return end(
     "published",
     seen === outcome.listAddress
-      ? backedUpText(files)
-      : unseenText(files, outcome.listAddress)
+      ? backedUpText(files, apps.length)
+      : unseenText(files, outcome.listAddress, apps.length)
   );
 };
 

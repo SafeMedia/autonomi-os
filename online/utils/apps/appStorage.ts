@@ -218,6 +218,42 @@ export const removeAppStorageItem = async (
   }
 };
 
+export const replaceAppStorage = async (
+  identity: string,
+  storage: AppStorage
+): Promise<void> => {
+  if (!isIdentity(identity)) throw notInstalledError(String(identity));
+
+  const next = cleanAppStorage(storage);
+  const db = await openAppsDb();
+  const transaction = db.transaction(
+    [INSTALLED_STORE, STORAGE_STORE],
+    "readwrite"
+  );
+
+  try {
+    if (
+      !toInstalledApp(
+        await transaction.objectStore(INSTALLED_STORE).get(identity)
+      )
+    ) {
+      throw notInstalledError(identity);
+    }
+
+    const storageStore = transaction.objectStore(STORAGE_STORE);
+
+    await Promise.all([
+      Object.keys(next).length === 0
+        ? storageStore.delete(identity)
+        : storageStore.put(next, identity),
+      transaction.done,
+    ]);
+  } catch (error) {
+    abortTransaction(transaction);
+    throw error;
+  }
+};
+
 export const clearAppStorage = async (identity: string): Promise<void> => {
   if (!isIdentity(identity)) return;
 

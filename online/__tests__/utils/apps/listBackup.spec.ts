@@ -8,6 +8,11 @@ import {
   encodeManifest,
   singleFileManifest,
 } from "utils/apps/antManifest";
+import {
+  type SavedApp,
+  savedAppFields,
+  type SavedCatalog,
+} from "utils/apps/appSnapshot";
 import { MAX_SYNC_RECORDS, type SyncRecord } from "utils/apps/fileSync";
 import {
   buildListPayload,
@@ -944,6 +949,145 @@ describe("the file list's bytes", () => {
           [],
         ]);
       });
+    });
+  });
+
+  describe("the apps and the catalogs in them", () => {
+    const APP: SavedApp = {
+      address: hex64(0xa1),
+      autoAccept: ["links"],
+      files: [
+        {
+          bytes: Uint8Array.from(Buffer.from('{"stars":3}')),
+          mtimeMs: 1_700_000_000_000,
+          path: "catalogs/stars.json",
+        },
+      ],
+      grants: { links: true, storage: true },
+      id: "star-chart",
+      name: "Star Chart",
+      packHash: hex64(0xa2),
+      publisher: "Sky Maps",
+      publisherKey: Buffer.alloc(32, 2).toString("base64url"),
+      source: "autonomi",
+      storage: { zoom: "2" },
+      version: "1.2.0",
+    };
+    const CATALOG: SavedCatalog = {
+      address: hex64(0xc1),
+      lasting: true,
+      title: "Games",
+    };
+
+    it("come after the Autonomi files and open as they were given: the apps with their data, the catalogs", async () => {
+      const keys = await keysOf(7);
+      const bytes = await buildListPayload(RECORDS, keys, SAVED_AT, [KEY_A], {
+        apps: [APP],
+        catalogs: [CATALOG],
+      });
+      const value = JSON.parse(await plaintextOf(bytes, keys.listKey)) as {
+        apps: Record<string, unknown>[];
+      };
+      const payload = await openListPayload(bytes, keys.listKey);
+
+      expect(Object.keys(value)).toStrictEqual([
+        "version",
+        "savedAt",
+        "wallet",
+        "records",
+        "manifest",
+        "autonomiFiles",
+        "apps",
+        "catalogs",
+      ]);
+      expect(value.apps[0].files).toStrictEqual([
+        {
+          data: Buffer.from('{"stars":3}').toString("base64"),
+          mtimeMs: 1_700_000_000_000,
+          path: "catalogs/stars.json",
+        },
+      ]);
+      expect([payload.apps, payload.catalogs]).toStrictEqual([
+        [APP],
+        [CATALOG],
+      ]);
+      expect(payload.records).toStrictEqual([RECORDS[1], RECORDS[0]]);
+    });
+
+    it("are not written when there are none, and a list made before them reads as none", async () => {
+      const keys = await keysOf(7);
+      const without = await plaintextOf(
+        await buildListPayload(RECORDS, keys, SAVED_AT),
+        keys.listKey
+      );
+      const none = await plaintextOf(
+        await buildListPayload(RECORDS, keys, SAVED_AT, [], {
+          apps: [],
+          catalogs: [],
+        }),
+        keys.listKey
+      );
+      const { apps, catalogs } = await openListPayload(
+        await buildListPayload(RECORDS, keys, SAVED_AT),
+        keys.listKey
+      );
+
+      expect(none).toBe(without);
+      expect(without).not.toMatch(/"apps"|"catalogs"/);
+      expect([apps, catalogs]).toStrictEqual([[], []]);
+    });
+
+    it("pass by an app or a catalog this OS does not read, the list's files coming back all the same", async () => {
+      const key = await importKey(7);
+      const payload = await openListPayload(
+        await seal(
+          await plaintextWith({
+            apps: [{ id: "broken" }, savedAppFields(APP)],
+            catalogs: "none",
+          }),
+          key
+        ),
+        key
+      );
+
+      expect([payload.apps, payload.catalogs]).toStrictEqual([[APP], []]);
+      expect(payload.records).toHaveLength(RECORDS.length);
+    });
+
+    it("are kept without the apps' data where it would take the list over 16 MB, which names it as left out", async () => {
+      const keys = await keysOf(7);
+      const long = "x".repeat(4000);
+      const many = Array.from({ length: 1500 }, (_, index) =>
+        record(`${DOCS}/${long}${index}`, index, { name: long })
+      );
+      const heavy: SavedApp = {
+        ...APP,
+        files: Array.from({ length: 20 }, (_, index) => ({
+          bytes: new Uint8Array(256 * 1024).fill(index),
+          mtimeMs: 1,
+          path: `data/${index}.bin`,
+        })),
+      };
+      const payload = await openListPayload(
+        await buildListPayload(many, keys, SAVED_AT, [], { apps: [heavy] }),
+        keys.listKey
+      );
+
+      expect(payload.records).toHaveLength(1500);
+      expect(payload.apps).toStrictEqual([
+        {
+          ...(({ files: _files, storage: _storage, ...rest }) => rest)(heavy),
+          files: [],
+          leftOut: {
+            files: 20,
+            paths: Array.from(
+              { length: 20 },
+              (_, index) => `data/${index}.bin`
+            ),
+            settings: true,
+          },
+        },
+      ]);
     });
   });
 });

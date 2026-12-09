@@ -3,7 +3,6 @@ import { act, useEffect } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { parseCatalog } from "components/apps/AppStore/functions";
 import useShortcuts, {
-  isThirdPartyApp,
   OTHER_APPS_FOLDER,
   shortcutFolderOf,
   type ShortcutMove,
@@ -12,6 +11,7 @@ import useShortcuts, {
 import type * as FileSystemContext from "contexts/fileSystem";
 import { OFFICIAL_PACK_KEYS } from "utils/apps/officialKeys";
 import { setBuiltInApps } from "utils/apps/registryState";
+import { isThirdPartyApp } from "utils/apps/thirdPartyApps";
 import { START_MENU_PATH } from "utils/constants";
 
 

@@ -227,6 +227,22 @@ const StyledRestoreFiles = styled.div`
       }
     }
   }
+
+  .what .question {
+    background-color: rgb(229 241 251);
+    border: 1px solid rgb(180 210 240);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 4px;
+    padding: 6px 8px;
+
+    .buttons {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+  }
 `;
 
 export default StyledRestoreFiles;

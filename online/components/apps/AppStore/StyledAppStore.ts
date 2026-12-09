@@ -384,7 +384,8 @@ const StyledAppStore = styled.div`
 
       .unlisted,
       .unpublished,
-      .owner-release {
+      .owner-release,
+      .from-snapshot {
         color: #000;
       }
 

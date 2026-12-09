@@ -7,9 +7,9 @@ import {
 } from "components/apps/AppStore/functions";
 import { getCachedShortcut } from "components/system/Files/FileEntry/functions";
 import { useFileSystemActions } from "contexts/fileSystem";
-import { isOfficialKey, OFFICIAL_PACK_KEYS } from "utils/apps/officialKeys";
 import { type InstalledApp } from "utils/apps/packStore";
-import { isShippedAppId, isShippedPid } from "utils/apps/registryState";
+import { isShippedPid } from "utils/apps/registryState";
+import { isThirdPartyApp } from "utils/apps/thirdPartyApps";
 import { SHORTCUT_EXTENSION, START_MENU_PATH } from "utils/constants";
 
 
@@ -18,12 +18,6 @@ const MAX_FOLDER_ENTRIES = 512;
 
 export const OTHER_APPS_FOLDER = "Other Apps";
 const OTHER_APPS_PATH = join(START_MENU_PATH, OTHER_APPS_FOLDER);
-
-export const isThirdPartyApp = ({
-  identity,
-  publisherKey,
-}: Pick<InstalledApp, "identity" | "publisherKey">): boolean =>
-  !isShippedAppId(identity) && !isOfficialKey(publisherKey, OFFICIAL_PACK_KEYS);
 
 export const shortcutFolderOf = (
   app: Pick<InstalledApp, "identity" | "publisherKey">

@@ -8,6 +8,8 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import useOpenAppStore from "components/apps/AppStore/useOpenAppStore";
+import SavedAppRow from "components/apps/RestoreFiles/SavedAppRow";
 import StyledRestoreFiles from "components/apps/RestoreFiles/StyledRestoreFiles";
 import { type ComponentProcessProps } from "components/system/Apps/RenderComponent";
 import StyledButton from "components/system/Dialogs/StyledButton";
@@ -15,11 +17,28 @@ import { getTypeIcon } from "components/system/Files/FileEntry/functions";
 import { useFileSystemActions, useRootFs } from "contexts/fileSystem";
 import Icon from "styles/common/Icon";
 import {
+  addCatalogBack,
+  appRestoreOutcomes,
+  askReinstall,
+  type CatalogBack,
+  isCatalogHere,
+  serverAppRestoreOutcomes,
+  subscribeAppRestore,
+} from "utils/apps/appRestore";
+import { type SavedApp, type SavedCatalog } from "utils/apps/appSnapshot";
+import {
   serverSyncSnapshot,
   subscribeSync,
   type SyncRecord,
   syncSnapshot,
 } from "utils/apps/fileSync";
+import { subscribeFollowedCatalogs } from "utils/apps/followedCatalogs";
+import { subscribeImportedCatalogs } from "utils/apps/importedCatalogs";
+import {
+  APPS_CHANGED_EVENT,
+  type InstalledApp,
+  listInstalledApps,
+} from "utils/apps/packStore";
 import { type KeptAntFile } from "utils/apps/privateAntFiles";
 import {
   antFileProblem,
@@ -49,6 +68,28 @@ export const NO_LIST_TEXT =
   "No OS snapshot is open. Restore from wallet, in Settings, looks for the OS snapshot saved with your wallet.";
 const RESTORING_TEXT = "Restoring…";
 const DOWNLOADING_TEXT = "Downloading…";
+const APP_CATALOG_ICON = "/System/Icons/wapm.webp";
+export const CATALOG_TEXT = "App catalog, for the App Store";
+export const LASTING_CATALOG_TEXT =
+  "App catalog, for the App Store, followed at its lasting address";
+export const CATALOG_HERE_TEXT = "In the App Store already.";
+export const CATALOG_ADDED_TEXT = "Added to the App Store.";
+const ADDING_TEXT = "Adding…";
+
+type CatalogRow = { state: "restoring" } | CatalogBack;
+
+export const catalogRowText = (row: CatalogRow): string => {
+  switch (row.state) {
+    case "added":
+      return CATALOG_ADDED_TEXT;
+    case "failed":
+      return row.text;
+    case "here":
+      return CATALOG_HERE_TEXT;
+    default:
+      return ADDING_TEXT;
+  }
+};
 
 type Row =
   | { loaded?: number; state: "downloading"; total?: number }
@@ -83,19 +124,36 @@ export const rowText = (row: Row): string => {
   }
 };
 
-const endText = (rows: readonly RestoredEntry[]): string => {
+const endText = (
+  rows: readonly RestoredEntry[],
+  catalogs: readonly CatalogBack[] = []
+): string => {
   const count = (state: RestoredEntry["state"]): number =>
     rows.filter((row) => row.state === state).length;
   const kept = rows.filter((row) => row.state === "restored" && row.antPath);
+  const added = catalogs.filter(({ state }) => state === "added").length;
   const parts = [
     [count("restored") - kept.length, "downloaded"],
     [
       kept.length,
       kept.length === 1 ? "back as an Autonomi file" : "back as Autonomi files",
     ],
-    [count("here"), "here already"],
+    [
+      added,
+      added === 1
+        ? "app catalog added to the App Store"
+        : "app catalogs added to the App Store",
+    ],
+    [
+      count("here") + catalogs.filter(({ state }) => state === "here").length,
+      "here already",
+    ],
     [count("beside"), "saved beside another file"],
-    [count("failed"), "failed"],
+    [
+      count("failed") +
+        catalogs.filter(({ state }) => state === "failed").length,
+      "failed",
+    ],
   ] as const;
 
   return `${parts
@@ -106,6 +164,22 @@ const endText = (rows: readonly RestoredEntry[]): string => {
 
 const filesText = (count: number): string =>
   `${count} ${count === 1 ? "file" : "files"}`;
+
+const contentsText = (files: number, catalogs = 0, apps = 0): string => {
+  const parts = [
+    filesText(files),
+    catalogs > 0 &&
+      `${catalogs} ${catalogs === 1 ? "app catalog" : "app catalogs"}`,
+    apps > 0 && `${apps} ${apps === 1 ? "app" : "apps"}`,
+  ].filter((part): part is string => typeof part === "string");
+
+  return parts.length > 1
+    ? `${parts.slice(0, -1).join(", ")} and ${parts.at(-1) as string}`
+    : parts[0];
+};
+
+const shortAddress = (address: string): string =>
+  `${address.slice(0, 6)}…${address.slice(-4)}`;
 
 const RestoreFiles: FC<ComponentProcessProps> = () => {
   const { list } = useSyncExternalStore(
@@ -138,6 +212,24 @@ const RestoreFiles: FC<ComponentProcessProps> = () => {
   const [antRows, setAntRows] = useState<ReadonlyMap<string, Row>>(
     () => new Map()
   );
+  const [uncheckedCatalogs, setUncheckedCatalogs] = useState<
+    ReadonlySet<string>
+  >(() => new Set());
+  const [catalogRows, setCatalogRows] = useState<
+    ReadonlyMap<string, CatalogRow>
+  >(() => new Map());
+  const [catalogsHere, setCatalogsHere] = useState<ReadonlySet<string>>(
+    () => new Set()
+  );
+  const [installed, setInstalled] = useState<ReadonlyMap<string, InstalledApp>>(
+    () => new Map()
+  );
+  const appOutcomes = useSyncExternalStore(
+    subscribeAppRestore,
+    appRestoreOutcomes,
+    serverAppRestoreOutcomes
+  );
+  const openAppStore = useOpenAppStore();
   const [running, setRunning] = useState(false);
   const [ended, setEnded] = useState<string>();
   const mountedRef = useRef(false);
@@ -171,6 +263,11 @@ const RestoreFiles: FC<ComponentProcessProps> = () => {
     () => list?.autonomiFiles ?? [],
     [list]
   );
+  const catalogs = useMemo<readonly SavedCatalog[]>(
+    () => list?.catalogs ?? [],
+    [list]
+  );
+  const apps = useMemo<readonly SavedApp[]>(() => list?.apps ?? [], [list]);
   const problems = useMemo(
     () =>
       new Map(
@@ -230,9 +327,71 @@ const RestoreFiles: FC<ComponentProcessProps> = () => {
     () => choosableAnts.filter(({ path }) => !uncheckedAnts.has(path)),
     [choosableAnts, uncheckedAnts]
   );
-  const chosenCount = chosen.length + chosenAnts.length;
-  const choosableCount = choosable.length + choosableAnts.length;
+  const choosableCatalogs = useMemo(
+    () =>
+      catalogs.filter(
+        ({ address }) => !catalogsHere.has(address) && !catalogRows.has(address)
+      ),
+    [catalogRows, catalogs, catalogsHere]
+  );
+  const chosenCatalogs = useMemo(
+    () =>
+      choosableCatalogs.filter(
+        ({ address }) => !uncheckedCatalogs.has(address)
+      ),
+    [choosableCatalogs, uncheckedCatalogs]
+  );
+  const chosenCount = chosen.length + chosenAnts.length + chosenCatalogs.length;
+  const choosableCount =
+    choosable.length + choosableAnts.length + choosableCatalogs.length;
   const allChosen = chosenCount > 0 && chosenCount === choosableCount;
+
+  useEffect((): (() => void) | undefined => {
+    if (catalogs.length === 0) return undefined;
+
+    const read = (): void =>
+      setCatalogsHere(
+        new Set(
+          catalogs
+            .filter((catalog) => isCatalogHere(catalog))
+            .map(({ address }) => address)
+        )
+      );
+    const stopImported = subscribeImportedCatalogs(read);
+    const stopFollowed = subscribeFollowedCatalogs(read);
+
+    read();
+
+    return () => {
+      stopImported();
+      stopFollowed();
+    };
+  }, [catalogs]);
+
+  useEffect((): (() => void) | undefined => {
+    if (apps.length === 0) return undefined;
+
+    let live = true;
+    const read = (): void => {
+      listInstalledApps()
+        .then((found) => {
+          if (live) {
+            setInstalled(new Map(found.map((app) => [app.identity, app])));
+          }
+        })
+        .catch(() => {
+          // empty
+        });
+    };
+
+    read();
+    window.addEventListener(APPS_CHANGED_EVENT, read);
+
+    return () => {
+      live = false;
+      window.removeEventListener(APPS_CHANGED_EVENT, read);
+    };
+  }, [apps.length]);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -260,6 +419,32 @@ const RestoreFiles: FC<ComponentProcessProps> = () => {
       setAntRows((before) => new Map(before).set(path, row));
     }
   }, []);
+  const setCatalogRow = useCallback(
+    (address: string, row: CatalogRow): void => {
+      if (mountedRef.current) {
+        setCatalogRows((before) => new Map(before).set(address, row));
+      }
+    },
+    []
+  );
+  const toggleCatalog = useCallback(
+    (address: string): void =>
+      setUncheckedCatalogs((left) => {
+        const next = new Set(left);
+
+        if (!next.delete(address)) next.add(address);
+
+        return next;
+      }),
+    []
+  );
+  const reinstall = useCallback(
+    (app: SavedApp): void => {
+      askReinstall(app);
+      openAppStore({ reinstall: app.id });
+    },
+    [openAppStore]
+  );
   const toggleAnt = useCallback(
     (path: string): void =>
       setUncheckedAnts((left) => {
@@ -289,7 +474,12 @@ const RestoreFiles: FC<ComponentProcessProps> = () => {
     setUncheckedAnts(
       allChosen ? new Set(choosableAnts.map(({ path }) => path)) : new Set()
     );
-  }, [allChosen, choosable, choosableAnts]);
+    setUncheckedCatalogs(
+      allChosen
+        ? new Set(choosableCatalogs.map(({ address }) => address))
+        : new Set()
+    );
+  }, [allChosen, choosable, choosableAnts, choosableCatalogs]);
   const restoreChosen = useCallback(async (): Promise<void> => {
     if (running || chosenCount === 0) return;
 
@@ -306,13 +496,36 @@ const RestoreFiles: FC<ComponentProcessProps> = () => {
       onRow: setRow,
       signal: controller.signal,
     });
+    const catalogsDone: CatalogBack[] = [];
+
+    for (const catalog of chosenCatalogs) {
+      if (controller.signal.aborted) break;
+
+      setCatalogRow(catalog.address, { state: "restoring" });
+
+      // eslint-disable-next-line no-await-in-loop
+      const back = await addCatalogBack(catalog, fs);
+
+      catalogsDone.push(back);
+      setCatalogRow(catalog.address, back);
+    }
 
     if (restoringRef.current === controller) restoringRef.current = undefined;
     if (mountedRef.current) {
-      setEnded(endText(done));
+      setEnded(endText(done, catalogsDone));
       setRunning(false);
     }
-  }, [chosen, chosenAnts, chosenCount, fs, running, setAntRow, setRow]);
+  }, [
+    chosen,
+    chosenAnts,
+    chosenCatalogs,
+    chosenCount,
+    fs,
+    running,
+    setAntRow,
+    setCatalogRow,
+    setRow,
+  ]);
   const download = useCallback(
     async (record: SyncRecord): Promise<void> => {
       const before = rows.get(record.path);
@@ -360,11 +573,11 @@ const RestoreFiles: FC<ComponentProcessProps> = () => {
       <header>
         <p className="intro">
           {list.wallet
-            ? `OS snapshot saved with ${shortenAddress(list.wallet)} on ${dateText(list.savedAt)}: ${filesText(records.length + antFiles.length)}.`
+            ? `OS snapshot saved with ${shortenAddress(list.wallet)} on ${dateText(list.savedAt)}: ${contentsText(records.length + antFiles.length, catalogs.length, apps.length)}.`
             : `Files of the OS snapshot “${list.title ?? "OS snapshot"}”${list.savedAt ? ` of ${dateText(list.savedAt)}` : ""}: ${filesText(records.length)}.`}
         </p>
       </header>
-      {records.length + antFiles.length > 0 && (
+      {records.length + antFiles.length + catalogs.length > 0 && (
         <label className="all">
           <input
             ref={allRef}
@@ -510,11 +723,67 @@ const RestoreFiles: FC<ComponentProcessProps> = () => {
             </li>
           );
         })}
+        {catalogs.map(({ address, lasting, title }) => {
+          const row = catalogRows.get(address);
+          const here = !row && catalogsHere.has(address);
+          const allowed = !row && !here;
+
+          return (
+            <li
+              key={`catalog:${address}`}
+              className="file"
+              data-path={`catalog:${address}`}
+            >
+              <input
+                aria-label={`Include ${title}`}
+                checked={allowed && !uncheckedCatalogs.has(address)}
+                disabled={running || !allowed}
+                onChange={() => toggleCatalog(address)}
+                type="checkbox"
+              />
+              <Icon imgSize={32} src={APP_CATALOG_ICON} singleSrc />
+              <div className="what">
+                <span className="name" title={title}>
+                  {title}
+                </span>
+                <span className="folder">
+                  {lasting ? LASTING_CATALOG_TEXT : CATALOG_TEXT}
+                </span>
+                {(row || here) && (
+                  <p
+                    className={`status${row?.state === "failed" ? " failed" : ""}`}
+                  >
+                    {row ? catalogRowText(row) : CATALOG_HERE_TEXT}
+                  </p>
+                )}
+              </div>
+              <span className="when" />
+              <span className="address" title={address}>
+                {shortAddress(address)}
+              </span>
+              <span className="size" />
+              <span />
+            </li>
+          );
+        })}
+        {apps.map((app) => (
+          <SavedAppRow
+            key={`app:${app.id}`}
+            app={app}
+            fs={fs}
+            installed={installed.get(app.id)}
+            onReinstall={reinstall}
+            outcome={appOutcomes.get(app.id)}
+            savedAt={list.savedAt}
+          />
+        ))}
       </ul>
       <footer>
         {ended && !running && <p className="ended">{ended}</p>}
         <div className="bar">
-          <p role="status">{`${filesText(chosenCount)} chosen`}</p>
+          <p role="status">
+            {`${contentsText(chosen.length + chosenAnts.length, chosenCatalogs.length)} chosen`}
+          </p>
           <StyledButton
             disabled={running || chosenCount === 0}
             onClick={() => {

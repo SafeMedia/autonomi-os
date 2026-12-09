@@ -346,6 +346,8 @@ const antUploadOf = (path: string): undefined | UploadedFile => {
   return source ? uploadedFileOfSource(source) : undefined;
 };
 
+const SEALED_LIST = Uint8Array.from([0x41, 0x4f, 0x53, 0x4c, 1, 2, 3]);
+
 const payloadOf = (wallet: string): ListPayload => ({
   autonomiFiles: [KEY],
   manifest: { entries: [] },
@@ -570,6 +572,56 @@ describe("bringing the file list back", () => {
       expect(withKeys?.autonomiFiles).toStrictEqual([KEY]);
       expect(restoreSnapshot().list).toStrictEqual({
         listAddress: LIST,
+        records: [PHOTO],
+        savedAt: 1_758_000_000_000,
+        wallet: WALLET,
+      });
+    });
+
+    it("keeps the snapshot's apps and catalogs with the list found, and with one opened by its address, only when it has some", async () => {
+      const app = {
+        files: [],
+        grants: { storage: true },
+        id: "star-chart",
+        name: "Star Chart",
+        packHash: "a".repeat(64),
+        publisher: "Sky Maps",
+        source: "file" as const,
+        storage: {},
+        version: "1.0.0",
+      };
+      const catalog = { address: "c".repeat(64), title: "Games" };
+
+      mockState.backedUp = {
+        listAddress: LIST,
+        payload: {
+          apps: [app],
+          catalogs: [catalog],
+          manifest: { entries: [] },
+          records: [PHOTO],
+          savedAt: 1_758_000_000_000,
+          wallet: WALLET,
+        },
+      };
+      await findBackedUpList();
+
+      expect(restoreSnapshot().list).toMatchObject({
+        apps: [app],
+        catalogs: [catalog],
+      });
+
+      mockOpenPayload.mockResolvedValueOnce({
+        ...payloadOf(WALLET),
+        apps: [],
+        catalogs: [catalog],
+      });
+
+      const opened = await openPrivateSnapshot("9".repeat(64), SEALED_LIST);
+
+      expect(opened.status === "found" && opened.list).toStrictEqual({
+        autonomiFiles: [KEY],
+        catalogs: [catalog],
+        listAddress: "9".repeat(64),
         records: [PHOTO],
         savedAt: 1_758_000_000_000,
         wallet: WALLET,

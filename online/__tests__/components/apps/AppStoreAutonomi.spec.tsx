@@ -5,15 +5,24 @@ import { ThemeProvider } from "styled-components";
 import AppStore from "components/apps/AppStore";
 import { CATALOG_CONNECT_TIMEOUT_MS } from "components/apps/AppStore/catalogSource";
 import {
+  FROM_SNAPSHOT_NOTE,
   NOT_LISTED_NOTE,
   OLDER_VERSION_NOTE,
   OWNER_RELEASE_NOTE,
   parseCatalog,
 } from "components/apps/AppStore/functions";
+import { type AppStoreRequest } from "components/apps/AppStore/types";
 import type * as FileSystemContext from "contexts/fileSystem";
 import type * as ProcessContext from "contexts/process";
 import type * as IconModule from "styles/common/Icon";
 import defaultTheme from "styles/defaultTheme";
+import type * as AppRestore from "utils/apps/appRestore";
+import {
+  appRestoreOutcomes,
+  askReinstall,
+  resetAppRestore,
+} from "utils/apps/appRestore";
+import { type SavedApp } from "utils/apps/appSnapshot";
 import type * as AutonomiSource from "utils/apps/autonomiSource";
 import { type Grants, validateManifest } from "utils/apps/manifest";
 import type * as OfficialKeys from "utils/apps/officialKeys";
@@ -51,6 +60,11 @@ const mockDownloads: PendingDownload[] = [];
 const mockOpen = jest.fn();
 const mockProcesses: Record<string, unknown> = {};
 const mockCloseWithTransition = jest.fn();
+const mockProcess: { appStore?: AppStoreRequest } = {};
+const mockPutBack = jest.fn(
+  (_app: SavedApp, _fs: unknown, _options?: { grants?: boolean }) =>
+    Promise.resolve("Its settings and data are back.")
+);
 
 const manifestFromBytes = (
   bytes: Uint8Array
@@ -179,7 +193,7 @@ jest.mock<Partial<typeof ProcessContext>>("contexts/process", () => ({
   getProcesses: () =>
     mockProcesses as unknown as ReturnType<typeof ProcessContext.getProcesses>,
   useProcess: () =>
-    ({}) as unknown as ReturnType<typeof ProcessContext.useProcess>,
+    mockProcess as unknown as ReturnType<typeof ProcessContext.useProcess>,
   useProcessesActions: () =>
     ({
       closeWithTransition: mockCloseWithTransition,
@@ -191,6 +205,10 @@ jest.mock<Partial<typeof FileSystemContext>>("contexts/fileSystem", () => ({
     mockFs as unknown as ReturnType<
       typeof FileSystemContext.useFileSystemActions
     >,
+}));
+jest.mock<Partial<typeof AppRestore>>("utils/apps/appRestore", () => ({
+  ...jest.requireActual<typeof AppRestore>("utils/apps/appRestore"),
+  putBackApp: (app, fs, options) => mockPutBack(app, fs, options),
 }));
 jest.mock<Partial<typeof IconModule>>("styles/common/Icon", () => ({
   __esModule: true,
@@ -490,6 +508,28 @@ const openedBundledCopy = (): void => {
   shipCatalog();
 };
 
+const savedStarChart = async (
+  changes: Partial<SavedApp> = {}
+): Promise<SavedApp> => ({
+  address: ADDRESS,
+  files: [],
+  grants: { "internet.hosts": false, storage: true },
+  id: "star-chart",
+  name: "Star Chart",
+  packHash: await sha256Hex(bytesOf(MANIFEST)),
+  publisher: "Sky Maps",
+  publisherKey: PUBLISHER_KEY,
+  source: "autonomi",
+  storage: { zoom: "2" },
+  version: "1.0.0",
+  ...changes,
+});
+const reinstall = async (saved: SavedApp): Promise<void> => {
+  askReinstall(saved);
+  mockProcess.appStore = { reinstall: saved.id };
+  await render();
+};
+
 describe("app store and the Autonomi network", () => {
   beforeAll(() => {
     (
@@ -505,6 +545,8 @@ describe("app store and the Autonomi network", () => {
     mockDownloads.length = 0;
     jest.clearAllMocks();
     catalog = [];
+    delete mockProcess.appStore;
+    resetAppRestore();
   });
 
   afterEach(() => {
@@ -764,6 +806,93 @@ describe("app store and the Autonomi network", () => {
       expect(notice()).toBe(
         "Star Chart could not be changed to the older version 1.0.0: the pack is empty×"
       );
+    });
+  });
+
+  describe("reinstalling an app of the OS snapshot (Restore files)", () => {
+    it("downloads its pack from its address and shows its install screen, its switches as saved; Accept installs it and puts its settings and data back, its entry in Other Apps", async () => {
+      const saved = await savedStarChart();
+
+      await reinstall(saved);
+
+      expect(mockDownloads[0].address).toBe(ADDRESS);
+
+      await finishDownload(bytesOf(MANIFEST));
+
+      expect(text()).toContain(FROM_SNAPSHOT_NOTE);
+
+      await click(button("Accept"));
+
+      expect(installOptions()).toMatchObject({
+        expectedPublisherKey: PUBLISHER_KEY,
+        grants: { "internet.hosts": false, storage: true },
+        source: "autonomi",
+        sourceRef: ADDRESS,
+      });
+      expect([
+        mockPutBack.mock.calls[0]?.[0],
+        appRestoreOutcomes().get("star-chart"),
+      ]).toStrictEqual([
+        saved,
+        {
+          state: "back",
+          text: "Reinstalled. Its settings and data are back.",
+        },
+      ]);
+      expect([
+        notice()?.includes(
+          "Star Chart is back from your OS snapshot. Its settings and data are back."
+        ),
+        mockFiles
+          .get(join(START_MENU_PATH, "Other Apps", "Star Chart.url"))
+          ?.includes("BaseURL=app-star-chart"),
+      ]).toStrictEqual([true, true]);
+    });
+
+    it("refuses a pack at its address that is not the one the snapshot saved: nothing shown to Accept", async () => {
+      await reinstall(await savedStarChart({ packHash: "f".repeat(64) }));
+      await finishDownload(bytesOf(MANIFEST));
+
+      expect(notice()).toContain(
+        "Star Chart could not be reinstalled: the pack at its address is not the one the snapshot saved"
+      );
+      expect(appRestoreOutcomes().get("star-chart")).toStrictEqual({
+        state: "failed",
+        text: "Not reinstalled: the pack at its address is not the one the snapshot saved.",
+      });
+      expect(text()).not.toContain(FROM_SNAPSHOT_NOTE);
+      expect(mockPackStore.installPackFromBytes).not.toHaveBeenCalled();
+    });
+
+    it("tells Restore files of a Deny, nothing installed or put back", async () => {
+      await reinstall(await savedStarChart());
+      await finishDownload(bytesOf(MANIFEST));
+      await click(button("Deny"));
+
+      expect(appRestoreOutcomes().get("star-chart")).toStrictEqual({
+        state: "denied",
+      });
+      expect([
+        mockPackStore.installPackFromBytes.mock.calls.length,
+        mockPutBack.mock.calls.length,
+      ]).toStrictEqual([0, 0]);
+    });
+
+    it("leaves the settings and data of an app installed meanwhile as they are", async () => {
+      const saved = await savedStarChart();
+
+      await reinstall(saved);
+      await finishDownload(bytesOf(MANIFEST));
+      installStarChart("1.0.0");
+      await click(button("Accept"));
+
+      expect(mockPutBack).not.toHaveBeenCalled();
+      expect(appRestoreOutcomes().get("star-chart")).toMatchObject({
+        state: "back",
+        text: expect.stringContaining(
+          "It was installed here already"
+        ) as string,
+      });
     });
   });
 

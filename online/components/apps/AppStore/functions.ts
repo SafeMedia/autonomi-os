@@ -554,6 +554,8 @@ export const describePermission = (
 export const OFFICIAL_LABEL = "Official";
 export const NOT_LISTED_NOTE =
   "Not in your app list: check the publisher key before installing";
+export const FROM_SNAPSHOT_NOTE =
+  "From your OS snapshot: the pack it had, signed with the same key. Its switches are as you had them, and Accept puts its settings and data back.";
 export const OWNER_RELEASE_NOTE =
   "From its publisher: it replaces the installed copy, which is signed with another key. The app keeps its settings and files.";
 export const OLDER_VERSION_NOTE =

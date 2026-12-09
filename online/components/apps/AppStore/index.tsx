@@ -144,6 +144,7 @@ const AppStore: FC<ComponentProcessProps> = ({ id }) => {
     pendingApp,
     pendingListed,
     refresh,
+    reinstallFromSnapshot,
     removeCatalog,
     reviewImported,
     selected,
@@ -259,6 +260,18 @@ const AppStore: FC<ComponentProcessProps> = ({ id }) => {
     offerRequestedCatalog(catalogRequest);
   }, [catalogRequest, kind, locked]);
 
+  const [reinstallRequest, setReinstallRequest] = useState<{ id: string }>();
+  const reinstallRequested = useEffectEvent((appId: string): void => {
+    reinstallFromSnapshot(appId);
+  });
+
+  useEffect(() => {
+    if (!reinstallRequest || locked) return;
+
+    setReinstallRequest(undefined);
+    reinstallRequested(reinstallRequest.id);
+  }, [locked, reinstallRequest]);
+
   const rootRef = useRef<HTMLDivElement>(null);
   const offerRef = useRef<HTMLElement>(null);
   const shownOffer = offeredCatalog ?? offerFailure;
@@ -322,6 +335,11 @@ const AppStore: FC<ComponentProcessProps> = ({ id }) => {
     if (appStore?.catalogAddress) {
       setConfirmation(undefined);
       setCatalogRequest({ address: appStore.catalogAddress });
+      return;
+    }
+    if (appStore?.reinstall) {
+      setConfirmation(undefined);
+      setReinstallRequest({ id: appStore.reinstall });
       return;
     }
     if (appStore?.section === "models") {

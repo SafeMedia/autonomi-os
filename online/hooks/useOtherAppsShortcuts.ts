@@ -1,11 +1,11 @@
 import { useEffect, useRef } from "react";
 import useShortcuts, {
-  isThirdPartyApp,
   OTHER_APPS_FOLDER,
 } from "components/apps/AppStore/useShortcuts";
 import { useFs } from "contexts/fileSystem";
 import { listInstalledApps } from "utils/apps/packStore";
 import { processIdFor, whenAppsRegistered } from "utils/apps/registryState";
+import { isThirdPartyApp } from "utils/apps/thirdPartyApps";
 
 
 export const OTHER_APPS_MOVED_KEY = "autonomi-os-other-apps-moved";

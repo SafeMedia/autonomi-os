@@ -69,6 +69,15 @@ import {
   MAX_APP_CATALOG_BYTES,
   parseAppCatalog,
 } from "utils/apps/appCatalog";
+import {
+  fullSentence,
+  INSTALLED_MEANWHILE_TEXT,
+  noteAppRestore,
+  putBackApp,
+  reinstallProblem,
+  reinstallRequestOf,
+} from "utils/apps/appRestore";
+import { type SavedApp } from "utils/apps/appSnapshot";
 import { getAppStorageSize } from "utils/apps/appStorage";
 import {
   type AutonomiDownloadOptions,
@@ -162,6 +171,7 @@ export type PendingPack = InspectedPack & {
   bytes: Uint8Array;
   fileName?: string;
   imported?: { catalog: string; catalogTitle: string };
+  restore?: SavedApp;
 };
 
 export type NetworkCatalog = {
@@ -223,6 +233,7 @@ export type AppStoreActions = {
   offerCatalogAt: (address: string) => Promise<void>;
   openApp: (app: StoreApp) => void;
   refresh: () => Promise<void>;
+  reinstallFromSnapshot: (id: string) => Promise<void>;
   removeCatalog: (key: string) => void;
   reviewImported: (app: StoreApp) => Promise<void>;
   setView: (view: StoreView) => void;
@@ -704,6 +715,45 @@ const useAppStore = (): AppStoreActions & AppStoreState => {
         });
       }),
     [finishInstall, run, storeCatalogPack]
+  );
+  const reinstallFromSnapshot = useCallback(
+    (id: string): Promise<void> => {
+      const saved = reinstallRequestOf(id);
+      const name = displayText(saved?.name) || "The app";
+
+      return run(`${name} could not be reinstalled`, async () => {
+        try {
+          if (!saved?.address) {
+            throw new Error(
+              "the OS snapshot gives no address to install it from"
+            );
+          }
+
+          const bytes = await fetchFromAutonomi(saved.address, saved.name);
+          const inspected = await inspectPack(bytes);
+          const problem = reinstallProblem(saved, inspected);
+
+          if (problem) throw new Error(problem);
+          if (mountedRef.current) {
+            setPending({
+              ...inspected,
+              address: saved.address,
+              bytes,
+              restore: saved,
+            });
+            setView({ kind: "address" });
+          }
+        } catch (error) {
+          noteAppRestore(id, {
+            state: "failed",
+            text: fullSentence(failureNotice("Not reinstalled", error)),
+          });
+
+          throw error;
+        }
+      });
+    },
+    [fetchFromAutonomi, run]
   );
   const installFromAddress = useCallback(
     (text: string): Promise<void> =>
@@ -1336,25 +1386,86 @@ const useAppStore = (): AppStoreActions & AppStoreState => {
         async () => {
           if (!pending) throw new Error("nothing to install");
 
-          const installedApp = await storePending(pending, grants);
+          const { restore } = pending;
+          const installedBefore =
+            restore !== undefined &&
+            (await listInstalledApps()
+              .then((found) =>
+                found.some(({ identity }) => identity === restore.id)
+              )
+              .catch(() => true));
+          let installedApp: InstalledApp;
+
+          try {
+            installedApp = await storePending(pending, grants);
+          } catch (error) {
+            if (restore) {
+              noteAppRestore(restore.id, {
+                state: "failed",
+                text: fullSentence(failureNotice("Not reinstalled", error)),
+              });
+            }
+
+            throw error;
+          }
 
           if (mountedRef.current) setPending(undefined);
 
-          return finishInstall({
+          const installedText = await finishInstall({
             change:
               before && installChange(before.version, installedApp.version),
             icon: DEFAULT_APP_ICON,
             installedApp,
             name: pending.manifest.name,
           });
+
+          if (!restore) return installedText;
+
+          const back = installedBefore
+            ? INSTALLED_MEANWHILE_TEXT
+            : await putBackApp(restore, {
+                exists,
+                mkdirRecursive,
+                readFile,
+                updateFolder,
+                writeFile,
+              }).catch((error: unknown) =>
+                fullSentence(
+                  failureNotice(
+                    "Its settings and data could not be put back",
+                    error
+                  )
+                )
+              );
+
+          noteAppRestore(restore.id, {
+            state: "back",
+            text: `Reinstalled. ${back}`,
+          });
+
+          return `${displayText(pending.manifest.name) || "The app"} is back from your OS snapshot. ${back}`;
         }
       );
     },
-    [finishInstall, installed, pending, run, storePending]
+    [
+      exists,
+      finishInstall,
+      installed,
+      mkdirRecursive,
+      pending,
+      readFile,
+      run,
+      storePending,
+      updateFolder,
+      writeFile,
+    ]
   );
   const denyPending = useCallback((): void => {
     const id = pending?.manifest.id;
 
+    if (pending?.restore) {
+      noteAppRestore(pending.restore.id, { state: "denied" });
+    }
     setPending(undefined);
     setView(
       id &&
@@ -1846,6 +1957,7 @@ const useAppStore = (): AppStoreActions & AppStoreState => {
     pendingApp,
     pendingListed,
     refresh,
+    reinstallFromSnapshot,
     removeCatalog,
     reviewImported,
     selected,

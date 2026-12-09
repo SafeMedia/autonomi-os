@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useFileSystemActions, useFs, useRootFs } from "contexts/fileSystem";
+import { setAppDataStorage } from "utils/apps/appSnapshot";
 import { loadSyncRecords, setSyncStorage } from "utils/apps/fileSync";
 import { setFollowedStorage } from "utils/apps/followedCatalogs";
 import { setPendingStorage } from "utils/apps/pendingSync";
@@ -72,6 +73,7 @@ const useUploadsHistory = (): void => {
     });
     setPendingStorage({ readFile: storage.readFile, rootFs });
     setAntFilesStorage({ readFile: storage.readFile, rootFs });
+    setAppDataStorage({ readFile: storage.readFile, rootFs });
     loadUploadsHistory();
     loadSyncRecords();
     restoreLeftUploads();

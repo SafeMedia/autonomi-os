@@ -1,4 +1,6 @@
 import { encodeDataMap, encodeManifest } from "utils/apps/antManifest";
+import type * as AppSnapshot from "utils/apps/appSnapshot";
+import { type SavedApp, type SavedCatalog } from "utils/apps/appSnapshot";
 import type * as AutonomiSource from "utils/apps/autonomiSource";
 import {
   answerListBackup,
@@ -131,8 +133,12 @@ const KEYS = {
 
 const mockState = {
   antFiles: [] as KeptAntFile[],
+  apps: [] as SavedApp[] | undefined,
   backedUp: undefined as SyncRecord[] | undefined,
   backedUpAnts: undefined as KeptAntFile[] | undefined,
+  backedUpApps: undefined as SavedApp[] | undefined,
+  backedUpCatalogs: undefined as SavedCatalog[] | undefined,
+  catalogs: [] as SavedCatalog[],
   kept: [] as { lists: SyncRecord[]; state: KeptPointerState }[],
   pointerTarget: undefined as string | undefined,
   pointerUnseen: false,
@@ -188,7 +194,11 @@ const mockDownload = jest.fn(
 );
 const mockOpen = jest.fn((_bytes: Uint8Array, _key: CryptoKey) =>
   Promise.resolve({
+    ...(mockState.backedUpApps && { apps: mockState.backedUpApps }),
     ...(mockState.backedUpAnts && { autonomiFiles: mockState.backedUpAnts }),
+    ...(mockState.backedUpCatalogs && {
+      catalogs: mockState.backedUpCatalogs,
+    }),
     manifest: { entries: [] },
     records: mockState.backedUp ?? [],
     savedAt: 1,
@@ -196,7 +206,11 @@ const mockOpen = jest.fn((_bytes: Uint8Array, _key: CryptoKey) =>
   })
 );
 const mockBuild = jest.fn(
-  (records: Iterable<SyncRecord>, _antFiles?: readonly KeptAntFile[]) =>
+  (
+    records: Iterable<SyncRecord>,
+    _antFiles?: readonly KeptAntFile[],
+    _saved?: ListBackup.ListApps
+  ) =>
     Promise.resolve(
       Uint8Array.from(
         Buffer.from(
@@ -285,9 +299,17 @@ jest.mock<Partial<typeof AutonomiSource>>("utils/apps/autonomiSource", () => ({
 }));
 jest.mock<Partial<typeof ListBackup>>("utils/apps/listBackup", () => ({
   ...jest.requireActual<typeof ListBackup>("utils/apps/listBackup"),
-  buildListPayload: (records, _keys, _savedAt, antFiles) =>
-    mockBuild(records, antFiles),
+  buildListPayload: (records, _keys, _savedAt, antFiles, saved) =>
+    mockBuild(records, antFiles, saved),
   openListPayload: (bytes, key) => mockOpen(bytes, key),
+}));
+jest.mock<Partial<typeof AppSnapshot>>("utils/apps/appSnapshot", () => ({
+  ...jest.requireActual<typeof AppSnapshot>("utils/apps/appSnapshot"),
+  savedAppsHere: () =>
+    mockState.apps
+      ? Promise.resolve(mockState.apps)
+      : Promise.reject(new Error("no database")),
+  savedCatalogsHere: () => mockState.catalogs,
 }));
 jest.mock<Partial<typeof PrivateAntFiles>>(
   "utils/apps/privateAntFiles",
@@ -309,6 +331,9 @@ const built = (): SyncRecord[] => [...(mockBuild.mock.calls.at(-1)?.[0] ?? [])];
 
 const builtAnts = (): readonly KeptAntFile[] =>
   mockBuild.mock.calls.at(-1)?.[1] ?? [];
+
+const builtApps = (): ListBackup.ListApps =>
+  mockBuild.mock.calls.at(-1)?.[2] ?? {};
 
 const builtPaths = (): string[] =>
   built()
@@ -353,8 +378,12 @@ describe("the file list's backup", () => {
     mockRecords.clear();
     mockCalls.length = 0;
     mockState.antFiles = [];
+    mockState.apps = [];
     mockState.backedUp = undefined;
     mockState.backedUpAnts = undefined;
+    mockState.backedUpApps = undefined;
+    mockState.backedUpCatalogs = undefined;
+    mockState.catalogs = [];
     mockState.kept = [];
     mockReads.antFilesAt = undefined;
     mockReads.recordsAt = undefined;
@@ -550,6 +579,108 @@ describe("the file list's backup", () => {
 
       expect(end.status).toBe("published");
       expect(builtPaths()).toStrictEqual(["/a.txt"]);
+    });
+  });
+
+  describe("the third-party apps and the App Store's catalogs", () => {
+    const savedApp = (id: string, zoom = "1"): SavedApp => ({
+      address: hex64(0xa0),
+      files: [
+        {
+          bytes: Uint8Array.from(Buffer.from(`${id} notes`)),
+          mtimeMs: 1,
+          path: "notes.txt",
+        },
+      ],
+      grants: { storage: true },
+      id,
+      name: `App ${id}`,
+      packHash: hex64(0xa1),
+      publisher: "Sky Maps",
+      source: "autonomi",
+      storage: { zoom },
+      version: "1.0.0",
+    });
+    const GAMES: SavedCatalog = { address: hex64(0xc0), title: "Games" };
+
+    it("go into the list with the files, this browser's apps first and the list's others kept, its hash another for other apps", async () => {
+      mockState.backedUp = [record("/a.txt", 1)];
+      mockState.backedUpApps = [
+        savedApp("star-chart", "1"),
+        savedApp("sky-maps"),
+      ];
+      mockState.apps = [savedApp("star-chart", "2")];
+      mockState.catalogs = [GAMES];
+
+      const end = await backUpList(pay);
+
+      expect(end).toStrictEqual({
+        status: "published",
+        text: backedUpText(1, 2),
+      });
+      expect(
+        builtApps().apps?.map(({ id, storage }) => [id, storage?.zoom])
+      ).toStrictEqual([
+        ["sky-maps", "1"],
+        ["star-chart", "2"],
+      ]);
+      expect(builtApps().catalogs).toStrictEqual([GAMES]);
+      const firstHash = hashGiven(0);
+
+      mockState.apps = [savedApp("star-chart", "5")];
+      resetListBackup();
+      await backUpList(pay);
+
+      expect(hashGiven(1)).toStrictEqual(expect.any(String));
+      expect(hashGiven(1)).not.toBe(firstHash);
+    });
+
+    it("the same here as in the list, with the same records: nothing is paid", async () => {
+      mockState.backedUp = [record("/a.txt", 1)];
+      mockState.backedUpApps = [savedApp("star-chart")];
+      mockState.backedUpCatalogs = [GAMES];
+      mockState.apps = [savedApp("star-chart")];
+      mockState.catalogs = [GAMES];
+
+      const end = await backUpList(pay);
+
+      expect(end).toStrictEqual({ status: "unchanged", text: UP_TO_DATE_TEXT });
+      expect(mockPublish).not.toHaveBeenCalled();
+    });
+
+    it("changed here (an app's own data): another list, paid for", async () => {
+      mockState.backedUp = [record("/a.txt", 1)];
+      mockState.backedUpApps = [savedApp("star-chart", "1")];
+      mockState.apps = [savedApp("star-chart", "3")];
+
+      const end = await backUpList(pay);
+
+      expect(end.status).toBe("published");
+      expect(builtApps().apps?.[0].storage).toStrictEqual({ zoom: "3" });
+    });
+
+    it("are saved when no file is: a snapshot of an app alone", async () => {
+      mockRecords.clear();
+      mockState.apps = [savedApp("star-chart")];
+
+      const end = await backUpList(pay);
+
+      expect(end).toStrictEqual({
+        status: "published",
+        text: "The OS snapshot is saved: 1 app.",
+      });
+      expect(built()).toStrictEqual([]);
+    });
+
+    it("that cannot be read here leave the list's as they were", async () => {
+      mockState.backedUp = [record("/a.txt", 1)];
+      mockState.backedUpApps = [savedApp("star-chart")];
+      mockState.apps = undefined;
+
+      const end = await backUpList(pay);
+
+      expect(end).toStrictEqual({ status: "unchanged", text: UP_TO_DATE_TEXT });
+      expect(mockPublish).not.toHaveBeenCalled();
     });
   });
 

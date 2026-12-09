@@ -3,6 +3,7 @@ import {
   changeVersionText,
   describePublisher,
   displayText,
+  FROM_SNAPSHOT_NOTE,
   importedInstallNote,
   initialGrants,
   installChange,
@@ -20,6 +21,8 @@ import PermissionList from "components/apps/AppStore/PermissionList";
 import PublisherLine from "components/apps/AppStore/PublisherLine";
 import StyledButton from "components/system/Dialogs/StyledButton";
 import Icon from "styles/common/Icon";
+import { restoredGrants } from "utils/apps/appRestore";
+import { type SavedApp } from "utils/apps/appSnapshot";
 import { type AppManifest, type Grants } from "utils/apps/manifest";
 import { getFormattedSize } from "utils/functions";
 
@@ -29,6 +32,7 @@ export type DownloadedPack = {
   imported?: { catalogTitle: string };
   manifest: AppManifest;
   publisherKey: string;
+  restore?: Pick<SavedApp, "grants">;
 };
 
 type InstallScreenProps = {
@@ -65,9 +69,13 @@ const InstallScreen: FC<InstallScreenProps> = ({
         : [],
     [installed, isUpdate, manifest]
   );
-  const [grants, setGrants] = useState<Grants>(() =>
-    manifest ? initialGrants(manifest, isUpdate ? installed : undefined) : {}
-  );
+  const [grants, setGrants] = useState<Grants>(() => {
+    if (!manifest) return {};
+
+    return pack?.restore
+      ? restoredGrants(manifest, pack.restore.grants)
+      : initialGrants(manifest, isUpdate ? installed : undefined);
+  });
   const signer = useMemo(() => {
     if (pack) {
       return describePublisher(pack.manifest.publisher, pack.publisherKey);
@@ -111,6 +119,10 @@ const InstallScreen: FC<InstallScreenProps> = ({
           {pack?.imported ? (
             <p className="warning" role="note">
               {importedInstallNote(pack.imported.catalogTitle)}
+            </p>
+          ) : pack?.restore ? (
+            <p className="from-snapshot" role="note">
+              {FROM_SNAPSHOT_NOTE}
             </p>
           ) : (
             pack && !listed && <p className="unlisted">{NOT_LISTED_NOTE}</p>

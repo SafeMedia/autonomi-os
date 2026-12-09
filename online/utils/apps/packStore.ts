@@ -76,7 +76,7 @@ export const NOT_INSTALLED_ERROR_NAME = "NotInstalledError";
 export const ALREADY_INSTALLED_ERROR_NAME = "AlreadyInstalledError";
 export const PACK_DEFAULT_MIME_TYPE = "application/octet-stream";
 
-const PACK_SOURCES = ["autonomi", "bundled", "file", "url"] as const;
+export const PACK_SOURCES = ["autonomi", "bundled", "file", "url"] as const;
 const PACK_HASH_PATTERN = /^[0-9a-f]{64}$/;
 const MAX_IDENTITY_LENGTH = 256;
 const MAX_SOURCE_REF_LENGTH = 2048;

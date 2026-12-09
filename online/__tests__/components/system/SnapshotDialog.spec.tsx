@@ -5,6 +5,7 @@ import { getNotices } from "components/system/Notices/functions";
 import {
   ADD_LABEL,
   BACK_LABEL,
+  CHOOSE_TEXT,
   DELETE_LABEL,
   DOWNLOAD_LABEL,
   NOT_CLEARED_NOTICE_ID,
@@ -194,6 +195,26 @@ describe("the OS snapshot dialog", () => {
     expect(mockOpenRestore).toHaveBeenCalledTimes(1);
     expect(mockPlan).not.toHaveBeenCalled();
     expect(mockClear).not.toHaveBeenCalled();
+  });
+
+  it("says how many files and apps the snapshot lists, and that Restore files offers its apps again", async () => {
+    mockFind.mockResolvedValue({
+      list: {
+        ...LIST,
+        apps: [{ id: "example.hello" }],
+      } as unknown as RestoreListModule.RestoreList,
+      status: "found",
+    });
+    await open();
+    await press(DOWNLOAD_LABEL);
+
+    expect(document.body.textContent).toContain(CHOOSE_TEXT(0, 1));
+    expect(CHOOSE_TEXT(0, 1)).toBe(
+      "The snapshot lists 0 files and 1 app. Replace this OS clears your files first, so the OS holds the snapshot alone; Add to this OS restores it among the files you have. Either way, Restore files then offers its app to install again, with its settings."
+    );
+    expect(CHOOSE_TEXT(2)).toBe(
+      "The snapshot lists 2 files. Replace this OS clears your files first, so the OS holds the snapshot alone; Add to this OS restores it among the files you have."
+    );
   });
 
   it("loads another snapshot by address, and replaces an OS with nothing of the user's without a question", async () => {

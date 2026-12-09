@@ -13,6 +13,7 @@ import {
   MAX_MANIFEST_BYTES,
   singleSourceOf,
 } from "utils/apps/antManifest";
+import { type SavedApp, type SavedCatalog } from "utils/apps/appSnapshot";
 import {
   type AutonomiFileRef,
   type AutonomiProgress,
@@ -55,7 +56,9 @@ import { isWalletRejection } from "utils/walletPayment";
 
 
 export type RestoreList = {
+  apps?: readonly SavedApp[];
   autonomiFiles?: readonly KeptAntFile[];
+  catalogs?: readonly SavedCatalog[];
   listAddress: string;
   records: readonly SyncRecord[];
   savedAt: number;
@@ -191,6 +194,19 @@ const walletKeys = async (
   }
 };
 
+const listAppsOf = ({
+  apps,
+  autonomiFiles,
+  catalogs,
+}: Pick<ListPayload, "apps" | "autonomiFiles" | "catalogs">): Pick<
+  RestoreList,
+  "apps" | "autonomiFiles" | "catalogs"
+> => ({
+  ...(apps?.length ? { apps } : {}),
+  ...(autonomiFiles?.length ? { autonomiFiles } : {}),
+  ...(catalogs?.length ? { catalogs } : {}),
+});
+
 const find = async (signal?: AbortSignal): Promise<RestoreFindEnd> => {
   const say = (text: string): void => publish({ text });
   const end = (status: "failed" | "none", text: string): RestoreFindEnd => {
@@ -226,9 +242,7 @@ const find = async (signal?: AbortSignal): Promise<RestoreFindEnd> => {
   }
 
   const list: RestoreList = {
-    ...(read.payload.autonomiFiles?.length
-      ? { autonomiFiles: read.payload.autonomiFiles }
-      : {}),
+    ...listAppsOf(read.payload),
     listAddress: read.listAddress,
     records: read.payload.records,
     savedAt: read.payload.savedAt,
@@ -279,9 +293,7 @@ export const openPrivateSnapshot = async (
 
   return {
     list: {
-      ...(payload.autonomiFiles?.length
-        ? { autonomiFiles: payload.autonomiFiles }
-        : {}),
+      ...listAppsOf(payload),
       listAddress: address,
       records: payload.records,
       savedAt: payload.savedAt,
