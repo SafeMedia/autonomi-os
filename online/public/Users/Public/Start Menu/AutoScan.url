@@ -1,0 +1,4 @@
+[InternetShortcut]
+BaseURL=AutoScan
+Comment=Whether a file is on the Autonomi network, found by its bytes: nothing uploaded or paid
+IconFile=/System/Icons/autoscan.webp

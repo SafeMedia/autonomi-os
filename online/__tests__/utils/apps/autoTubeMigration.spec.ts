@@ -788,6 +788,7 @@ describe("the OS's services for carrying it over", () => {
       boxedWineFolder: "",
       connections: "all",
       emulatorFolder: "",
+      newUploads: "private",
       pdfFolder: "",
       publicFileNewVersions: "",
       v86Folder: "",

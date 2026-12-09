@@ -41,6 +41,7 @@ const ALL_OFF = {
   boxedWineFolder: "",
   connections: "all",
   emulatorFolder: "",
+  newUploads: "private",
   pdfFolder: "",
   publicFileNewVersions: "",
   v86Folder: "",
@@ -144,6 +145,42 @@ describe("the OS's settings", () => {
     expect(storedSettings()).toMatchObject({
       publicFileNewVersions: "private",
     });
+  });
+
+  it("take how new uploads go up as private or public, and as private when the session holds nothing or anything else", () => {
+    const ways = ["public", "private"].map((newUploads) => {
+      loadSettings({ newUploads });
+
+      return getSettings().newUploads;
+    });
+    const others = ["", "PUBLIC", "secret", 1, true].map(
+      (newUploads: unknown) => {
+        loadSettings({ newUploads });
+
+        return getSettings().newUploads;
+      }
+    );
+
+    loadSettings({});
+
+    const missing = getSettings().newUploads;
+
+    setSetting("newUploads", "later" as "public");
+
+    expect(ways).toStrictEqual(["public", "private"]);
+    expect(others).toStrictEqual([
+      "private",
+      "private",
+      "private",
+      "private",
+      "private",
+    ]);
+    expect(missing).toBe("private");
+    expect(getSettings().newUploads).toBe("private");
+
+    setSetting("newUploads", "public");
+
+    expect(storedSettings()).toMatchObject({ newUploads: "public" });
   });
 
   it("take the model Ant answers with as the id the session holds, and anything else as none chosen", () => {

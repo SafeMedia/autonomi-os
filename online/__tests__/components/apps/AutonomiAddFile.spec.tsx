@@ -39,7 +39,11 @@ import {
   PRIVATE_ANT_TEXT,
   PRIVATE_BEFORE_TEXT,
   PRIVATE_UPLOADED_TEXT,
+  PUBLIC_BEFORE_TEXT,
+  publicBeforeFilesText,
   SAVE_ALL_ANT_TEXT,
+  SHARE_HINT_FILES_TEXT,
+  SHARE_HINT_TEXT,
   STORED_NOTE,
   TOO_LARGE_TEXT,
   TOO_SMALL_TEXT,
@@ -52,6 +56,7 @@ import {
   KEY_IN_BROWSER_TEXT,
   KEY_IN_SNAPSHOT_TEXT,
   KEY_ON_COMPUTER_TEXT,
+  KEYS_IN_BROWSER_TEXT,
 } from "components/apps/AutonomiAddFile/SnapshotNote";
 import type * as BackUpAfterUploadsModule from "components/apps/FilesToUpdate/backUpAfterUploads";
 import { endText } from "components/apps/FilesToUpdate/batch";
@@ -122,6 +127,7 @@ import {
   uploadsSnapshot,
 } from "utils/apps/uploads";
 import { DESKTOP_PATH } from "utils/constants";
+import { loadSettings } from "utils/settings";
 import type * as Wallet from "utils/wallet";
 import { AUTH_CHANGE_EVENT } from "utils/wallet";
 
@@ -814,7 +820,11 @@ const settle = async (): Promise<void> => {
 };
 
 const render = async (
-  process: { autonomiFolder?: string; url?: string } = {}
+  process: {
+    autonomiFolder?: string;
+    autonomiVisibility?: "private" | "public";
+    url?: string;
+  } = {}
 ): Promise<void> => {
   mockProcess = process;
   container = document.createElement("div");
@@ -1237,6 +1247,7 @@ describe("the Add files to Autonomi window", () => {
     mockSessions = 0;
     mockJournalEntries.clear();
     setJournalStore(mockJournalStore);
+    loadSettings({ newUploads: "public" });
     resetListBackup();
     localStorage.removeItem(LIST_BACKUPS_KEY);
     Object.defineProperty(navigator, "clipboard", {
@@ -1298,6 +1309,7 @@ describe("the Add files to Autonomi window", () => {
     resetUploads();
     resetSyncRecords();
     sessionStorage.clear();
+    loadSettings({});
     jest.clearAllMocks();
   });
 
@@ -1861,7 +1873,7 @@ describe("the Add files to Autonomi window", () => {
   });
 
   describe("the details", () => {
-    it("are the file's name, its type from the browser, its size, and Public or Private, with what the choice means", async () => {
+    it("are the file's name, its type from the browser, its size, and Private or Public, with what the choice means", async () => {
       await render();
       await chooseOnComputer(photo());
 
@@ -1869,11 +1881,11 @@ describe("the Add files to Autonomi window", () => {
       expect(field("Type").value).toBe("image/jpeg");
       expect(detail("Size")).toBe("11 bytes (11 bytes)");
       expect(detail("Visibility")).toBe(
-        `PublicPrivate${VISIBILITY_NOTES.public}`
+        `PrivatePublic${VISIBILITY_NOTES.public}`
       );
     });
 
-    it("offer Public, chosen, and Private, saying under them what the choice made means", async () => {
+    it("offer Private and Public, Public chosen as new uploads go up public, saying under them what the choice made means, and how to share a private one", async () => {
       await render();
       await chooseOnComputer(photo());
 
@@ -1885,7 +1897,7 @@ describe("the Add files to Autonomi window", () => {
       expect(field("Private").checked).toBe(true);
       expect(field("Public").checked).toBe(false);
       expect(detail("Visibility")).toBe(
-        `PublicPrivate${VISIBILITY_NOTES.private}`
+        `PrivatePublic${VISIBILITY_NOTES.private}${SHARE_HINT_TEXT}`
       );
     });
 
@@ -2028,6 +2040,130 @@ describe("the Add files to Autonomi window", () => {
 
       expect(button("Upload to Autonomi").disabled).toBe(true);
       expect(text(".upload > .note")).toBe(NO_NAME_TEXT);
+    });
+  });
+
+  describe("who may read it, until the user chooses", () => {
+    it("starts a new file on Private, as new uploads go up at first, saying Public is the one to share by a link", async () => {
+      loadSettings({});
+      await render();
+      await chooseOnComputer(photo());
+
+      expect([field("Private").checked, field("Public").checked]).toStrictEqual(
+        [true, false]
+      );
+      expect(detail("Visibility")).toBe(
+        `PrivatePublic${VISIBILITY_NOTES.private}${SHARE_HINT_TEXT}`
+      );
+      expect(SHARE_HINT_TEXT).toBe("To share it by a link, choose Public.");
+    });
+
+    it("starts a new file on Public when new uploads go up public", async () => {
+      await render();
+      await chooseOnComputer(photo());
+
+      expect(field("Public").checked).toBe(true);
+      expect(detail("Visibility")).toBe(
+        `PrivatePublic${VISIBILITY_NOTES.public}`
+      );
+    });
+
+    it("starts a file of the OS uploaded public before on Public, though new uploads go up private; Private then says the version uploaded then stays public", async () => {
+      loadSettings({});
+      await recordOtherUpload();
+      mockPutFile(OS_FILE, OS_BYTES);
+      await render({ url: OS_FILE });
+
+      const started = field("Public").checked;
+
+      await click(field("Private"));
+
+      expect(started).toBe(true);
+      expect(detail("Visibility")).toBe(
+        `PrivatePublic${VISIBILITY_NOTES.private}${PUBLIC_BEFORE_TEXT}`
+      );
+    });
+
+    it("starts a file of the OS uploaded public before on Private when new versions of public files go up private", async () => {
+      loadSettings({ publicFileNewVersions: "private" });
+      await recordOtherUpload();
+      mockPutFile(OS_FILE, OS_BYTES);
+      await render({ url: OS_FILE });
+
+      expect(field("Private").checked).toBe(true);
+      expect(container.textContent).toContain(PUBLIC_BEFORE_TEXT);
+    });
+
+    it("starts as its opener asks: Public for a file made to be shared, though new uploads go up private", async () => {
+      loadSettings({});
+      mockPutFile(OS_FILE, OS_BYTES);
+      await render({ autonomiVisibility: "public", url: OS_FILE });
+
+      expect(field("Public").checked).toBe(true);
+    });
+
+    it("keeps the choice made from one file to the next, and lets a file uploaded before start as it went", async () => {
+      loadSettings({});
+      await render();
+      await chooseOnComputer(photo());
+      await click(field("Public"));
+      await removeListed("photo.jpg");
+      await chooseOnComputer(second());
+
+      const kept = field("Public").checked;
+
+      await removeListed("second.txt");
+      await recordOtherUpload();
+      mockPutFile(OS_FILE, OS_BYTES);
+      await chooseInOs(OS_FILE);
+
+      expect([kept, field("Public").checked]).toStrictEqual([true, true]);
+    });
+
+    it("starts several files on Private, saying how to share them, and how many were uploaded public before", async () => {
+      loadSettings({});
+      await recordOtherUpload();
+      mockPutFile(OS_FILE, OS_BYTES);
+      await render({ url: OS_FILE });
+      await chooseOnComputer(photo());
+
+      expect(field("Private").checked).toBe(true);
+      expect(detail("Visibility")).toContain(publicBeforeFilesText(1));
+
+      await removeListed("report.pdf");
+      await chooseOnComputer(second());
+
+      expect(detail("Visibility")).toBe(
+        `PrivatePublic${VISIBILITY_NOTES.private}${SHARE_HINT_FILES_TEXT}`
+      );
+      expect(publicBeforeFilesText(2)).toBe(
+        "2 of them were uploaded as public files before: Private makes their new versions private, and the ones uploaded then stay public."
+      );
+    });
+
+    it("says, once several files went up private, that their keys are in this browser only until the OS snapshot is saved, with Save OS Snapshot", async () => {
+      loadSettings({});
+      await twoComputerFiles();
+      await click(button(UPLOAD_ALL_TEXT(2)));
+      await settleBatch();
+      await answerSnapshot("Pay");
+      await settleBatch();
+
+      expect(antPaths()).toHaveLength(2);
+      expect(statusLine()).toContain(KEYS_IN_BROWSER_TEXT);
+      expect(button(BACK_UP_NOW_LABEL).disabled).toBe(false);
+      expect(text(".keep-key")).toContain(KEYS_IN_BROWSER_TEXT);
+    });
+
+    it("says nothing of keys once several files went up public", async () => {
+      await twoComputerFiles();
+      await click(button(UPLOAD_ALL_TEXT(2)));
+      await settleBatch();
+      await answerSnapshot("Pay");
+      await settleBatch();
+
+      expect(statusLine()).not.toContain(KEYS_IN_BROWSER_TEXT);
+      expect(container.querySelector(".keep-key")).toBeNull();
     });
   });
 

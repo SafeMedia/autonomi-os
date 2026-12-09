@@ -272,7 +272,7 @@ const FilesToUpdate: FC<ComponentProcessProps> = ({ id }) => {
   const { snapshot, url } = useProcess(id);
   const { argument, url: setUrl } = useProcessesActions();
   const { readFile, stat } = useFileSystemActions();
-  const { publicFileNewVersions } = useSettings();
+  const { newUploads, publicFileNewVersions } = useSettings();
   const pending = usePendingFiles();
   const { partial, removed, scanned, scanning } = pending;
   const { current } = useSyncExternalStore(
@@ -323,7 +323,7 @@ const FilesToUpdate: FC<ComponentProcessProps> = ({ id }) => {
   const changedPrivate =
     changedPrivateChoice ?? publicFileNewVersions === "private";
   const [localPrivateChoice, setLocalPrivateChoice] = useState<boolean>();
-  const localPrivate = localPrivateChoice ?? true;
+  const localPrivate = localPrivateChoice ?? newUploads === "private";
   const [chosenVisibility, setChosenVisibility] = useState<
     ReadonlyMap<string, UploadVisibility>
   >(() => new Map());

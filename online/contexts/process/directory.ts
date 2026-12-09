@@ -78,6 +78,16 @@ const directory: Processes = {
     icon: "/System/Icons/executable.webp",
     title: "Upload to Autonomi",
   },
+  AutoScan: {
+    backgroundColor: "#FFF",
+    Component: dynamic(() => import("components/apps/AutoScan")),
+    defaultSize: {
+      height: 620,
+      width: 520,
+    },
+    icon: "/System/Icons/autoscan.webp",
+    title: "AutoScan",
+  },
   BoxedWine: {
     allowResizing: false,
     backgroundColor: "#000",

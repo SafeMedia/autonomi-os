@@ -104,7 +104,7 @@ Testing needs no upload. In Autonomi OS, online or the local version:
 
 1. Open the App Store. At the bottom of its list, under **Dev** ("An app from a pack file (.zip) on this computer, to try one you are making. It must be signed; its install screen shows the key."), press **Choose a pack file…** and choose the zip.
 2. The install screen shows the app's name, "*publisher* · key *fingerprint*", "Not in your app list: check the publisher key before installing", the version and size, "From a file on this computer · *file name*", and "This app asks for", with each permission, its switch and "The app says: *reason*".
-3. **Accept** installs it ("*Name* is installed. It has an entry in the Start Menu."), and **Open** opens it.
+3. **Accept** installs it ("*Name* is installed. It has an entry in the Start Menu, in Other Apps."), and **Open** opens it.
 
 Then, as you work:
 

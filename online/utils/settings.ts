@@ -29,6 +29,13 @@ export type PublicFileNewVersions = "" | "private" | "public";
 export const PUBLIC_FILE_NEW_VERSIONS: readonly PublicFileNewVersions[] =
   Object.freeze(["", "public", "private"]);
 
+export type NewUploads = "private" | "public";
+
+export const NEW_UPLOADS: readonly NewUploads[] = Object.freeze([
+  "private",
+  "public",
+]);
+
 export type Settings = {
   antBuiltIn: boolean;
   antChip: boolean;
@@ -47,6 +54,7 @@ export type Settings = {
   boxedWineFolder: string;
   connections: ConnectionsLevel;
   emulatorFolder: string;
+  newUploads: NewUploads;
   pdfFolder: string;
   publicFileNewVersions: PublicFileNewVersions;
   v86Folder: string;
@@ -74,6 +82,7 @@ export const DEFAULT_SETTINGS: Readonly<Settings> = Object.freeze({
   boxedWineFolder: "",
   connections: "all",
   emulatorFolder: "",
+  newUploads: "private",
   pdfFolder: "",
   publicFileNewVersions: "",
   v86Folder: "",
@@ -89,6 +98,7 @@ const isValid = (key: SettingKey, value: unknown): boolean => {
   if (key === "publicFileNewVersions") {
     return PUBLIC_FILE_NEW_VERSIONS.includes(value as PublicFileNewVersions);
   }
+  if (key === "newUploads") return NEW_UPLOADS.includes(value as NewUploads);
   if (key === "antFolders") {
     return (
       Array.isArray(value) &&

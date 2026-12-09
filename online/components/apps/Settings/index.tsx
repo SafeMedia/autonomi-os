@@ -111,6 +111,8 @@ import {
   type AntPlace,
   type ConnectionsLevel,
   getSettings,
+  NEW_UPLOADS,
+  type NewUploads,
   type PublicFileNewVersions,
   setSetting,
   useSettings,
@@ -133,6 +135,13 @@ const SETTINGS_PLACE = "the Settings window";
 export const ASK_LABEL = "Ask to upload after each change";
 export const ASK_HELP =
   "Off: files you change are listed in Files to update, where you can upload several at once. Each upload is a separate payment, so uploading several together costs less.";
+export const NEW_UPLOADS_LABEL = "New uploads go up";
+export const NEW_UPLOADS_HELP =
+  "A file you upload for the first time goes up as chosen here; Add files to Autonomi and Files to update still let you choose for each upload. Only a public file can be shared by a link: what apps upload, catalogs, websites and share links always go up public.";
+export const NEW_UPLOAD_NAMES: Readonly<Record<NewUploads, string>> = {
+  private: "Private",
+  public: "Public",
+};
 export const VERSIONS_LABEL = "New versions of public files go up";
 export const VERSIONS_HELP =
   "A public file you change (one you uploaded public, or downloaded from Autonomi) goes up again as chosen here. The box in Files to update still decides per upload.";
@@ -599,7 +608,7 @@ const OsSnapshot: FC = () => {
       );
       await fs.updateFolder(SNAPSHOT_FOLDER, SNAPSHOT_FILE_NAME);
       setText("");
-      open("AutonomiAddFile", { url: path });
+      open("AutonomiAddFile", { autonomiVisibility: "public", url: path });
     } catch {
       setText("The snapshot's file could not be written.");
     }
@@ -638,9 +647,11 @@ const AutonomiSection: FC = () => {
   const {
     askToUploadAfterChange,
     backUpListAfterUpload,
+    newUploads,
     publicFileNewVersions,
   } = useSettings();
   const loaded = useSettingsLoaded();
+  const newUploadsId = useId();
   const versionsId = useId();
   const user = useCurrentUser();
   const { loaded: recordsRead, records } = useSyncExternalStore(
@@ -697,7 +708,34 @@ const AutonomiSection: FC = () => {
           setSetting("askToUploadAsked", true);
         }}
       />
-      <div aria-labelledby={versionsId} className="versions" role="radiogroup">
+      <div
+        aria-labelledby={newUploadsId}
+        className="radio-group new-uploads"
+        role="radiogroup"
+      >
+        <span className="label" id={newUploadsId}>
+          {NEW_UPLOADS_LABEL}
+        </span>
+        {NEW_UPLOADS.map((choice) => (
+          <label key={choice} className="level">
+            <input
+              checked={newUploads === choice}
+              disabled={!loaded}
+              name={`${newUploadsId}new-upload`}
+              onChange={() => setSetting("newUploads", choice)}
+              type="radio"
+              value={choice}
+            />
+            <span>{NEW_UPLOAD_NAMES[choice]}</span>
+          </label>
+        ))}
+        <p className="help">{NEW_UPLOADS_HELP}</p>
+      </div>
+      <div
+        aria-labelledby={versionsId}
+        className="radio-group versions"
+        role="radiogroup"
+      >
         <span className="label" id={versionsId}>
           {VERSIONS_LABEL}
         </span>

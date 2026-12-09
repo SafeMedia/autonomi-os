@@ -139,6 +139,23 @@ describe("clearing the user's files for a snapshot", () => {
     ]);
   });
 
+  it("leaves the Start Menu's Other Apps alone: third-party apps stay installed, and so do their entries", async () => {
+    const entry = "/Users/Public/Start Menu/Other Apps/Star Chart.url";
+
+    mockFiles.set(entry, { mtimeMs: 60, size: 40 });
+    USER_FILES.add(entry);
+
+    try {
+      const plan = await planClear(fs, {} as never, RECORDS);
+
+      expect(plan.files).toHaveLength(USER_FILES.size - 1);
+      expect(plan.files).not.toContain(entry);
+    } finally {
+      mockFiles.delete(entry);
+      USER_FILES.delete(entry);
+    }
+  });
+
   it("deletes the planned files, forgets their records (a private file's by its DataMap), and tells their folders", async () => {
     const plan = await planClear(fs, {} as never, RECORDS);
     const { deleted, failed } = await clearFiles(fs, plan, RECORDS);

@@ -1,0 +1,17 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- AutoScan: the Autonomi mark, a network cell with three linked nodes, and a magnifying glass in a green circle over its corner -->
+<path d="M14 2L24.39 8V20L14 26L3.61 20V8L14 2Z" fill="url(#cell)" stroke="url(#cell)" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M14 7.8L9.3 17.2M14 7.8L18.7 17.2M9.3 17.2H18.7" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-opacity=".9"/>
+<circle cx="14" cy="7.8" r="2.3" fill="#FFFFFF"/>
+<circle cx="9.3" cy="17.2" r="2.3" fill="#FFFFFF"/>
+<circle cx="18.7" cy="17.2" r="2.3" fill="#FFFFFF"/>
+<circle cx="24" cy="24" r="7" fill="#0F9D6B" stroke="#FFFFFF" stroke-width="1.6"/>
+<circle cx="23.1" cy="23.1" r="2.9" stroke="#FFFFFF" stroke-width="1.9"/>
+<path d="M25.3 25.3L27.6 27.6" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+<defs>
+<linearGradient id="cell" x1="5" y1="2" x2="22" y2="26" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2FB7C9"/>
+<stop offset="1" stop-color="#1B3F9A"/>
+</linearGradient>
+</defs>
+</svg>

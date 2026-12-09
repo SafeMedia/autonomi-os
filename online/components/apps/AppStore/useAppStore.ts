@@ -46,7 +46,9 @@ import {
   type UpdateOutcome,
   type UpdateStep,
 } from "components/apps/AppStore/updateAll";
-import useShortcuts from "components/apps/AppStore/useShortcuts";
+import useShortcuts, {
+  shortcutFolderOf,
+} from "components/apps/AppStore/useShortcuts";
 import {
   copyCatalogLink,
   LINK_COPIED_TEXT,
@@ -136,12 +138,17 @@ import {
 } from "utils/apps/storageLimit";
 import { MAX_PACK_BYTES, sha256Hex } from "utils/apps/zip";
 import { withBasePath } from "utils/basePath";
-import { PROCESS_DELIMITER } from "utils/constants";
+import { PROCESS_DELIMITER, START_MENU_PATH } from "utils/constants";
 
 export type StoreView =
   | { id: string; kind: "details" }
   | { id: string; kind: "install" }
-  | { id: string; kind: "installed"; noShortcut?: boolean }
+  | {
+      id: string;
+      kind: "installed";
+      noShortcut?: boolean;
+      shortcutFolder?: string;
+    }
   | { kind: "address" }
   | { kind: "list" };
 
@@ -594,18 +601,22 @@ const useAppStore = (): AppStoreActions & AppStoreState => {
     []
   );
   const settleInstall = useCallback(
-    async (icon: string, installedApp: InstalledApp): Promise<boolean> => {
+    async (
+      icon: string,
+      installedApp: InstalledApp
+    ): Promise<string | undefined> => {
       await refreshInstalled();
 
-      const shortcut = await writeShortcut({
+      const folder = shortcutFolderOf(installedApp);
+
+      return writeShortcut({
+        ...(folder && { folder }),
         icon,
         id: installedApp.identity,
         name: installedApp.manifest.name,
         pid: processIdFor(installedApp.identity),
         publisher: installedApp.manifest.publisher,
       });
-
-      return shortcut !== undefined;
     },
     [refreshInstalled, writeShortcut]
   );
@@ -618,16 +629,30 @@ const useAppStore = (): AppStoreActions & AppStoreState => {
     }: FinishedInstall): Promise<string | undefined> => {
       const { identity: id } = installedApp;
       const shortcut = await settleInstall(icon, installedApp);
+      const folder = shortcut && dirname(shortcut);
 
       if (mountedRef.current) {
         setView(
           change
             ? { id, kind: "details" }
-            : { id, kind: "installed", noShortcut: !shortcut }
+            : {
+                id,
+                kind: "installed",
+                noShortcut: !shortcut,
+                ...(folder &&
+                  folder !== START_MENU_PATH && {
+                    shortcutFolder: basename(folder),
+                  }),
+              }
         );
       }
 
-      return installedNotice(name, installedApp.version, change, shortcut);
+      return installedNotice(
+        name,
+        installedApp.version,
+        change,
+        shortcut !== undefined
+      );
     },
     [settleInstall]
   );

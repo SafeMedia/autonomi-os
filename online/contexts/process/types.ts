@@ -20,6 +20,7 @@ import { type LaunchLink } from "utils/apps/protocol";
 
 type AutonomiAddFileProcessArguments = {
   autonomiFolder?: string;
+  autonomiVisibility?: "private" | "public";
 };
 
 type AppStoreProcessArguments = {

@@ -882,12 +882,20 @@ describe("autonomi files in the file system", () => {
     it("has in its context menu what its badge says: Upload File, then Upload again once changed", async () => {
       await drawEntry(NOTES);
 
-      expect(autonomiItems()).toStrictEqual(["Upload File"]);
+      expect(autonomiItems()).toStrictEqual([
+        "Upload File",
+        undefined,
+        "Scan with AutoScan",
+      ]);
 
       await act(() => recordUploaded(recordOf({ size: 99 })));
       await settle();
 
-      expect(autonomiItems()).toStrictEqual(["Upload again"]);
+      expect(autonomiItems()).toStrictEqual([
+        "Upload again",
+        undefined,
+        "Scan with AutoScan",
+      ]);
 
       await act(() => recordUploaded(recordOf()));
       await settle();
@@ -896,6 +904,8 @@ describe("autonomi files in the file system", () => {
         "Copy address",
         "Save Autonomi file",
         "Up to date",
+        undefined,
+        "Scan with AutoScan",
       ]);
     });
 
@@ -907,6 +917,8 @@ describe("autonomi files in the file system", () => {
         "Private file",
         "Save Autonomi file",
         "Up to date",
+        undefined,
+        "Scan with AutoScan",
       ]);
       expect(pictureOf(SYNC_PENDING_ICON)).toBeUndefined();
       expect(pictureOf(SYNC_CHANGED_ICON)).toBeUndefined();

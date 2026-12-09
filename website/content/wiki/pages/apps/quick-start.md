@@ -80,7 +80,7 @@ The tool checks the manifest and the files as the OS will, signs every file with
 1. Open the **App Store**: from the Start Menu, or open [safemedia.com/autonomi-os/?app=AppStore](/autonomi-os/?app=AppStore).
 2. At the bottom of its list, under **Dev**, press **Choose a pack file…** and choose the zip.
 3. The install screen shows the app's name, "Your name · key" and your key's fingerprint, the note "Not in your app list: check the publisher key before installing", the version and size, and under "This app asks for" the storage permission with its reason.
-4. Press **Accept**, then **Open**. The app also has an entry in the Start Menu now.
+4. Press **Accept**, then **Open**. The app also has an entry in the Start Menu now, in its Other Apps folder.
 
 ## 6. Change it and try again
 

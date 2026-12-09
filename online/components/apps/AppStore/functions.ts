@@ -599,6 +599,14 @@ export const installedNotice = (
   return `${name} was ${change === "update" ? `updated to ${displayText(version)}` : changeDoneText(change, version)}.`;
 };
 
+export const startMenuEntryText = (folder?: string): string => {
+  const folderName = displayText(folder, 80);
+
+  return folderName
+    ? `It has an entry in the Start Menu, in ${folderName}.`
+    : "It has an entry in the Start Menu.";
+};
+
 export type PublisherDescription = {
   fingerprint?: string;
   key?: string;

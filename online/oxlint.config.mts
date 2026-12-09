@@ -26,6 +26,7 @@ const HAND_MEMOIZED = [
   "components/apps/AppStore/**",
   "components/apps/AutonomiAddFile/**",
   "components/apps/AutonomiBrowser/**",
+  "components/apps/AutoScan/**",
   "components/apps/Browser/ConnectionsOffBar.tsx",
   "components/apps/Browser/NewTabBar.tsx",
   "components/apps/FilesToUpdate/**",

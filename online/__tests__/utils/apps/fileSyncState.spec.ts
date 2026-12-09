@@ -313,6 +313,10 @@ describe("the sync state of a file", () => {
   describe("is none for what is not the user's file", () => {
     it.each([
       ["a shortcut", `${DESKTOP}/Notes.url`],
+      [
+        "an app's entry in the Start Menu's Other Apps",
+        "/Users/Public/Start Menu/Other Apps/Star Chart.url",
+      ],
       ["an Autonomi file", `${DESKTOP}/photo.jpg.ant`],
       ["the OS's session", "/session.json"],
       ["folder settings", `${DESKTOP}/desktop.ini`],

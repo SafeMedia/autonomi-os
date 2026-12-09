@@ -5,13 +5,29 @@ import {
   shortcutBaseUrl,
   shortcutContents,
 } from "components/apps/AppStore/functions";
+import { getCachedShortcut } from "components/system/Files/FileEntry/functions";
 import { useFileSystemActions } from "contexts/fileSystem";
-import { isShippedPid } from "utils/apps/registryState";
+import { isOfficialKey, OFFICIAL_PACK_KEYS } from "utils/apps/officialKeys";
+import { type InstalledApp } from "utils/apps/packStore";
+import { isShippedAppId, isShippedPid } from "utils/apps/registryState";
 import { SHORTCUT_EXTENSION, START_MENU_PATH } from "utils/constants";
 
 
 const MAX_FOLDER_DEPTH = 2;
 const MAX_FOLDER_ENTRIES = 512;
+
+export const OTHER_APPS_FOLDER = "Other Apps";
+const OTHER_APPS_PATH = join(START_MENU_PATH, OTHER_APPS_FOLDER);
+
+export const isThirdPartyApp = ({
+  identity,
+  publisherKey,
+}: Pick<InstalledApp, "identity" | "publisherKey">): boolean =>
+  !isShippedAppId(identity) && !isOfficialKey(publisherKey, OFFICIAL_PACK_KEYS);
+
+export const shortcutFolderOf = (
+  app: Pick<InstalledApp, "identity" | "publisherKey">
+): string | undefined => (isThirdPartyApp(app) ? OTHER_APPS_FOLDER : undefined);
 
 export type ShortcutRequest = {
   folder?: string;
@@ -22,16 +38,57 @@ export type ShortcutRequest = {
   publisher: string;
 };
 
+export type ShortcutMove = Pick<ShortcutRequest, "id" | "name" | "pid"> & {
+  folder: string;
+};
+
 type Shortcuts = {
+  moveShortcut: (move: ShortcutMove) => Promise<string | undefined>;
   removeShortcuts: (pid: string) => Promise<void>;
   writeShortcut: (request: ShortcutRequest) => Promise<string | undefined>;
 };
 
+let lastChange: Promise<unknown> = Promise.resolve();
+
+const oneAtATime = <T>(change: () => Promise<T>): Promise<T> => {
+  const run = lastChange.then(change, change);
+
+  lastChange = run.catch(() => {
+    // empty
+  });
+
+  return run;
+};
+
+const folderPath = (folder?: string): string => {
+  const folderName = folder ? basename(folder) : "";
+
+  return folderName && folderName !== "." && folderName !== ".."
+    ? join(START_MENU_PATH, folderName)
+    : START_MENU_PATH;
+};
+
+const shippedBaseUrl = (path: string): string | undefined => {
+  const { pid, url } = getCachedShortcut(path);
+
+  return pid || url ? pid : undefined;
+};
+
+const isAtTop = (path: string): boolean => dirname(path) === START_MENU_PATH;
+
 const useShortcuts = (): Shortcuts => {
-  const { deletePath, exists, readdir, readFile, updateFolder, writeFile } =
-    useFileSystemActions();
+  const {
+    deletePath,
+    exists,
+    mkdirRecursive,
+    readdir,
+    readFile,
+    rmdir,
+    updateFolder,
+    writeFile,
+  } = useFileSystemActions();
   const findShortcuts = useCallback(
-    async (pid: string): Promise<string[]> => {
+    async (pid: string, unread = false): Promise<string[]> => {
       const search = async (
         directory: string,
         depth: number
@@ -53,9 +110,11 @@ const useShortcuts = (): Shortcuts => {
             }
 
             try {
-              return shortcutBaseUrl((await readFile(path)).toString()) === pid
-                ? [path]
-                : [];
+              const baseUrl =
+                (unread ? shippedBaseUrl(path) : undefined) ??
+                shortcutBaseUrl((await readFile(path)).toString());
+
+              return baseUrl === pid ? [path] : [];
             } catch {
               return [];
             }
@@ -71,67 +130,167 @@ const useShortcuts = (): Shortcuts => {
     },
     [readFile, readdir]
   );
-  const removeShortcuts = useCallback(
-    async (pid: string): Promise<void> => {
-      if (isShippedPid(pid)) return;
-
-      const paths = await findShortcuts(pid);
-
-      await Promise.all(
-        paths.map(async (path) => {
-          if (await deletePath(path)) {
-            await updateFolder(dirname(path), undefined, basename(path));
-          }
-        })
-      );
+  const deleteShortcut = useCallback(
+    async (path: string): Promise<void> => {
+      if (await deletePath(path)) {
+        await updateFolder(dirname(path), undefined, basename(path));
+      }
     },
-    [deletePath, findShortcuts, updateFolder]
+    [deletePath, updateFolder]
   );
-  const writeShortcut = useCallback(
-    async ({
-      folder,
-      icon,
-      id,
-      name,
-      pid,
-      publisher,
-    }: ShortcutRequest): Promise<string | undefined> => {
-      const contents = shortcutContents({
-        comment: publisher ? `by ${publisher}` : undefined,
-        icon,
-        pid,
-      });
-      const [ownShortcut] = await findShortcuts(pid);
+  const removeOtherAppsIfEmpty = useCallback(async (): Promise<void> => {
+    let left: string[];
 
-      if (ownShortcut) return ownShortcut;
+    try {
+      left = await readdir(OTHER_APPS_PATH);
+    } catch {
+      return;
+    }
 
-      const baseName = shortcutBaseName(name, id);
-      const folderName = folder ? basename(folder) : "";
-      const directory =
-        folderName && folderName !== "." && folderName !== ".."
-          ? join(START_MENU_PATH, folderName)
-          : START_MENU_PATH;
-      const tryWrite = async (
-        fileName: string
-      ): Promise<string | undefined> => {
-        const path = join(directory, fileName);
+    if (
+      left.length === 0 &&
+      (await rmdir(OTHER_APPS_PATH).catch(() => false))
+    ) {
+      await updateFolder(START_MENU_PATH, undefined, OTHER_APPS_FOLDER);
+    }
+  }, [readdir, rmdir, updateFolder]);
+  const writeIn = useCallback(
+    async (
+      directory: string,
+      [fileName, otherName]: [string, string],
+      contents: Buffer | string
+    ): Promise<string | undefined> => {
+      const making =
+        directory === OTHER_APPS_PATH && !(await exists(directory));
+      const tryWrite = async (name: string): Promise<string | undefined> => {
+        const path = join(directory, name);
 
         if (await exists(path)) return undefined;
-        if (!(await writeFile(path, contents, true))) return undefined;
-        await updateFolder(directory, fileName);
 
-        return path;
+        return (await writeFile(path, contents, true).catch(() => false))
+          ? path
+          : undefined;
       };
 
-      return (
-        (await tryWrite(`${baseName}${SHORTCUT_EXTENSION}`)) ??
-        (await tryWrite(`${baseName} (${id})${SHORTCUT_EXTENSION}`))
-      );
+      if (making) await mkdirRecursive(directory);
+
+      const written = (await tryWrite(fileName)) ?? (await tryWrite(otherName));
+
+      if (!written) {
+        if (making) await removeOtherAppsIfEmpty();
+
+        return undefined;
+      }
+      if (making) await updateFolder(START_MENU_PATH, basename(directory));
+      await updateFolder(directory, basename(written));
+
+      return written;
     },
-    [exists, findShortcuts, updateFolder, writeFile]
+    [exists, mkdirRecursive, removeOtherAppsIfEmpty, updateFolder, writeFile]
+  );
+  const moveInto = useCallback(
+    async (
+      found: string[],
+      directory: string,
+      { id, name, pid }: Pick<ShortcutRequest, "id" | "name" | "pid">
+    ): Promise<string | undefined> => {
+      const atTop = found.filter(
+        (path) => isAtTop(path) && shippedBaseUrl(path) !== pid
+      );
+      const there = found.find((path) => dirname(path) === directory);
+
+      if (there) {
+        await Promise.all(atTop.map(deleteShortcut));
+
+        return there;
+      }
+      if (atTop.length === 0 || !found.every(isAtTop)) return undefined;
+
+      const [shortcut] = atTop;
+      let contents: Buffer;
+
+      try {
+        contents = await readFile(shortcut);
+      } catch {
+        return undefined;
+      }
+
+      const moved = await writeIn(
+        directory,
+        [
+          basename(shortcut),
+          `${shortcutBaseName(name, id)} (${id})${SHORTCUT_EXTENSION}`,
+        ],
+        contents
+      );
+
+      if (!moved) return undefined;
+
+      await Promise.all(atTop.map(deleteShortcut));
+
+      return moved;
+    },
+    [deleteShortcut, readFile, writeIn]
+  );
+  const moveShortcut = useCallback(
+    ({ folder, ...app }: ShortcutMove): Promise<string | undefined> =>
+      oneAtATime(async () => {
+        const directory = folderPath(folder);
+
+        return directory === START_MENU_PATH
+          ? undefined
+          : moveInto(await findShortcuts(app.pid, true), directory, app);
+      }),
+    [findShortcuts, moveInto]
+  );
+  const removeShortcuts = useCallback(
+    (pid: string): Promise<void> =>
+      oneAtATime(async () => {
+        if (isShippedPid(pid)) return;
+
+        const paths = await findShortcuts(pid);
+
+        await Promise.all(paths.map(deleteShortcut));
+        if (paths.some((path) => dirname(path) === OTHER_APPS_PATH)) {
+          await removeOtherAppsIfEmpty();
+        }
+      }),
+    [deleteShortcut, findShortcuts, removeOtherAppsIfEmpty]
+  );
+  const writeShortcut = useCallback(
+    (request: ShortcutRequest): Promise<string | undefined> =>
+      oneAtATime(async () => {
+        const { folder, icon, id, name, pid, publisher } = request;
+        const contents = shortcutContents({
+          comment: publisher ? `by ${publisher}` : undefined,
+          icon,
+          pid,
+        });
+        const directory = folderPath(folder);
+        const found = await findShortcuts(pid);
+        const [ownShortcut] = found;
+        const moved =
+          directory === START_MENU_PATH
+            ? undefined
+            : await moveInto(found, directory, request);
+
+        if (moved ?? ownShortcut) return moved ?? ownShortcut;
+
+        const baseName = shortcutBaseName(name, id);
+
+        return writeIn(
+          directory,
+          [
+            `${baseName}${SHORTCUT_EXTENSION}`,
+            `${baseName} (${id})${SHORTCUT_EXTENSION}`,
+          ],
+          contents
+        );
+      }),
+    [findShortcuts, moveInto, writeIn]
   );
 
-  return { removeShortcuts, writeShortcut };
+  return { moveShortcut, removeShortcuts, writeShortcut };
 };
 
 export default useShortcuts;

@@ -302,6 +302,7 @@ jest.mock<Partial<typeof ProcessContext>>("contexts/process", () => ({
 const mockFs = {
   deletePath: () => Promise.resolve(true),
   exists: (path: string) => Promise.resolve(mockFiles.has(path)),
+  mkdirRecursive: () => Promise.resolve(),
   readdir: () => Promise.resolve([]),
   readFile: jest.fn(
     (path: string): Promise<Buffer> =>
@@ -317,6 +318,7 @@ const mockFs = {
         else finish();
       })
   ),
+  rmdir: () => Promise.resolve(true),
   stat: (path: string) => {
     const contents = mockFiles.get(path);
 

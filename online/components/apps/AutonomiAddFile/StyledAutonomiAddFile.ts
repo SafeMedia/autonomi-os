@@ -12,6 +12,8 @@ const CARD_BORDER = "#e4e7eb";
 const FIELD_BORDER = "#cfd4da";
 const FIELD_DISABLED = "#f1f3f5";
 const MUTED = "#6b7280";
+const KEEP_KEY_BACKGROUND = "#fff8e6";
+const KEEP_KEY_BORDER = "#f0d58c";
 const SUBTLE = "#8a93a0";
 const SPACING = "12px";
 const INNER_SPACING = "8px";
@@ -394,6 +396,27 @@ const StyledAutonomiAddFile = styled.div`
       font: inherit;
       padding: 0;
       text-decoration: underline;
+    }
+  }
+
+  .keep-key {
+    background-color: ${KEEP_KEY_BACKGROUND};
+    border: 1px solid ${KEEP_KEY_BORDER};
+    border-radius: ${FIELD_RADIUS};
+    display: flex;
+    flex-direction: column;
+    gap: ${INNER_SPACING};
+    padding: 10px 12px;
+
+    .row {
+      align-items: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: ${INNER_SPACING};
+
+      p {
+        flex: 1;
+      }
     }
   }
 

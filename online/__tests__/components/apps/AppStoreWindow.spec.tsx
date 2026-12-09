@@ -114,6 +114,9 @@ const mockPackStore = {
         installedAt: 1,
         manifest,
         packHash: await sha256Hex(bytes),
+        ...(options.expectedPublisherKey && {
+          publisherKey: options.expectedPublisherKey,
+        }),
         source: "bundled",
         updatedAt: 2,
         version: manifest.version,
@@ -195,6 +198,12 @@ const mockFs = {
     Promise.resolve(mockFiles.delete(path))
   ),
   exists: jest.fn((path: string) => Promise.resolve(mockFiles.has(path))),
+  mkdirRecursive: jest.fn((path: string) => {
+    mockFiles.set(path, "");
+    mockFolders.add(path);
+
+    return Promise.resolve();
+  }),
   readdir: jest.fn((directory: string) =>
     Promise.resolve(
       [...mockFiles.keys()]
@@ -209,6 +218,11 @@ const mockFs = {
       ? Promise.reject(new Error("ENOENT"))
       : Promise.resolve(Buffer.from(contents));
   }),
+  rmdir: jest.fn((path: string) =>
+    [...mockFiles.keys()].some((file) => dirname(file) === path)
+      ? Promise.reject(new Error("ENOTEMPTY"))
+      : Promise.resolve(mockFolders.delete(path) && mockFiles.delete(path))
+  ),
   stat: jest.fn((path: string) => {
     const contents = mockFiles.get(path);
 
@@ -332,6 +346,8 @@ const PAINT: FakeManifest = {
 };
 const SHORTCUT_PATH = join(START_MENU_PATH, "Space Cadet.url");
 const PAINT_SHORTCUT_PATH = join(START_MENU_PATH, "Paint.url");
+const OTHER_APPS = join(START_MENU_PATH, "Other Apps");
+const OTHER_SHORTCUT_PATH = join(OTHER_APPS, "Space Cadet.url");
 const INTERNET_LINE = "Internet: irc.libera.chat";
 
 const bytesOf = (manifest: object): Uint8Array =>
@@ -1036,12 +1052,18 @@ describe("app store window", () => {
       source: "bundled",
       sourceRef: "/packs/space-cadet.zip",
     });
-    expect(mockFiles.get(SHORTCUT_PATH)).toBe(
-      "[InternetShortcut]\nBaseURL=app-space-cadet\nComment=by Test Publisher\nIconFile=/System/Icons/pinball.webp\n"
-    );
-    expect(mockFs.updateFolder).toHaveBeenCalledWith(
-      START_MENU_PATH,
-      "Space Cadet.url"
+    expect([
+      mockFiles.get(OTHER_SHORTCUT_PATH),
+      mockFiles.has(SHORTCUT_PATH),
+    ]).toStrictEqual([
+      "[InternetShortcut]\nBaseURL=app-space-cadet\nComment=by Test Publisher\nIconFile=/System/Icons/pinball.webp\n",
+      false,
+    ]);
+    expect(mockFs.updateFolder.mock.calls).toStrictEqual(
+      expect.arrayContaining([
+        [START_MENU_PATH, "Other Apps"],
+        [OTHER_APPS, "Space Cadet.url"],
+      ])
     );
   });
 
@@ -1061,18 +1083,129 @@ describe("app store window", () => {
   it("does not claim a Start Menu entry it could not add", async () => {
     const taken = "[InternetShortcut]\nBaseURL=app-other\n";
 
-    mockFiles.set(SHORTCUT_PATH, taken);
-    mockFiles.set(
-      join(START_MENU_PATH, "Space Cadet (space-cadet).url"),
-      taken
-    );
+    startMenuFolder("Other Apps");
+    mockFiles.set(OTHER_SHORTCUT_PATH, taken);
+    mockFiles.set(join(OTHER_APPS, "Space Cadet (space-cadet).url"), taken);
     await render();
     await click(button("Install Space Cadet"));
     await click(button("Accept"));
 
     expect(text()).toContain("Space Cadet is installed");
     expect(text()).toContain("no Start Menu entry could be added");
-    expect(text()).not.toContain("It has an entry in the Start Menu.");
+    expect(text()).not.toContain("It has an entry in the Start Menu");
+    expect(mockFiles.has(SHORTCUT_PATH)).toBe(false);
+  });
+
+  describe("the Start Menu's Other Apps", () => {
+    it("says a third-party app's entry is in Other Apps", async () => {
+      await render();
+      await click(button("Install Space Cadet"));
+      await click(button("Accept"));
+
+      expect(text()).toContain(
+        "Space Cadet is installedIt has an entry in the Start Menu, in Other Apps."
+      );
+    });
+
+    it("puts an official pack's entry at the top of the menu, as the OS's own, with no Other Apps", async () => {
+      catalog = [await catalogEntry(PAINT, OFFICIAL_KEY)];
+      await render();
+      await click(button("Install Paint Clone"));
+      await click(button("Accept"));
+
+      expect(mockFiles.get(join(START_MENU_PATH, "Paint Clone.url"))).toContain(
+        "BaseURL=app-paint-clone"
+      );
+      expect(mockFiles.has(OTHER_APPS)).toBe(false);
+      expect(mockFs.mkdirRecursive).not.toHaveBeenCalled();
+      expect(text()).toContain(
+        "Paint Clone is installedIt has an entry in the Start Menu."
+      );
+    });
+
+    it("moves an entry written at the top of the menu before into Other Apps when the app is updated", async () => {
+      const before =
+        "[InternetShortcut]\r\nBaseURL=app-space-cadet\r\nComment=by Test Publisher\r\n";
+
+      installSpaceCadet(
+        { "internet.hosts": true, pointerLock: true, storage: true },
+        "0.9.0"
+      );
+      mockFiles.set(SHORTCUT_PATH, before);
+      await render();
+      await click(row("Space Cadet"));
+      await click(button("Update"));
+
+      expect(notice()).toContain("Space Cadet was updated to 1.0.0.");
+      expect(mockFiles.has(SHORTCUT_PATH)).toBe(false);
+      expect(mockFiles.get(OTHER_SHORTCUT_PATH)).toBe(before);
+      expect(mockFs.updateFolder).toHaveBeenCalledWith(
+        START_MENU_PATH,
+        undefined,
+        "Space Cadet.url"
+      );
+    });
+
+    it("keeps an entry the user put in another folder where it is when the app is updated", async () => {
+      const games = join(START_MENU_PATH, "Games");
+
+      installSpaceCadet(
+        { "internet.hosts": true, pointerLock: true, storage: true },
+        "0.9.0"
+      );
+      startMenuFolder("Games");
+      mockFiles.set(
+        join(games, "Space Cadet.url"),
+        "[InternetShortcut]\r\nBaseURL=app-space-cadet\r\n"
+      );
+      await render();
+      await click(row("Space Cadet"));
+      await click(button("Update"));
+
+      expect(notice()).toContain("Space Cadet was updated to 1.0.0.");
+      expect(mockFiles.has(join(games, "Space Cadet.url"))).toBe(true);
+      expect(mockFiles.has(OTHER_APPS)).toBe(false);
+    });
+
+    it("removes a third-party app's entry on uninstall, and Other Apps with the last one", async () => {
+      const paintShortcut = join(OTHER_APPS, "Paint Clone.url");
+
+      installSpaceCadet({ pointerLock: true });
+      mockInstalled.set("paint-clone", installedRecord(PAINT, { files: true }));
+      startMenuFolder("Other Apps");
+      mockFiles.set(
+        OTHER_SHORTCUT_PATH,
+        "[InternetShortcut]\r\nBaseURL=app-space-cadet\r\n"
+      );
+      mockFiles.set(
+        paintShortcut,
+        "[InternetShortcut]\r\nBaseURL=app-paint-clone\r\n"
+      );
+      await render();
+      await click(row("Space Cadet"));
+      await click(button("Uninstall"));
+      await click(confirmButton("Uninstall"));
+
+      expect([
+        mockFiles.has(OTHER_SHORTCUT_PATH),
+        mockFiles.has(OTHER_APPS),
+      ]).toStrictEqual([false, true]);
+
+      await click(row("Paint Clone"));
+      await click(button("Uninstall"));
+      await click(confirmButton("Uninstall"));
+
+      expect([
+        mockFiles.has(paintShortcut),
+        mockFiles.has(OTHER_APPS),
+      ]).toStrictEqual([false, false]);
+      expect(mockFs.updateFolder).toHaveBeenCalledWith(
+        START_MENU_PATH,
+        undefined,
+        "Other Apps"
+      );
+      expect(notice()).toContain("Paint Clone was uninstalled.");
+    });
   });
 
   it("refuses a pack whose bytes do not match the catalog's sha256", async () => {

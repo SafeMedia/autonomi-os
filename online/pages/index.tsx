@@ -18,6 +18,7 @@ import useIFrameFocuser from "hooks/useIFrameFocuser";
 import useInstalledApps from "hooks/useInstalledApps";
 import { useKeptListBackups } from "hooks/useListBackup";
 import useMessengerCleanup from "hooks/useMessengerCleanup";
+import useOtherAppsShortcuts from "hooks/useOtherAppsShortcuts";
 import useRestoredShortcuts from "hooks/useRestoredShortcuts";
 import useUploadsHistory from "hooks/useUploadsHistory";
 import useUrlLoader from "hooks/useUrlLoader";
@@ -41,6 +42,7 @@ const Index: FC = () => {
   useInstalledApps();
   useBackgroundInstalls();
   useRestoredShortcuts();
+  useOtherAppsShortcuts();
   useMessengerCleanup();
   useUploadsHistory();
   useFollowedCatalogs();

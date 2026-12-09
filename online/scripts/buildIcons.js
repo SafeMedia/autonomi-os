@@ -66,6 +66,7 @@ const ICONS = {
   autonomi_sync_changed: place(custom("autonomi_sync_changed"), SYNC_BADGE),
   autonomi_sync_pending: place(custom("autonomi_sync_pending"), SYNC_BADGE),
   automusic: place(custom("automusic"), FULL),
+  autoscan: place(custom("autoscan"), FULL),
   dbviewer: place(custom("dbviewer"), FULL),
   autotube: place(custom("autotube"), FULL),
   boxedwine: place(fluent("wine_glass"), FULL),

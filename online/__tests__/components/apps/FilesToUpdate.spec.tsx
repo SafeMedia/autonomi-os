@@ -2248,6 +2248,22 @@ describe("the Files to update window", () => {
       ]);
     });
 
+    it("starts the box of the files only in this OS as the setting says new uploads go up: unchecked when they go up public", async () => {
+      loadSettings({ newUploads: "public" });
+
+      try {
+        twoKinds();
+        await render({ snapshot: true });
+
+        expect(groupBoxes().map((box) => box.checked)).toStrictEqual([
+          false,
+          false,
+        ]);
+      } finally {
+        resetSettings();
+      }
+    });
+
     it("has its bottom button read Upload all and save the snapshot", async () => {
       twoKinds();
       await render({ snapshot: true });

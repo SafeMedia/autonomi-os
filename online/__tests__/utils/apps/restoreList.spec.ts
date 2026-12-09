@@ -775,6 +775,16 @@ describe("bringing the file list back", () => {
         "/Users/Public/Start Menu/Bank.url",
         NOT_YOUR_FOLDER_TEXT,
       ],
+      [
+        "an entry of the Start Menu's Other Apps",
+        "/Users/Public/Start Menu/Other Apps/Bank.url",
+        NOT_YOUR_FOLDER_TEXT,
+      ],
+      [
+        "a file in the Start Menu's Other Apps",
+        "/Users/Public/Start Menu/Other Apps/notes.txt",
+        NOT_YOUR_FOLDER_TEXT,
+      ],
       ["folder settings", `${DESKTOP}/desktop.ini`, NOT_YOUR_FOLDER_TEXT],
       ["an app's own data", "/AppData/notes/data.json", NOT_YOUR_FOLDER_TEXT],
       [

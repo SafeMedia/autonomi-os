@@ -555,10 +555,23 @@ const useFileContextMenu = (
           const antKnown = isAntFile(path)
             ? knownPrivateAntFile(path, stats)
             : undefined;
+          const scanItems: MenuItem[] =
+            stats.size < MIN_UPLOAD_BYTES
+              ? []
+              : [
+                  MENU_SEPERATOR,
+                  {
+                    action: () => open("AutoScan", { url: path }),
+                    icon: processDirectory.AutoScan.icon,
+                    label: "Scan with AutoScan",
+                  },
+                ];
           const autonomiMenu: MenuItem = {
             icon: AUTONOMI_ICON,
             label: "Autonomi",
-            menu: isAntFile(path) ? antItems(antKnown ?? false) : fileItems,
+            menu: isAntFile(path)
+              ? antItems(antKnown ?? false)
+              : [...fileItems, ...scanItems],
           };
           const autonomiItems: MenuItem[] =
             isSingleSelection &&

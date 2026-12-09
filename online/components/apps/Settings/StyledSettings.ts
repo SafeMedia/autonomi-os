@@ -165,7 +165,7 @@ const StyledSettings = styled.div`
 
   .connections,
   .places,
-  .versions {
+  .radio-group {
     border-bottom: 1px solid ${FAINT_RULE};
     display: flex;
     flex-direction: column;

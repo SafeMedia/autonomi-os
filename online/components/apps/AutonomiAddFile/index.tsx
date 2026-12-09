@@ -45,6 +45,8 @@ import {
   PRIVATE_ANT_TEXT,
   PRIVATE_BEFORE_TEXT,
   PRIVATE_UPLOADED_TEXT,
+  PUBLIC_BEFORE_TEXT,
+  publicBeforeFilesText,
   readOriginal,
   REMOVE_ALL_TEXT,
   REMOVE_TEXT,
@@ -52,6 +54,8 @@ import {
   SAVE_ALL_ANT_TITLE,
   saveAutonomiFile,
   scrollToShow,
+  SHARE_HINT_FILES_TEXT,
+  SHARE_HINT_TEXT,
   sizeProblem,
   STORED_NOTE,
   UNREADABLE_FILE_TEXT,
@@ -104,6 +108,7 @@ import {
 } from "utils/apps/uploadedFile";
 import { DESKTOP_PATH } from "utils/constants";
 import { getExtension, getFormattedSize } from "utils/functions";
+import { useSettings } from "utils/settings";
 
 
 type Source =
@@ -277,7 +282,13 @@ const UploadStatus: FC<{
               <p>{PRIVATE_ANT_TEXT}</p>
               {keptAt !== undefined && (
                 <SnapshotNote
-                  antPath={saving?.state === "saved" ? saving.path : undefined}
+                  antPaths={
+                    keeping?.state !== "kept" &&
+                    saving?.state === "saved" &&
+                    !antOnComputer
+                      ? [saving.path]
+                      : []
+                  }
                   keptAt={keptAt}
                   onComputer={antOnComputer}
                   recordKept={keeping?.state === "kept"}
@@ -349,7 +360,7 @@ const UploadStatus: FC<{
 };
 
 const AutonomiAddFile: FC<ComponentProcessProps> = ({ id }) => {
-  const { autonomiFolder, url } = useProcess(id);
+  const { autonomiFolder, autonomiVisibility, url } = useProcess(id);
   const { open } = useProcessesActions();
   const { exists, readFile, stat, updateFolder, writeFile } =
     useFileSystemActions();
@@ -364,30 +375,53 @@ const AutonomiAddFile: FC<ComponentProcessProps> = ({ id }) => {
   const [over, setOver] = useState(false);
   const [name, setName] = useState("");
   const [type, setType] = useState("");
-  const [visibility, setVisibility] = useState<UploadVisibility>("public");
-  const privateBefore = useMemo((): boolean => {
-    const record =
-      single?.kind === "os" ? syncRecordOf(single.path) : undefined;
-
-    return record !== undefined && isPrivateUpload(record);
-  }, [single]);
-  const privateBeforeCount = useMemo(
-    (): number =>
-      several
-        ? sources.filter((source) => {
-            const record =
-              source.kind === "os" ? syncRecordOf(source.path) : undefined;
-
-            return record !== undefined && isPrivateUpload(record);
-          }).length
-        : 0,
-    [several, sources]
+  const { newUploads, publicFileNewVersions } = useSettings();
+  const [pickedVisibility, setPickedVisibility] = useState<UploadVisibility>();
+  const singleRecord = useMemo(
+    () => (single?.kind === "os" ? syncRecordOf(single.path) : undefined),
+    [single]
   );
+  const privateBefore =
+    singleRecord !== undefined && isPrivateUpload(singleRecord);
+  const publicBefore = singleRecord !== undefined && !privateBefore;
+  const startingVisibility = useMemo((): UploadVisibility => {
+    if (autonomiVisibility) return autonomiVisibility;
+    if (privateBefore) return "private";
+    if (publicBefore) {
+      return publicFileNewVersions === "private" ? "private" : "public";
+    }
+
+    return newUploads;
+  }, [
+    autonomiVisibility,
+    newUploads,
+    privateBefore,
+    publicBefore,
+    publicFileNewVersions,
+  ]);
+  const visibility = pickedVisibility ?? startingVisibility;
+  const { privateBeforeCount, publicBeforeCount } = useMemo(() => {
+    const records = several
+      ? sources.flatMap((source) => {
+          const record =
+            source.kind === "os" ? syncRecordOf(source.path) : undefined;
+
+          return record ? [record] : [];
+        })
+      : [];
+    const privateCount = records.filter(isPrivateUpload).length;
+
+    return {
+      privateBeforeCount: privateCount,
+      publicBeforeCount: records.length - privateCount,
+    };
+  }, [several, sources]);
   const [reading, setReading] = useState(false);
   const [antJob, setAntJob] = useState<AntJob>();
   const [saving, setSaving] = useState<Saving>();
   const [keeping, setKeeping] = useState<Keeping>();
   const [keptAt, setKeptAt] = useState<number>();
+  const [batchKeptAt, setBatchKeptAt] = useState<number>();
   const [running, setRunning] = useState(false);
   const [rows, setRows] = useState<ReadonlyMap<string, BatchFileOutcome>>(
     new Map()
@@ -453,6 +487,32 @@ const AutonomiAddFile: FC<ComponentProcessProps> = ({ id }) => {
     () => sources.reduce((sum, source) => sum + source.size, 0),
     [sources]
   );
+  const batchKeys = useMemo(() => {
+    const antPaths: string[] = [];
+    let onComputer = 0;
+    let recordKept = false;
+
+    for (const [key, result] of results) {
+      if (isPrivateUpload(result.uploaded)) {
+        const saved = savings.get(key);
+
+        if (result.recorded) recordKept = true;
+        else if (saved?.state === "saved") {
+          if (getMountUrl(dirname(saved.path), rootFs?.mntMap ?? {})) {
+            onComputer += 1;
+          } else {
+            antPaths.push(saved.path);
+          }
+        }
+      }
+    }
+
+    return {
+      antPaths,
+      onComputer: !recordKept && antPaths.length === 0 && onComputer > 0,
+      recordKept,
+    };
+  }, [results, rootFs, savings]);
   const publicResults = useMemo(
     () =>
       sources.flatMap((source) => {
@@ -526,6 +586,7 @@ const AutonomiAddFile: FC<ComponentProcessProps> = ({ id }) => {
     resultsRef.current = new Map();
     setSavings(new Map());
     setEnded(undefined);
+    setBatchKeptAt(undefined);
     setPhase(undefined);
     setQuestion(undefined);
     setCopied(undefined);
@@ -646,11 +707,10 @@ const AutonomiAddFile: FC<ComponentProcessProps> = ({ id }) => {
       if (
         files.length === 1 &&
         files[0].kind === "os" &&
-        sources.length === 0
+        sources.length === 0 &&
+        syncRecordOf(files[0].path)
       ) {
-        const record = syncRecordOf(files[0].path);
-
-        if (record && isPrivateUpload(record)) setVisibility("private");
+        setPickedVisibility(undefined);
       }
 
       addSources(files, "", { folders });
@@ -1156,6 +1216,7 @@ const AutonomiAddFile: FC<ComponentProcessProps> = ({ id }) => {
     if (!mountedRef.current) return;
 
     setEnded(endText({ ...end, failed: end.failed + refused.size }));
+    setBatchKeptAt(Date.now());
     setPhase(undefined);
     setQuestion(undefined);
     setRunning(false);
@@ -1456,7 +1517,7 @@ const AutonomiAddFile: FC<ComponentProcessProps> = ({ id }) => {
                       disabled={locked}
                       id={`${fieldsId}-${choice}`}
                       name={`${fieldsId}-visibility`}
-                      onChange={() => setVisibility(choice)}
+                      onChange={() => setPickedVisibility(choice)}
                       type="radio"
                       value={choice}
                     />
@@ -1467,6 +1528,11 @@ const AutonomiAddFile: FC<ComponentProcessProps> = ({ id }) => {
                 ))}
               </div>
               <p className="note">{VISIBILITY_NOTES[visibility]}</p>
+              {visibility === "private" && !privateBefore && (
+                <p className="note">
+                  {publicBefore ? PUBLIC_BEFORE_TEXT : SHARE_HINT_TEXT}
+                </p>
+              )}
               {privateBefore && <p className="note">{PRIVATE_BEFORE_TEXT}</p>}
             </dd>
             <dt>After the upload</dt>
@@ -1501,7 +1567,7 @@ const AutonomiAddFile: FC<ComponentProcessProps> = ({ id }) => {
                       disabled={locked}
                       id={`${fieldsId}-${choice}`}
                       name={`${fieldsId}-visibility`}
-                      onChange={() => setVisibility(choice)}
+                      onChange={() => setPickedVisibility(choice)}
                       type="radio"
                       value={choice}
                     />
@@ -1512,6 +1578,13 @@ const AutonomiAddFile: FC<ComponentProcessProps> = ({ id }) => {
                 ))}
               </div>
               <p className="note">{VISIBILITY_NOTES[visibility]}</p>
+              {visibility === "private" && (
+                <p className="note">
+                  {publicBeforeCount > 0
+                    ? publicBeforeFilesText(publicBeforeCount)
+                    : SHARE_HINT_FILES_TEXT}
+                </p>
+              )}
               {privateBeforeCount > 0 && (
                 <p className="note">
                   {privateBeforeCount === 1
@@ -1612,6 +1685,19 @@ const AutonomiAddFile: FC<ComponentProcessProps> = ({ id }) => {
                   )}
                 </div>
               )}
+              {ended &&
+                batchKeptAt !== undefined &&
+                (batchKeys.recordKept ||
+                  batchKeys.antPaths.length > 0 ||
+                  batchKeys.onComputer) && (
+                  <SnapshotNote
+                    antPaths={batchKeys.antPaths}
+                    keptAt={batchKeptAt}
+                    onComputer={batchKeys.onComputer}
+                    recordKept={batchKeys.recordKept}
+                    several
+                  />
+                )}
               {copyProblem && <p role="alert">{copyProblem}</p>}
             </>
           ) : (

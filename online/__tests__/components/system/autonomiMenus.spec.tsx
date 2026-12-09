@@ -537,7 +537,11 @@ describe("the context menus' Autonomi items", () => {
 
       const items = openMenu();
 
-      expect(labels(autonomiItem(items)?.menu)).toStrictEqual(["Upload File"]);
+      expect(labels(autonomiItem(items)?.menu)).toStrictEqual([
+        "Upload File",
+        "-",
+        "Scan with AutoScan",
+      ]);
 
       await pick(items, "Upload File");
 
@@ -1204,11 +1208,28 @@ describe("the context menus' Autonomi items", () => {
 
       expect(labels(autonomiItem(openMenu())?.menu)).toStrictEqual([
         "Upload File",
+        "-",
+        "Scan with AutoScan",
       ]);
 
       await pick(openMenu(), "Upload File");
 
       expect(mockOpen).toHaveBeenCalledWith("AutonomiAddFile", { url: REPORT });
+    });
+
+    it("holds Scan with AutoScan under its items, which opens AutoScan at the file", async () => {
+      mount(<FileMenu path={REPORT} pid="PDF" syncState="uploaded" />);
+
+      const items = autonomiItem(openMenu())?.menu;
+
+      expect(items?.at(-1)).toMatchObject({
+        icon: "/System/Icons/autoscan.webp",
+        label: "Scan with AutoScan",
+      });
+
+      await pick(openMenu(), "Scan with AutoScan");
+
+      expect(mockOpen).toHaveBeenCalledWith("AutoScan", { url: REPORT });
     });
 
     it("empty, or too small for the network, holds no upload but says why, changed or not", () => {
@@ -1232,7 +1253,11 @@ describe("the context menus' Autonomi items", () => {
 
       const items = autonomiItem(openMenu())?.menu;
 
-      expect(labels(items)).toStrictEqual(["Upload again"]);
+      expect(labels(items)).toStrictEqual([
+        "Upload again",
+        "-",
+        "Scan with AutoScan",
+      ]);
       expect(items?.[0].icon).toBe("/System/Icons/files_to_update.webp");
 
       await pick(openMenu(), "Upload again");
@@ -1254,6 +1279,8 @@ describe("the context menus' Autonomi items", () => {
         "Copy address",
         "Save Autonomi file",
         "Up to date",
+        "-",
+        "Scan with AutoScan",
       ]);
       expect(items?.[2]).toMatchObject({ disabled: true });
       expect(items?.[2].action).toBeUndefined();
@@ -1328,6 +1355,8 @@ describe("the context menus' Autonomi items", () => {
         "Private file",
         "Save Autonomi file",
         "Up to date",
+        "-",
+        "Scan with AutoScan",
       ]);
       expect(items?.[0]).toStrictEqual({
         disabled: true,

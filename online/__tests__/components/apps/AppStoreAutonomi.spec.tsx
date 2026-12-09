@@ -119,6 +119,11 @@ const mockFs = {
     Promise.resolve(mockFiles.delete(path))
   ),
   exists: jest.fn((path: string) => Promise.resolve(mockFiles.has(path))),
+  mkdirRecursive: jest.fn((path: string) => {
+    mockFiles.set(path, "");
+
+    return Promise.resolve();
+  }),
   readdir: jest.fn((directory: string) =>
     Promise.resolve(
       [...mockFiles.keys()]
@@ -133,6 +138,11 @@ const mockFs = {
       ? Promise.reject(new Error("ENOENT"))
       : Promise.resolve(Buffer.from(contents));
   }),
+  rmdir: jest.fn((path: string) =>
+    [...mockFiles.keys()].some((file) => dirname(file) === path)
+      ? Promise.reject(new Error("ENOTEMPTY"))
+      : Promise.resolve(mockFiles.delete(path))
+  ),
   updateFolder: jest.fn(() => Promise.resolve()),
   writeFile: jest.fn((path: string, data: Buffer | string) => {
     mockFiles.set(path, data.toString());
@@ -553,9 +563,14 @@ describe("app store and the Autonomi network", () => {
         source: "autonomi",
         sourceRef: ADDRESS,
       });
-      expect(text()).toContain("Star Chart is installed");
-      expect(mockFiles.get(join(START_MENU_PATH, "Star Chart.url"))).toContain(
-        "BaseURL=app-star-chart"
+      expect(text()).toContain(
+        "Star Chart is installedIt has an entry in the Start Menu, in Other Apps."
+      );
+      expect(
+        mockFiles.get(join(START_MENU_PATH, "Other Apps", "Star Chart.url"))
+      ).toContain("BaseURL=app-star-chart");
+      expect(mockFiles.has(join(START_MENU_PATH, "Star Chart.url"))).toBe(
+        false
       );
     });
 

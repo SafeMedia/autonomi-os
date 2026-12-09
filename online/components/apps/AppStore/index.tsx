@@ -14,6 +14,7 @@ import {
   displayText,
   OFFERED_CATALOG_WARNING,
   offeredCatalogText,
+  startMenuEntryText,
   type StoreApp,
 } from "components/apps/AppStore/functions";
 import InstallScreen from "components/apps/AppStore/InstallScreen";
@@ -447,7 +448,11 @@ const AppStore: FC<ComponentProcessProps> = ({ id }) => {
           <div>
             <h2>{`${name} is installed`}</h2>
             {!(view.kind === "installed" && view.noShortcut) && (
-              <p>It has an entry in the Start Menu.</p>
+              <p>
+                {startMenuEntryText(
+                  view.kind === "installed" ? view.shortcutFolder : undefined
+                )}
+              </p>
             )}
           </div>
         </header>

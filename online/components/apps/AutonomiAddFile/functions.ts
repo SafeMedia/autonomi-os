@@ -44,7 +44,7 @@ export const scrollToShow = (
 export const MAX_UPLOAD_BYTES = 1_000_000_000;
 export const DEFAULT_CONTENT_TYPE = "application/octet-stream";
 
-export const VISIBILITIES: readonly UploadVisibility[] = ["public", "private"];
+export const VISIBILITIES: readonly UploadVisibility[] = ["private", "public"];
 export const VISIBILITY_LABELS: Readonly<Record<UploadVisibility, string>> = {
   private: "Private",
   public: "Public",
@@ -97,6 +97,14 @@ export const OS_DOCUMENT_TEXT =
   "This file is the OS's own record of its uploads, which holds the keys of your private files: it is not uploaded.";
 export const PRIVATE_BEFORE_TEXT =
   "It was uploaded as a private file before, so Private is chosen; Public would make it public for good.";
+export const SHARE_HINT_TEXT = "To share it by a link, choose Public.";
+export const SHARE_HINT_FILES_TEXT = "To share them by links, choose Public.";
+export const PUBLIC_BEFORE_TEXT =
+  "It was uploaded as a public file before: Private makes this new version private, and the one uploaded then stays public.";
+export const publicBeforeFilesText = (count: number): string =>
+  count === 1
+    ? "One of them was uploaded as a public file before: Private makes its new version private, and the one uploaded then stays public."
+    : `${count} of them were uploaded as public files before: Private makes their new versions private, and the ones uploaded then stay public.`;
 export const UNREADABLE_FILE_TEXT = "The file could not be read.";
 export const DROP_TEXT = "Drop files here";
 export const DROP_NOTE =

@@ -23,6 +23,7 @@ jest.mock<Partial<typeof ShortcutsModule>>(
   () => ({
     __esModule: true,
     default: () => ({
+      moveShortcut: () => Promise.resolve(undefined),
       removeShortcuts: () => Promise.resolve(),
       writeShortcut: mockWriteShortcut,
     }),

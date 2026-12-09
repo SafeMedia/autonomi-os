@@ -47,6 +47,8 @@ import Settings, {
   KNOWLEDGE_STORAGE_TEXT,
   MODELS_BUTTON_LABEL,
   MODELS_HELP,
+  NEW_UPLOADS_HELP,
+  NEW_UPLOADS_LABEL,
   NO_BUILT_IN_TEXT,
   NO_CHAT_KEPT_TEXT,
   NO_INCOMING_TEXT,
@@ -62,6 +64,7 @@ import Settings, {
   REMEMBER_CHATS_LABEL,
   REMOVE_MODEL_LABEL,
   SCOPE_TEXT,
+  SHARE_BUTTON_LABEL,
   SHARE_HELP,
   SNAPSHOT_SAVE_HELP,
   SNAPSHOT_STEP_TEXT,
@@ -75,6 +78,7 @@ import {
   isChatKept,
   keepChat,
 } from "components/system/Taskbar/AI/chats";
+import type * as FileSystemContext from "contexts/fileSystem";
 import type * as ProcessContext from "contexts/process";
 import processDirectory from "contexts/process/directory";
 import { BACK_UP_NOW_LABEL } from "hooks/useListBackup";
@@ -166,6 +170,20 @@ jest.mock<Partial<typeof ModelStoreModule>>(
   "components/apps/AppStore/useModelStore",
   () => ({ __esModule: true, default: () => mockModelStore.current })
 );
+const mockFs = {
+  updateFolder: jest.fn(() => Promise.resolve()),
+  writeFile: jest.fn<Promise<boolean>, [string, Buffer, boolean?]>(() =>
+    Promise.resolve(true)
+  ),
+};
+
+jest.mock<Partial<typeof FileSystemContext>>("contexts/fileSystem", () => ({
+  ...jest.requireActual<typeof FileSystemContext>("contexts/fileSystem"),
+  useFileSystemActions: () =>
+    mockFs as unknown as ReturnType<
+      typeof FileSystemContext.useFileSystemActions
+    >,
+}));
 jest.mock<Partial<typeof ProcessContext>>("contexts/process", () => ({
   getProcesses: () => ({}),
   useProcessesActions: () =>
@@ -456,6 +474,14 @@ const showAnt = async (): Promise<void> => {
   await render();
   await click(tabs()[1]);
 };
+
+const newUploadWays = (): [string, boolean][] =>
+  [...pane().querySelectorAll<HTMLLabelElement>(".new-uploads label")].map(
+    (row) => [
+      row.textContent ?? "",
+      Boolean(row.querySelector("input")?.checked),
+    ]
+  );
 
 const versions = (): [string, boolean][] =>
   [...pane().querySelectorAll<HTMLLabelElement>(".versions label")].map(
@@ -779,6 +805,78 @@ describe("the Settings window", () => {
       expect(syncSnapshot().records.size).toBe(0);
       expect(confirmGroup()).toBeNull();
       expect(recordsCount()).toBe("None");
+    });
+  });
+
+  describe("the Autonomi section: new uploads", () => {
+    it("offers private or public, private chosen at first, saying what it decides", async () => {
+      await render();
+
+      expect([
+        pane().querySelector(".new-uploads .label")?.textContent,
+        NEW_UPLOADS_LABEL,
+      ]).toStrictEqual([NEW_UPLOADS_LABEL, "New uploads go up"]);
+      expect([
+        pane().querySelector(".new-uploads .help")?.textContent,
+        NEW_UPLOADS_HELP,
+      ]).toStrictEqual([
+        NEW_UPLOADS_HELP,
+        "A file you upload for the first time goes up as chosen here; Add files to Autonomi and Files to update still let you choose for each upload. Only a public file can be shared by a link: what apps upload, catalogs, websites and share links always go up public.",
+      ]);
+      expect(newUploadWays()).toStrictEqual([
+        ["Private", true],
+        ["Public", false],
+      ]);
+    });
+
+    it("keeps the way chosen", async () => {
+      await render();
+      await click(pane().querySelectorAll(".new-uploads input")[1]);
+
+      expect([getSettings().newUploads, newUploadWays()]).toStrictEqual([
+        "public",
+        [
+          ["Private", false],
+          ["Public", true],
+        ],
+      ]);
+
+      await click(pane().querySelectorAll(".new-uploads input")[0]);
+
+      expect([getSettings().newUploads, newUploadWays()]).toStrictEqual([
+        "private",
+        [
+          ["Private", true],
+          ["Public", false],
+        ],
+      ]);
+    });
+
+    it("shows the way the session holds", async () => {
+      act(() => loadSettings({ newUploads: "public" }));
+      await render();
+
+      expect(newUploadWays()).toStrictEqual([
+        ["Private", false],
+        ["Public", true],
+      ]);
+    });
+
+    it("opens Share…'s public snapshot in Add files to Autonomi on Public, though new uploads go up private", async () => {
+      await act(() => recordUploaded(recordOf("a.txt")));
+      await render();
+      await click(button(SHARE_BUTTON_LABEL));
+
+      expect(getSettings().newUploads).toBe("private");
+      expect(mockOpen).toHaveBeenCalledWith("AutonomiAddFile", {
+        autonomiVisibility: "public",
+        url: mockFs.writeFile.mock.lastCall?.[0],
+      });
+      expect(mockFs.writeFile).toHaveBeenCalledWith(
+        expect.stringMatching(/\/OS snapshot\.json$/),
+        expect.any(Buffer),
+        true
+      );
     });
   });
 
