@@ -26,6 +26,10 @@ pub const PART_TIMEOUT_SECS: u64 = 40 * 60;
 
 pub const UPDATE_CHECK_INTERVAL_SECS: u64 = 6 * 60 * 60;
 
+pub const START_CHECK_SECS: u64 = 15;
+
+pub const START_ESSENTIAL_SECS: u64 = 150;
+
 pub const MAX_MANIFEST_BYTES: usize = 1024 * 1024;
 
 pub const GATEWAY_RANGE_BYTES: usize = 4 * 1024 * 1024;

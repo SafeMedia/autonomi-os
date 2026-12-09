@@ -20,7 +20,9 @@ autonomi-os --help
 The first start opens a progress page; the OS opens by itself once its first
 parts are there (about 40 MB), and the rest (the programs, then the shipped
 apps' packs) follows while you use it. A program opened before its part has
-arrived waits for it.
+arrived waits for it. Later starts show the same page while the helper looks
+for a newer release for a few seconds, then open the newer one or the copy on
+your disk.
 
 Files and settings you keep in the OS live in your browser, under the address
 `http://127.0.0.1:27156`. That is why the port never changes, and why
@@ -31,7 +33,7 @@ Stop it with Ctrl-C. Start it again with the same command.
 ## With Docker, without installing anything
 
 ```sh
-docker run -d --name autonomi-os -p 127.0.0.1:27156:27156 -v autonomi-os-data:/data safemedia/autonomi-os-helper:0.1.1
+docker run -d --name autonomi-os -p 127.0.0.1:27156:27156 -v autonomi-os-data:/data safemedia/autonomi-os-helper:0.1.3
 ```
 
 then open http://127.0.0.1:27156. The image (`safemedia/autonomi-os-helper`
@@ -60,17 +62,28 @@ To serve a build of the OS you made yourself (`yarn build` in `online/`, with
   A manifest with a lower serial than one already seen is refused, so a stolen
   pointer key cannot send anyone back to an old release; past its date, the
   helper says it cannot confirm it is current.
-- **Updates.** A newer OS release is fetched beside the one served and used at
-  the next start. What it shares with the release served (a part or a pack
-  with the same SHA-256) is linked from it, or copied where the disk cannot
-  link, rather than fetched again, and the older release is removed at the
-  start after. The helper looks for releases at each start and every six
-  hours; after a check that failed, again after a minute, then after two,
-  four and so on up to half an hour. A connection that reached no peer of the
-  network is dropped and dialed afresh. A newer helper build for this
-  platform is fetched, checked and swapped in for the next start, unless a
-  package manager installed the helper, in which case it prints that
-  manager's command. `--no-self-update` turns this off.
+- **Updates.** At each start with a release on this computer, the helper
+  first asks the network for the newest release, for up to 15 seconds, while
+  the browser shows the progress page. A newer one is downloaded there and
+  opens as soon as its first parts are in place; the programs and the shipped
+  apps follow while you use it, as at the first start. Without the network,
+  when the pointer does not answer in time, or when those first parts take
+  longer than two and a half minutes, the copy on this computer opens and the
+  newer release goes on downloading. While the helper runs, it looks again
+  every six hours and when `autonomi-os update` asks; after a check that
+  failed, again after a minute, then after two, four and so on up to half an
+  hour. A newer release found then is downloaded beside the one served and
+  takes its place as soon as it is complete: the status says so, and
+  reloading the tab opens it. A tab still open on the earlier release keeps
+  working: the files only that release has (its build's own scripts) are
+  still served from its folder, which is removed at the next start. What a
+  new release shares with the one served (a part or a pack with the same
+  SHA-256) is linked from it, or copied where the disk cannot link, rather
+  than fetched again. A connection that reached no peer of the network is
+  dropped and dialed afresh. A newer helper build for this platform is
+  fetched, checked and swapped in for the next start, unless a package
+  manager installed the helper, in which case it prints that manager's
+  command. `--no-self-update` turns this off.
 - **Gateway.** The OS can read the network through the helper, on the same
   origin: `GET /__autonomi/data/<address>` (whole or by `Range`) and
   `GET /__autonomi/pointer/<address>`. The native client reaches nodes a browser
@@ -95,7 +108,7 @@ To serve a build of the OS you made yourself (`yarn build` in `online/`, with
 | --- | --- |
 | `releases/<version>/manifest.json`, `root/` | A release's manifest and the OS's files |
 | `releases/<version>/parts/` | Each part's SHA-256 once it is in place, and the files it put there |
-| `current` | The release served |
+| `current` | The release served, which a start opens unless a newer one comes in time |
 | `seen.json` | The highest serial seen per kind |
 | `secret` | The per-install secret for `POST /__helper/update` |
 | `helper/<version>/` | A downloaded helper build before it is swapped in |

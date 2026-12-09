@@ -5,6 +5,8 @@ mod network;
 mod paths;
 mod release;
 mod server;
+#[cfg(test)]
+mod testing;
 mod updater;
 
 use std::path::PathBuf;
@@ -14,15 +16,16 @@ use std::time::Instant;
 use anyhow::{anyhow, bail, Context, Result};
 use clap::{Args, Parser, Subcommand};
 use tokio::net::TcpListener;
-use tokio::sync::{Notify, RwLock};
+use tokio::sync::{Mutex, Notify, RwLock};
 use tracing::{info, warn};
 use tracing_subscriber::EnvFilter;
 
 use crate::config::{HELPER_NAME, HELPER_VERSION, HOST, OS_POINTER, PORT, TRUSTED_KEYS};
 use crate::network::{parse_address, Net};
 use crate::paths::Home;
-use crate::release::{remove_older_releases, Downloader, ReleaseDir, Source};
+use crate::release::{ReleaseDir, Source};
 use crate::server::{App, HelperUpdate, Mode};
+use crate::updater::StartLimits;
 
 #[derive(Parser)]
 #[command(
@@ -168,6 +171,22 @@ async fn run(args: RunArgs, folder: Option<PathBuf>) -> Result<()> {
         Some(dir) => Mode::Folder(dir.canonicalize().with_context(|| format!("no folder {}", dir.display()))?),
         None => Mode::Release,
     };
+    let kept = match (&mode, home.current()) {
+        (Mode::Release, Some(version)) => {
+            let refs: Vec<&str> = trusted.iter().map(String::as_str).collect();
+            match ReleaseDir::open(&home, &version, &refs) {
+                Ok(dir) => {
+                    info!("release {version} is on this computer{}", if dir.complete() { "" } else { ", in part" });
+                    Some(Arc::new(dir))
+                }
+                Err(error) => {
+                    warn!("the release kept here cannot be used: {error:#}");
+                    None
+                }
+            }
+        }
+        _ => None,
+    };
     if args.host != HOST {
         warn!("listening on {} puts the OS, and every file kept in it, before everyone who can reach this address", args.host);
     }
@@ -180,6 +199,9 @@ async fn run(args: RunArgs, folder: Option<PathBuf>) -> Result<()> {
         mode,
         primary: RwLock::new(None),
         pending: RwLock::new(None),
+        previous: RwLock::new(Vec::new()),
+        start: RwLock::new(None),
+        switch: Mutex::new(()),
         helper_update: RwLock::new(HelperUpdate { state: "idle".into(), ..Default::default() }),
         message: RwLock::new(None),
         started: Instant::now(),
@@ -188,40 +210,14 @@ async fn run(args: RunArgs, folder: Option<PathBuf>) -> Result<()> {
         check_now: Notify::new(),
     });
 
-    if matches!(app.mode, Mode::Release) {
-        if let Some(version) = home.current() {
-            let refs: Vec<&str> = trusted.iter().map(String::as_str).collect();
-            match ReleaseDir::open(&home, &version, &refs) {
-                Ok(dir) => {
-                    let downloader = Downloader::new(Arc::new(dir), Arc::clone(&source));
-                    let complete = downloader.release.complete();
-                    info!("release {version} is on this computer{}", if complete { "" } else { ", in part" });
-                    *app.primary.write().await = Some(Arc::clone(&downloader));
-                    if !complete {
-                        tokio::spawn(downloader.run());
-                    }
-                }
-                Err(error) => warn!("the release kept here cannot be used: {error:#}"),
-            }
-        }
-    }
-
     let listener = bind(&args.host, port, args.no_browser).await?;
-    if let Some(primary) = app.primary.read().await.clone() {
-        let home = home.clone();
-        let keys = trusted.clone();
-        tokio::task::spawn_blocking(move || {
-            let refs: Vec<&str> = keys.iter().map(String::as_str).collect();
-            remove_older_releases(&home, &primary.release, &refs);
-        });
-    }
     let url = format!("http://127.0.0.1:{port}/");
     println!("Autonomi OS is at {url}");
     match &app.mode {
         Mode::Folder(dir) => println!("Serving {} as it is.", dir.display()),
         Mode::Release => {
             println!("Its files are kept in {}.", home.root.display());
-            tokio::spawn(updater::run(Arc::clone(&app)));
+            tokio::spawn(updater::run(Arc::clone(&app), kept, StartLimits::default()));
         }
     }
     if !args.no_browser {
@@ -298,6 +294,15 @@ async fn status(port: u16, json: bool) -> Result<()> {
     }
     println!("Autonomi OS helper {} on http://127.0.0.1:{port}/", value["helper"].as_str().unwrap_or("?"));
     println!("Network: {}", value["network"].as_str().unwrap_or("?"));
+    let start = value.get("start").filter(|s| !s.is_null());
+    if let Some(start) = start {
+        let kept = start["kept"].as_str().unwrap_or("?");
+        if start["state"].as_str() == Some("updating") {
+            println!("Starting: a newer release's first parts are downloading; {kept}, kept on this computer, opens if they take too long.");
+        } else {
+            println!("Starting: looking for a release newer than {kept}, kept on this computer.");
+        }
+    }
     if let Some(release) = value.get("release").filter(|r| !r.is_null()) {
         println!(
             "Release {}: {}",
@@ -322,11 +327,18 @@ async fn status(port: u16, json: bool) -> Result<()> {
         }
         let packs = &release["packs"];
         println!("  packs: {} of {}", packs["done"].as_u64().unwrap_or(0), packs["total"].as_u64().unwrap_or(0));
-    } else {
+    } else if start.is_none() {
         println!("No release on this computer yet.");
     }
     if let Some(update) = value.get("update").filter(|u| !u.is_null()) {
-        println!("Update to {} is downloading.", update["version"].as_str().unwrap_or("?"));
+        println!(
+            "Update to {} is downloading; it takes the place of the release served once complete.",
+            update["version"].as_str().unwrap_or("?")
+        );
+    }
+    let previous: Vec<&str> = value["previous"].as_array().into_iter().flatten().filter_map(|v| v.as_str()).collect();
+    if !previous.is_empty() {
+        println!("Still served for a tab open on it: {}", previous.join(", "));
     }
     if let Some(message) = value["message"].as_str() {
         println!("{message}");

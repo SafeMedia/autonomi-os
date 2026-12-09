@@ -1,6 +1,6 @@
 [package]
 name = "autonomi-os"
-version = "0.1.2"
+version = "0.1.3"
 edition = "2021"
 rust-version = "1.85"
 description = "Runs Autonomi OS on your own computer: downloads it from the Autonomi network, serves it at http://127.0.0.1:27156 and answers its reads."

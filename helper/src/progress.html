@@ -43,6 +43,7 @@
 <script>
   const mb = (n) => (n / 1048576).toFixed(n >= 104857600 ? 0 : 1) + " MB";
   const $ = (id) => document.getElementById(id);
+  const firstLead = $("lead").textContent;
   let opened = false;
   async function tick() {
     let s;
@@ -50,8 +51,21 @@
     catch { $("totaltext").textContent = "the helper is not answering"; return; }
     $("network").textContent = "network: " + s.network;
     const r = s.release;
+    const start = s.start;
+    if (!opened) {
+      if (start && start.state === "updating") {
+        $("title").textContent = "Updating Autonomi OS…";
+        $("lead").textContent = `A newer version than the one on this computer (${start.kept}) is downloading. It opens by itself as soon as its first parts are here; the rest follows while you use it.`;
+      } else if (start) {
+        $("title").textContent = "Opening Autonomi OS…";
+        $("lead").textContent = `Looking for a newer version than the one on this computer (${start.kept}). If there is one, its first parts are downloaded before the OS opens; without an answer within seconds, the version on this computer opens.`;
+      } else {
+        $("title").textContent = "Getting Autonomi OS…";
+        $("lead").textContent = firstLead;
+      }
+    }
     if (!r) {
-      $("totaltext").textContent = s.network === "connecting" ? "connecting to the network…" : "waiting for the release…";
+      $("totaltext").textContent = start ? "looking for a newer version…" : s.network === "connecting" ? "connecting to the network…" : "waiting for the release…";
     } else {
       const total = r.parts.reduce((n, p) => n + p.size, 0);
       const have = r.parts.reduce((n, p) => n + (p.state === "done" ? p.size : p.bytes), 0);

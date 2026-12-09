@@ -3,7 +3,7 @@ use std::collections::{HashMap, VecDeque};
 use std::fs::{self, File};
 use std::io;
 use std::path::{Component, Path, PathBuf};
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
@@ -23,6 +23,8 @@ const RETRY_AFTER: Duration = Duration::from_secs(60);
 pub enum Source {
     Network { net: Arc<Net>, pointer: XorName },
     Folder { dir: PathBuf },
+    #[cfg(test)]
+    Held { dir: PathBuf, gate: Arc<tokio::sync::Semaphore> },
 }
 
 impl Source {
@@ -30,6 +32,8 @@ impl Source {
         match self {
             Source::Network { .. } => "network",
             Source::Folder { .. } => "folder",
+            #[cfg(test)]
+            Source::Held { .. } => "folder",
         }
     }
 
@@ -49,6 +53,12 @@ impl Source {
                 let path = dir.join("release.json");
                 fs::read(&path).with_context(|| format!("cannot read {}", path.display()))
             }
+            #[cfg(test)]
+            Source::Held { dir, gate } => {
+                let _permit = gate.acquire().await?;
+                let path = dir.join("release.json");
+                fs::read(&path).with_context(|| format!("cannot read {}", path.display()))
+            }
         }
     }
 
@@ -65,6 +75,13 @@ impl Source {
                 net.download_file(&address, out, on_progress).await?;
             }
             Source::Folder { dir } => {
+                let from = dir.join(relative);
+                tokio::fs::copy(&from, out)
+                    .await
+                    .with_context(|| format!("cannot read {}", from.display()))?;
+            }
+            #[cfg(test)]
+            Source::Held { dir, .. } => {
                 let from = dir.join(relative);
                 tokio::fs::copy(&from, out)
                     .await
@@ -266,6 +283,7 @@ pub struct Downloader {
     cooling: Mutex<HashMap<String, Instant>>,
     pub changed: Notify,
     wake: Notify,
+    stopped: AtomicBool,
 }
 
 impl Downloader {
@@ -296,7 +314,17 @@ impl Downloader {
             cooling: Mutex::new(HashMap::new()),
             changed: Notify::new(),
             wake: Notify::new(),
+            stopped: AtomicBool::new(false),
         })
+    }
+
+    pub fn stop(&self) {
+        self.stopped.store(true, Ordering::Relaxed);
+        self.wake.notify_one();
+    }
+
+    fn is_stopped(&self) -> bool {
+        self.stopped.load(Ordering::Relaxed)
     }
 
     pub async fn status(&self) -> ReleaseStatus {
@@ -336,6 +364,20 @@ impl Downloader {
         self.priority.lock().await.push_front(format!("pack:{file}"));
         self.cooling.lock().await.remove(&format!("pack:{file}"));
         self.wake.notify_one();
+    }
+
+    pub async fn wait_until_ready(&self, max: Duration) -> bool {
+        let deadline = Instant::now() + max;
+        loop {
+            if self.release.essential_ready() {
+                return true;
+            }
+            let left = deadline.saturating_duration_since(Instant::now());
+            if left.is_zero() {
+                return false;
+            }
+            let _ = tokio::time::timeout(left.min(Duration::from_secs(2)), self.changed.notified()).await;
+        }
     }
 
     pub async fn wait_for_part(&self, name: &str, max: Duration) -> bool {
@@ -406,6 +448,10 @@ impl Downloader {
 
     pub async fn run(self: Arc<Self>) {
         loop {
+            if self.is_stopped() {
+                info!("release {} is no longer fetched: a newer one replaces it", self.release.manifest.version);
+                return;
+            }
             match self.next_item().await {
                 Some(Item::Part(part)) => {
                     let key = format!("part:{}", part.name);
@@ -746,51 +792,17 @@ pub fn remove_older_releases(home: &Home, current: &ReleaseDir, trusted: &[&str]
 #[cfg(test)]
 mod tests {
     use super::*;
-    use base64::Engine;
-    use ed25519_dalek::{Signer, SigningKey};
+    use crate::testing::{public_key, sign, write, Scratch};
     use std::io::Write;
 
-    struct Scratch(PathBuf);
-
-    impl Scratch {
-        fn new(name: &str) -> Self {
-            let dir = std::env::temp_dir().join(format!("autonomi-os-test-{}-{name}", std::process::id()));
-            let _ = fs::remove_dir_all(&dir);
-            fs::create_dir_all(&dir).unwrap();
-            Self(dir)
-        }
-    }
-
-    impl Drop for Scratch {
-        fn drop(&mut self) {
-            let _ = fs::remove_dir_all(&self.0);
-        }
-    }
-
-    fn write(path: &Path, bytes: &[u8]) {
-        fs::create_dir_all(path.parent().unwrap()).unwrap();
-        fs::write(path, bytes).unwrap();
-    }
-
-    fn base64url(bytes: &[u8]) -> String {
-        base64::engine::general_purpose::URL_SAFE_NO_PAD.encode(bytes)
-    }
-
-    fn signed_manifest(version: &str, serial: u64, key: &SigningKey) -> Vec<u8> {
-        let mut value = serde_json::json!({
+    fn signed_manifest(version: &str, serial: u64) -> Vec<u8> {
+        sign(serde_json::json!({
             "format": "autonomi-os-release/1",
             "kind": "os",
             "version": version,
             "serial": serial,
             "parts": [{ "name": "core", "size": 1, "sha256": "ab".repeat(32), "essential": true, "paths": ["System/"] }],
-        });
-        let canonical = manifest::canonical_json(&value).unwrap();
-        value["signature"] = serde_json::json!({
-            "algorithm": "ed25519",
-            "publicKey": base64url(&key.verifying_key().to_bytes()),
-            "signature": base64url(&key.sign(canonical.as_bytes()).to_bytes()),
-        });
-        serde_json::to_vec(&value).unwrap()
+        }))
     }
 
     #[test]
@@ -884,11 +896,10 @@ mod tests {
     fn releases_older_than_a_complete_one_served_are_removed_and_nothing_else() {
         let scratch = Scratch::new("remove-older");
         let home = Home::locate(Some(&scratch.0)).unwrap();
-        let key = SigningKey::from_bytes(&[7u8; 32]);
-        let public = base64url(&key.verifying_key().to_bytes());
+        let public = public_key();
         let trusted = [public.as_str()];
         let make = |version: &str, serial: u64| {
-            let bytes = signed_manifest(version, serial, &key);
+            let bytes = signed_manifest(version, serial);
             let manifest = manifest::verify(&bytes, &trusted).unwrap().manifest;
             ReleaseDir::create(&home, &bytes, manifest).unwrap()
         };

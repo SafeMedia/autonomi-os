@@ -1,5 +1,5 @@
 
-use std::path::PathBuf;
+use std::path::{Component, Path, PathBuf};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
@@ -11,7 +11,7 @@ use axum::response::{IntoResponse, Redirect, Response};
 use axum::routing::{get, post};
 use axum::{Json, Router};
 use serde::Serialize;
-use tokio::sync::RwLock;
+use tokio::sync::{Mutex, RwLock};
 use tower::ServiceExt;
 use tower_http::services::ServeDir;
 use tracing::warn;
@@ -19,7 +19,7 @@ use tracing::warn;
 use crate::config::{GATEWAY_RANGE_BYTES, HELPER_NAME, HELPER_VERSION, PART_WAIT_SECS};
 use crate::manifest::platform_id;
 use crate::network::{parse_address, Net, NetState};
-use crate::release::{Downloader, ReleaseStatus, Source};
+use crate::release::{Downloader, ReleaseDir, ReleaseStatus, Source};
 use crate::paths::Home;
 
 const PROGRESS_PAGE: &str = include_str!("progress.html");
@@ -27,6 +27,12 @@ const PROGRESS_PAGE: &str = include_str!("progress.html");
 pub enum Mode {
     Release,
     Folder(PathBuf),
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct Start {
+    pub state: &'static str,
+    pub kept: String,
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -44,6 +50,9 @@ pub struct App {
     pub mode: Mode,
     pub primary: RwLock<Option<Arc<Downloader>>>,
     pub pending: RwLock<Option<Arc<Downloader>>>,
+    pub previous: RwLock<Vec<Arc<ReleaseDir>>>,
+    pub start: RwLock<Option<Start>>,
+    pub switch: Mutex<()>,
     pub helper_update: RwLock<HelperUpdate>,
     pub message: RwLock<Option<String>>,
     pub secret: String,
@@ -51,6 +60,19 @@ pub struct App {
     pub trusted: Vec<String>,
     pub self_update: bool,
     pub check_now: tokio::sync::Notify,
+}
+
+impl App {
+    pub async fn earlier_root(&self, relative: &str) -> Option<(PathBuf, String)> {
+        let served = self.primary.read().await.as_ref().map(|d| d.release.dir.clone());
+        self.previous
+            .read()
+            .await
+            .iter()
+            .filter(|release| Some(&release.dir) != served.as_ref())
+            .map(|release| (release.root(), release.manifest.version.clone()))
+            .find(|(root, _)| has_path(root, relative))
+    }
 }
 
 #[derive(Serialize)]
@@ -65,6 +87,8 @@ struct Status {
     uptime_secs: u64,
     release: Option<ReleaseStatus>,
     update: Option<ReleaseStatus>,
+    start: Option<Start>,
+    previous: Vec<String>,
     helper_update: HelperUpdate,
     message: Option<String>,
 }
@@ -154,6 +178,8 @@ pub async fn status_of(app: &App) -> impl Serialize {
             Some(d) => Some(d.status().await),
             None => None,
         },
+        start: app.start.read().await.clone(),
+        previous: app.previous.read().await.iter().map(|r| r.manifest.version.clone()).collect(),
         helper_update: app.helper_update.read().await.clone(),
         message: app.message.read().await.clone(),
     }
@@ -216,6 +242,26 @@ fn not_ready(request: &Request, part: Option<&str>) -> Response {
     response
 }
 
+fn is_entry(relative: &str) -> bool {
+    relative.is_empty() || relative == "index.html"
+}
+
+fn has_path(root: &Path, relative: &str) -> bool {
+    let mut path = root.to_path_buf();
+    for piece in relative.split('/').filter(|piece| !piece.is_empty()) {
+        let mut components = Path::new(piece).components();
+        match (components.next(), components.next()) {
+            (Some(Component::Normal(_)), None) => path.push(piece),
+            _ => return false,
+        }
+    }
+    if relative.is_empty() || relative.ends_with('/') {
+        path.join("index.html").is_file()
+    } else {
+        path.exists()
+    }
+}
+
 async fn static_files(State(app): State<Arc<App>>, request: Request) -> Response {
     let raw = request.uri().path().to_string();
     let decoded = percent_encoding::percent_decode_str(&raw).decode_utf8_lossy().into_owned();
@@ -223,15 +269,18 @@ async fn static_files(State(app): State<Arc<App>>, request: Request) -> Response
         return (StatusCode::BAD_REQUEST, "Not a path of the OS.\n").into_response();
     }
     let relative = decoded.trim_start_matches('/').to_string();
-    let root = match &app.mode {
-        Mode::Folder(root) => root.clone(),
+    let (root, version) = match &app.mode {
+        Mode::Folder(root) => (root.clone(), None),
         Mode::Release => {
-            let Some(downloader) = app.primary.read().await.clone() else {
+            let primary = app.primary.read().await.clone();
+            let Some(downloader) = primary.filter(|d| d.release.essential_ready()) else {
+                if !(is_entry(&relative) && wants_html(&request)) {
+                    if let Some((root, version)) = app.earlier_root(&relative).await {
+                        return serve_from(&root, &relative, Some(&version), request).await;
+                    }
+                }
                 return not_ready(&request, None);
             };
-            if !downloader.release.essential_ready() {
-                return not_ready(&request, None);
-            }
             let pack = relative.strip_prefix("packs/").and_then(|file| downloader.release.is_pack(file));
             if let Some(item) = pack {
                 if !downloader.release.pack_done(&item) {
@@ -248,13 +297,19 @@ async fn static_files(State(app): State<Arc<App>>, request: Request) -> Response
                     }
                 }
             }
-            downloader.release.root()
+            let root = downloader.release.root();
+            if !has_path(&root, &relative) {
+                if let Some((earlier, version)) = app.earlier_root(&relative).await {
+                    return serve_from(&earlier, &relative, Some(&version), request).await;
+                }
+            }
+            (root, Some(downloader.release.manifest.version.clone()))
         }
     };
-    serve_from(&root, &relative, request).await
+    serve_from(&root, &relative, version.as_deref(), request).await
 }
 
-async fn serve_from(root: &std::path::Path, relative: &str, request: Request) -> Response {
+async fn serve_from(root: &Path, relative: &str, release: Option<&str>, request: Request) -> Response {
     let service = ServeDir::new(root);
     let mut response = match service.oneshot(request).await {
         Ok(response) => response.map(Body::new),
@@ -290,6 +345,9 @@ async fn serve_from(root: &std::path::Path, relative: &str, request: Request) ->
     response
         .headers_mut()
         .insert(header::CACHE_CONTROL, HeaderValue::from_static(cache));
+    if let Some(value) = release.and_then(|r| HeaderValue::from_str(r).ok()) {
+        response.headers_mut().insert("x-autonomi-os-release", value);
+    }
     os_headers(&mut response);
     response
 }
@@ -485,6 +543,81 @@ async fn pointer(State(app): State<Arc<App>>, UrlPath(address): UrlPath<String>)
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::testing::{app, installed, two_part_release, write, Scratch};
+    use http_body_util::BodyExt;
+
+    async fn get(app: &Arc<App>, path: &str, html: bool) -> (StatusCode, Option<String>, String) {
+        let mut request = Request::builder().uri(path).header(header::HOST, "127.0.0.1:27156");
+        if html {
+            request = request.header(header::ACCEPT, "text/html,*/*");
+        }
+        let response = router(Arc::clone(app)).oneshot(request.body(Body::empty()).unwrap()).await.unwrap();
+        let status = response.status();
+        let release = response
+            .headers()
+            .get("x-autonomi-os-release")
+            .map(|v| v.to_str().unwrap().to_string());
+        let body = response.into_body().collect().await.unwrap().to_bytes();
+        (status, release, String::from_utf8_lossy(&body).into_owned())
+    }
+
+    #[test]
+    fn a_path_is_held_as_the_server_answers_it() {
+        let scratch = Scratch::new("has-path");
+        let root = scratch.0.join("root");
+        write(&root.join("index.html"), b"page");
+        write(&root.join("_next/static/a.js"), b"a");
+        write(&root.join("Program Files/x/index.html"), b"x");
+        assert!(has_path(&root, ""));
+        assert!(has_path(&root, "index.html"));
+        assert!(has_path(&root, "_next/static/a.js"));
+        assert!(has_path(&root, "_next/static"));
+        assert!(has_path(&root, "Program Files/x/"));
+        assert!(!has_path(&root, "_next/static/"));
+        assert!(!has_path(&root, "_next/static/b.js"));
+        for outside in ["../index.html", "./index.html", "_next/../index.html"] {
+            assert!(!has_path(&root, outside), "{outside}");
+        }
+    }
+
+    #[tokio::test]
+    async fn a_file_only_an_earlier_release_has_is_served_from_it() {
+        let scratch = Scratch::new("server-earlier");
+        two_part_release(&scratch.0.join("source-1"), "1", 1);
+        two_part_release(&scratch.0.join("source-2"), "2", 2);
+        let home = scratch.0.join("home");
+        let older = installed(&home, &scratch.0.join("source-1")).await;
+        let newer = installed(&home, &scratch.0.join("source-2")).await;
+        let app = app(&home, Source::Folder { dir: scratch.0.join("source-2") });
+        *app.primary.write().await = Some(Downloader::new(newer, Arc::clone(&app.source)));
+        *app.previous.write().await = vec![older];
+
+        assert_eq!(get(&app, "/", true).await, (StatusCode::OK, Some("2".into()), "<p>2</p>".into()));
+        assert_eq!(get(&app, "/_next/static/2.js", false).await, (StatusCode::OK, Some("2".into()), "2".into()));
+        assert_eq!(get(&app, "/_next/static/1.js", false).await, (StatusCode::OK, Some("1".into()), "1".into()));
+        let (status, release, body) = get(&app, "/Program%20Files/p.txt", false).await;
+        assert_eq!((status, release.as_deref(), body.as_str()), (StatusCode::OK, Some("2"), "program of 2"));
+        let (status, release, _) = get(&app, "/_next/static/3.js", false).await;
+        assert_eq!((status, release.as_deref()), (StatusCode::NOT_FOUND, Some("2")));
+    }
+
+    #[tokio::test]
+    async fn while_a_start_decides_the_page_is_the_progress_page_and_the_kept_release_answers_the_rest() {
+        let scratch = Scratch::new("server-start");
+        two_part_release(&scratch.0.join("source-1"), "1", 1);
+        let home = scratch.0.join("home");
+        let kept = installed(&home, &scratch.0.join("source-1")).await;
+        let app = app(&home, Source::Folder { dir: scratch.0.join("source-1") });
+        *app.previous.write().await = vec![kept];
+
+        for page in ["/", "/index.html", "/?app=upload"] {
+            let (status, release, body) = get(&app, page, true).await;
+            assert_eq!((status, release), (StatusCode::OK, None), "{page}");
+            assert!(body.contains("local version"), "{page} is not the progress page");
+        }
+        assert_eq!(get(&app, "/_next/static/1.js", false).await, (StatusCode::OK, Some("1".into()), "1".into()));
+        assert_eq!(get(&app, "/nothing.js", false).await.0, StatusCode::SERVICE_UNAVAILABLE);
+    }
 
     #[test]
     fn host_names() {
