@@ -37,7 +37,7 @@ import { getExtension } from "utils/functions";
 export type SyncState = "changed" | "notUploaded" | "uploaded";
 
 export const NOT_UPLOADED_TEXT =
-  "This file is only in this OS, not on the Autonomi network yet. Saving an OS snapshot uploads it.";
+  "The OS has no record of this file on the Autonomi network. Saving an OS snapshot keeps its address if the network has it already, for free, or uploads it after showing the price. AutoScan can check it now.";
 export const CHANGED_TEXT =
   "This file has changed and has not been updated on the network.";
 

@@ -95,7 +95,7 @@ export const PARTIAL_TEXT =
   "Not every file was looked at: there are too many. A file left out shows here once it changes.";
 export const STATE_TEXTS: Readonly<Record<PendingState, string>> = {
   changed: "Changed since upload",
-  notUploaded: "Only in this OS",
+  notUploaded: "Not known to be on the network",
 };
 export const SNAPSHOT_INTRO_TEXT =
   "Your OS snapshot is the list of your files, kept with your wallet, so that you can get them back in another browser. Files already on the Autonomi network are only listed. The files below are not known to be on the network: when you press the button, the network says which are there already (they cost nothing) and what uploading the rest costs; you see the price before you pay.";

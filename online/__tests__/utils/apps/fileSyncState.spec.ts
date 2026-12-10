@@ -507,7 +507,7 @@ describe("the badge of a file's state", () => {
   it("says of a file only in this OS that the OS snapshot uploads it, of a changed file that the network has not got the change, and nothing of an uploaded one", () => {
     expect(syncBadgeOf("notUploaded")).toStrictEqual({
       icon: SYNC_PENDING_ICON,
-      text: "This file is only in this OS, not on the Autonomi network yet. Saving an OS snapshot uploads it.",
+      text: "The OS has no record of this file on the Autonomi network. Saving an OS snapshot keeps its address if the network has it already, for free, or uploads it after showing the price. AutoScan can check it now.",
     });
     expect(syncBadgeOf("changed")).toStrictEqual({
       icon: SYNC_CHANGED_ICON,

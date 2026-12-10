@@ -1,4 +1,5 @@
 import { ReadableStream } from "node:stream/web";
+import { MessageChannel } from "node:worker_threads";
 import { act, StrictMode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { ThemeProvider } from "styled-components";
@@ -49,6 +50,7 @@ import { shareBaseFor, shareUrlFor } from "utils/apps/shareLinks";
 
 
 const DOCS = "/Users/Public/Documents";
+const MTIME = 1_700_000_000_000;
 const NOTES = `${DOCS}/notes.txt`;
 
 const addressOf = (text: string): string =>
@@ -86,6 +88,11 @@ let mockSnapshot: FileSync.SyncSnapshot;
 let mockCatalogItems: CatalogItem[];
 let mockPicked: string[];
 let mockFingerprintFails: boolean;
+let mockChangingOnRead: Set<string>;
+let mockMtimes: Map<string, number>;
+const mockRecordUploaded = jest.fn((_record: SyncRecord) =>
+  Promise.resolve(true)
+);
 const mockOpen = jest.fn();
 const mockClose = jest.fn();
 const mockWriteText = jest.fn((_text: string) => Promise.resolve());
@@ -102,7 +109,20 @@ class MockFingerprinter {
   }
 
   public run(bytes: Uint8Array): Promise<Fingerprint> {
-    return mockRun(bytes);
+    const fingerprint = mockRun(bytes);
+
+    if (
+      bytes.byteOffset === 0 &&
+      bytes.byteLength === bytes.buffer.byteLength
+    ) {
+      const { port1, port2 } = new MessageChannel();
+
+      port1.postMessage(undefined, [bytes.buffer as ArrayBuffer]);
+      port1.close();
+      port2.close();
+    }
+
+    return fingerprint;
   }
 }
 
@@ -180,8 +200,10 @@ jest.mock<Partial<typeof SearchCatalogsModule>>(
   })
 );
 jest.mock<Partial<typeof FileSync>>("utils/apps/fileSync", () => ({
+  recordUploaded: (record: SyncRecord) => mockRecordUploaded(record),
   serverSyncSnapshot: () => mockSnapshot,
   subscribeSync: () => jest.fn(),
+  syncRecordOf: (path: string) => mockSnapshot.records.get(path),
   syncSnapshot: () => mockSnapshot,
 }));
 jest.mock<Partial<typeof FileSystemContext>>("contexts/fileSystem", () => ({
@@ -190,15 +212,25 @@ jest.mock<Partial<typeof FileSystemContext>>("contexts/fileSystem", () => ({
       readFile: (path: string) => {
         const bytes = mockOsFiles.get(path);
 
-        return bytes ? Promise.resolve(bytes) : Promise.reject(new Error(path));
+        if (bytes && mockChangingOnRead.has(path)) {
+          mockMtimes.set(path, (mockMtimes.get(path) ?? MTIME) + 1);
+        }
+
+        return bytes
+          ? Promise.resolve(Buffer.from(Uint8Array.from(bytes).buffer))
+          : Promise.reject(new Error(path));
       },
-      stat: (path: string) =>
-        mockOsFiles.has(path) || mockFolders.has(path)
-          ? Promise.resolve({
-              isDirectory: () => mockFolders.has(path),
-              size: mockOsFiles.get(path)?.length ?? 0,
-            })
-          : Promise.reject(new Error(path)),
+      stat: (path: string) => {
+        if (!mockOsFiles.has(path) && !mockFolders.has(path)) {
+          return Promise.reject(new Error(path));
+        }
+
+        return Promise.resolve({
+          isDirectory: () => mockFolders.has(path),
+          mtimeMs: mockMtimes.get(path) ?? MTIME,
+          size: mockOsFiles.get(path)?.length ?? 0,
+        });
+      },
     }) as unknown as ReturnType<typeof FileSystemContext.useFileSystemActions>,
 }));
 jest.mock<Partial<typeof ProcessContext>>("contexts/process", () => ({
@@ -354,6 +386,8 @@ describe("the AutoScan window", () => {
     mockCatalogItems = [];
     mockPicked = [];
     mockFingerprintFails = false;
+    mockChangingOnRead = new Set();
+    mockMtimes = new Map();
     Object.defineProperty(navigator, "clipboard", {
       configurable: true,
       value: { writeText: mockWriteText },
@@ -638,5 +672,75 @@ describe("the AutoScan window", () => {
     await click(button(CLEAR_TEXT));
 
     expect(cards()).toHaveLength(0);
+  });
+
+  describe("a file of the OS found as a public file", () => {
+    it("is recorded at its address when the OS had no record of it, as a download is: its badge goes", async () => {
+      jest.spyOn(Date, "now").mockReturnValue(1_800_000_000_000);
+      putFile(NOTES, "my notes");
+      mockNetwork.public.set(addressOf("my notes"), 8);
+      await render({ url: NOTES });
+
+      expect(cardText()).toContain(FOUND_TEXT);
+      expect(mockRecordUploaded.mock.calls).toStrictEqual([
+        [
+          {
+            address: addressOf("my notes"),
+            blake3: fingerprintOf("my notes").blake3,
+            contentType: "text/plain",
+            mtimeMs: MTIME,
+            name: "notes.txt",
+            path: NOTES,
+            size: 8,
+            uploadedAt: 1_800_000_000_000,
+          },
+        ],
+      ]);
+    });
+
+    it("leaves a file the OS has a record of as it is: a private upload's key stays", async () => {
+      const record: SyncRecord = {
+        blake3: "0".repeat(64),
+        contentType: "text/plain",
+        dataMap: "AAAA",
+        mtimeMs: 1,
+        name: "notes.txt",
+        path: NOTES,
+        size: 8,
+        uploadedAt: 2,
+      };
+
+      mockSnapshot = { loaded: true, records: new Map([[NOTES, record]]) };
+      putFile(NOTES, "my notes");
+      mockNetwork.public.set(addressOf("my notes"), 8);
+      await render({ url: NOTES });
+
+      expect(cardText()).toContain(FOUND_TEXT);
+      expect(mockRecordUploaded).not.toHaveBeenCalled();
+    });
+
+    it("records no file of this computer, none changed while it was read, none of the OS's own data and none not found", async () => {
+      const changed = `${DOCS}/changed.txt`;
+      const appData = "/AppData/app-notes/notes.txt";
+      const absent = `${DOCS}/absent.txt`;
+
+      putFile(changed, "changed notes");
+      mockChangingOnRead.add(changed);
+      putFile(appData, "app notes");
+      putFile(absent, "nowhere notes");
+      for (const text of ["my notes", "changed notes", "app notes"]) {
+        mockNetwork.public.set(addressOf(text), Buffer.byteLength(text));
+      }
+      mockPicked = [changed, appData, absent];
+      await render();
+      await chooseOnComputer([new File(["my notes"], "notes.txt")]);
+      await click(button(CHOOSE_IN_OS_TEXT));
+      await settle();
+
+      expect(
+        cards().map((card) => card.textContent?.includes(FOUND_TEXT))
+      ).toStrictEqual([true, true, true, false]);
+      expect(mockRecordUploaded).not.toHaveBeenCalled();
+    });
   });
 });

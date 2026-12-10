@@ -8,6 +8,7 @@ import {
   NOT_ADDRESSED_TEXT,
   privateDataMapOf,
   readBlob,
+  recordFound,
   type ScanItem,
   type ScanOutcome,
   sizeProblemOf,
@@ -111,8 +112,10 @@ const useAutoScan = (): AutoScan => {
       });
 
       let bytes: Uint8Array;
+      let seenAt: number | undefined;
 
       try {
+        if (!item.file && item.path) seenAt = (await stat(item.path)).mtimeMs;
         bytes = item.file
           ? await readBlob(item.file, (readFraction) =>
               update(item.key, { readFraction })
@@ -122,15 +125,16 @@ const useAutoScan = (): AutoScan => {
         return { outcome: { kind: "failed", text: UNREADABLE_TEXT } };
       }
 
-      const problem = sizeProblemOf(bytes.length);
+      const readSize = bytes.length;
+      const problem = sizeProblemOf(readSize);
 
-      if (problem) return { problem, size: bytes.length };
+      if (problem) return { problem, size: readSize };
       if (signal.aborted) {
         return { outcome: { kind: "failed", text: STOPPED_TEXT } };
       }
 
       update(item.key, {
-        size: bytes.length,
+        size: readSize,
         step: "addressing",
         stepAt: Date.now(),
       });
@@ -152,6 +156,13 @@ const useAutoScan = (): AutoScan => {
       update(item.key, { fingerprint, step: "public", stepAt: Date.now() });
 
       const atAddress = await ask(fingerprint.address, signal);
+
+      if (atAddress.kind === "found" && item.path && seenAt !== undefined) {
+        await recordFound(stat, item.path, fingerprint, {
+          mtimeMs: seenAt,
+          size: readSize,
+        });
+      }
 
       if (atAddress.kind !== "absent") {
         return { fingerprint, outcome: atAddress };
@@ -178,7 +189,7 @@ const useAutoScan = (): AutoScan => {
 
       return { fingerprint, outcome };
     },
-    [ask, readFile, update]
+    [ask, readFile, stat, update]
   );
   const pump = useCallback(async (): Promise<void> => {
     if (busyRef.current) return;

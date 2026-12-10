@@ -779,7 +779,7 @@ describe("autonomi files in the file system", () => {
       });
       expect(pictureOf(SYNC_PENDING_ICON)?.title).toBe(NOT_UPLOADED_TEXT);
       expect(NOT_UPLOADED_TEXT).toBe(
-        "This file is only in this OS, not on the Autonomi network yet. Saving an OS snapshot uploads it."
+        "The OS has no record of this file on the Autonomi network. Saving an OS snapshot keeps its address if the network has it already, for free, or uploads it after showing the price. AutoScan can check it now."
       );
       expect(pictureOf(SYNC_CHANGED_ICON)).toBeUndefined();
     });

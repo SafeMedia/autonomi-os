@@ -1,9 +1,15 @@
+import { basename } from "path";
 import { type SearchEntry } from "components/apps/AutonomiBrowser/search";
 import { CHUNK_RECORD_LENGTH, encodeDataMap } from "utils/apps/antManifest";
-import { type SyncRecord } from "utils/apps/fileSync";
+import { isAppDataPath } from "utils/apps/fileHandles";
+import {
+  recordUploaded,
+  type SyncRecord,
+  syncRecordOf,
+} from "utils/apps/fileSync";
 import { isTouchDevice } from "utils/apps/largeUploads";
 import { isPrivateUpload } from "utils/apps/uploadedFile";
-import { getFormattedSize } from "utils/functions";
+import { getFormattedSize, getMimeType } from "utils/functions";
 
 
 export const MIN_SCAN_BYTES = 3;
@@ -223,6 +229,36 @@ export const recordFactsOf = (
       uploadedAt: record.uploadedAt,
     }))
     .sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
+
+export const recordFound = async (
+  stat: (path: string) => Promise<{ mtimeMs: number; size: number }>,
+  path: string,
+  { address, blake3 }: Pick<Fingerprint, "address" | "blake3">,
+  seen: { mtimeMs: number; size: number }
+): Promise<boolean> => {
+  try {
+    if (isAppDataPath(path) || syncRecordOf(path)) return false;
+
+    const stats = await stat(path);
+
+    if (stats.size !== seen.size || stats.mtimeMs !== seen.mtimeMs) {
+      return false;
+    }
+
+    return await recordUploaded({
+      address,
+      blake3,
+      contentType: getMimeType(path) || "application/octet-stream",
+      mtimeMs: stats.mtimeMs,
+      name: basename(path),
+      path,
+      size: stats.size,
+      uploadedAt: Date.now(),
+    });
+  } catch {
+    return false;
+  }
+};
 
 export const recordText = ({ path, private: isPrivate }: RecordFact): string =>
   isPrivate

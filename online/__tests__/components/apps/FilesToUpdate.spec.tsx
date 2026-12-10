@@ -2123,7 +2123,7 @@ describe("the Files to update window", () => {
           ({ textContent }) => textContent
         ),
       ]).toStrictEqual([
-        ["Only in this OS (51)", "Changed since upload (1)"],
+        ["Not known to be on the network (51)", "Changed since upload (1)"],
         PAGE_SIZE + 1,
         ["1–50 of 51"],
       ]);
@@ -2223,7 +2223,7 @@ describe("the Files to update window", () => {
       ]);
       expect([footerStatus(), STATE_TEXTS.notUploaded]).toStrictEqual([
         "2 files, 19 bytes",
-        "Only in this OS",
+        "Not known to be on the network",
       ]);
     });
 
@@ -2232,7 +2232,7 @@ describe("the Files to update window", () => {
       await render({ snapshot: true });
 
       expect(groupHeadings()).toStrictEqual([
-        "Only in this OS (1)",
+        "Not known to be on the network (1)",
         "Changed since upload (1)",
       ]);
       expect(groupHeading("changed", 2)).toBe("Changed since upload (2)");
@@ -2362,7 +2362,7 @@ describe("the Files to update window", () => {
       await render({ snapshot: true });
 
       expect(groupHeadings()).toStrictEqual([
-        "Only in this OS (1)",
+        "Not known to be on the network (1)",
         "Changed since upload (2)",
       ]);
       expect([names(), boxOf(A).checked]).toStrictEqual([
