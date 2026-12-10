@@ -5,9 +5,11 @@ export const DOWNLOAD_FILE_LABEL = "Download File";
 export const DOWNLOAD_TITLE = "Download from Autonomi";
 export const ADDRESS_LABEL = "Address";
 export const ADDRESS_NOTE =
-  "A file's address (64 hex digits), an autonomi:// link, or a share link to the file.";
+  "A file's address (64 hex digits), an autonomi:// link, a share link to the file, or a private link (ant://manifest/…).";
 export const NOT_ADDRESS_TEXT =
-  "That is not an Autonomi address: 64 hex digits, an autonomi:// link, or a share link to the file.";
+  "That is not an Autonomi address: 64 hex digits, an autonomi:// link, a share link to the file, or a private link.";
+export const NOT_LINK_TEXT =
+  "This link could not be read: part of it may have been lost when it was copied.";
 export const DROP_TEXT = "Or drop an Autonomi file here";
 export const DROP_NOTE =
   "A .ant file, from this computer or from this OS, holds a file's address or a private file's key; or choose one:";

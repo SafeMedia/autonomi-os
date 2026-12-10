@@ -3,7 +3,7 @@
   "title": "Autonomi OS developer docs",
   "description": "Build apps for Autonomi OS, host the OS yourself, and teach an AI agent to do the first.",
   "vars": {
-    "osImage": "safemedia/autonomi-os:2026.12.09.3"
+    "osImage": "safemedia/autonomi-os:2026.12.10.2"
   },
   "sections": [
     {

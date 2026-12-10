@@ -2,18 +2,16 @@ import { basename, join } from "path";
 import { iterateFileName } from "components/system/Files/FileManager/functions";
 import {
   ANT_EXTENSION,
-  type AntManifest,
   decodeManifest,
   encodeManifest,
-  portableAntName,
   singleSourceOf,
 } from "utils/apps/antManifest";
 import { type UploadVisibility } from "utils/apps/autonomiUpload";
 import { recordUploaded } from "utils/apps/fileSync";
 import {
-  antSourceOf,
   isPrivateUpload,
   type UploadedFile,
+  uploadedFileManifest,
   uploadedFileOf,
   uploadedFileOfSource,
   uploadKeyOf,
@@ -86,7 +84,14 @@ export const FILE_GONE_TEXT = (visibility: UploadVisibility): string =>
   `The file was no longer there when the upload ended, so no ${keyWordOf(visibility)} was kept with it.`;
 export const PRIVATE_UPLOADED_TEXT = "Uploaded as a private file.";
 export const PRIVATE_ANT_TEXT =
-  "It can be opened and shared only through its Autonomi file.";
+  "It can be opened and shared only through its private link or its Autonomi file, which hold its key.";
+export const PRIVATE_LINK_TEXT = "Private link:";
+export const PRIVATE_LINK_NOTE =
+  "Whoever has this link can read the file, as with its Autonomi file: share it only with whoever should have the file. The Autonomi Browser opens it, and so does the Autonomi command line (ant manifest download).";
+export const UPLOADED_PRIVATE_DONE_TEXT =
+  "It is on Autonomi as a private file. To share it by a link as well, choose Public: the price is asked first.";
+export const UPLOADED_PUBLIC_DONE_TEXT =
+  "It is on Autonomi as a public file, readable by anyone with its address: uploading it again would change nothing.";
 export const EMPTY_FILE_TEXT =
   "This file is empty: there is nothing to upload.";
 export const TOO_SMALL_TEXT = `A file of fewer than ${MIN_UPLOAD_BYTES} bytes cannot be uploaded.`;
@@ -130,7 +135,8 @@ export const SAVE_ALL_ANT_TEXT = "Save Autonomi files";
 export const SAVE_ALL_ANT_TITLE =
   "Save a small file (.ant) for each file uploaded whose address or key is kept nowhere else";
 export const NO_ADDRESSES_TEXT =
-  "Private files have no address to copy: their keys are in their Autonomi files.";
+  "Private files have no address to copy: Copy link on a file's row copies its private link, which holds its key, as its Autonomi file does.";
+export const COPY_LINK_TEXT = "Copy link";
 export const BULK_AFTER_TEXT = (
   osCount: number,
   otherCount: number,
@@ -365,25 +371,6 @@ export const freeAntPath = async (
   }
 
   throw new Error("No free name for the Autonomi file");
-};
-
-export const uploadedFileManifest = (
-  name: string,
-  size: number,
-  uploaded: UploadedFile
-): AntManifest => {
-  const path =
-    portableAntName(name) ?? (isPrivateUpload(uploaded) ? "file" : undefined);
-
-  return {
-    entries: [
-      {
-        ...(path !== undefined && { path }),
-        size,
-        source: antSourceOf(uploaded),
-      },
-    ],
-  };
 };
 
 export const saveAutonomiFile = async (

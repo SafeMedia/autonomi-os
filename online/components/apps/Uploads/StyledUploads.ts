@@ -5,6 +5,8 @@ import { DEFAULT_SCROLLBAR_WIDTH } from "utils/constants";
 
 const ACCENT = "rgb(0 120 215)";
 const FAINT_RULE = "rgb(240 240 240)";
+const RULE = "rgb(225 225 225)";
+const BORDER = "rgb(173 173 173)";
 const MUTED = "#555";
 const FAILED = "rgb(176 32 32)";
 
@@ -73,6 +75,116 @@ const StyledUploads = styled.div`
         outline: 1px solid ${ACCENT};
       }
     }
+  }
+
+  > .tabs {
+    border-bottom: 1px solid ${RULE};
+    display: flex;
+    flex-shrink: 0;
+    gap: 4px;
+    padding: 0 12px;
+
+    button {
+      background-color: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      color: ${MUTED};
+      cursor: pointer;
+      font: inherit;
+      height: 32px;
+      padding: 0 8px;
+
+      &:hover {
+        color: #000;
+      }
+
+      &[aria-selected="true"] {
+        border-bottom-color: ${ACCENT};
+        color: #000;
+        font-weight: 600;
+      }
+
+      &:focus-visible {
+        outline: 2px solid ${ACCENT};
+        outline-offset: -2px;
+      }
+    }
+  }
+
+  > .pane {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .files-bar {
+    align-items: center;
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    padding: 8px 12px 4px;
+  }
+
+  .kinds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+
+    button {
+      background-color: #fff;
+      border: 1px solid ${BORDER};
+      border-radius: 11px;
+      color: #000;
+      cursor: pointer;
+      font: inherit;
+      height: 22px;
+      padding: 0 9px;
+
+      &:hover {
+        background-color: rgb(229 241 251);
+        border-color: ${ACCENT};
+      }
+
+      &[aria-pressed="true"] {
+        background-color: ${ACCENT};
+        border-color: ${ACCENT};
+        color: #fff;
+      }
+
+      &:focus-visible {
+        outline: 2px solid ${ACCENT};
+        outline-offset: 1px;
+      }
+    }
+
+    .count {
+      font-variant-numeric: tabular-nums;
+      margin-left: 5px;
+      opacity: 80%;
+    }
+  }
+
+  .find {
+    border: 1px solid ${BORDER};
+    flex: 1 1 100px;
+    font: inherit;
+    height: 21px;
+    max-width: 200px;
+    min-width: 0;
+    padding: 0 6px;
+  }
+
+  .refresh {
+    margin-left: auto;
+  }
+
+  .looking,
+  .note {
+    color: ${MUTED};
+    flex-shrink: 0;
+    padding: 0 12px 4px;
   }
 
   .list {
@@ -149,6 +261,12 @@ const StyledUploads = styled.div`
     white-space: nowrap;
   }
 
+  .head .count {
+    color: ${MUTED};
+    flex-shrink: 0;
+    font-size: 11px;
+  }
+
   .cancel {
     background-color: transparent;
     border: 0;
@@ -219,6 +337,28 @@ const StyledUploads = styled.div`
     user-select: all;
   }
 
+  .places {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    li {
+      align-items: center;
+      display: flex;
+      gap: 6px;
+    }
+
+    .where {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
+  .unread {
+    color: ${MUTED};
+    font-size: 11px;
+  }
+
   .private {
     border: 1px solid rgb(173 173 173);
     border-radius: 3px;
@@ -230,7 +370,9 @@ const StyledUploads = styled.div`
 
   .actions button,
   .address button,
+  .places button,
   .clear,
+  .refresh,
   .more button {
     background-color: rgb(225 225 225);
     border: 1px solid rgb(173 173 173);

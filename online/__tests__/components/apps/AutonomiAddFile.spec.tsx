@@ -21,6 +21,7 @@ import {
   CHANGED_WHILE_READ_TEXT,
   contentTypeOf,
   COPY_ALL_TEXT,
+  COPY_LINK_TEXT,
   DROP_NOTE,
   DROP_TEXT,
   dropEffectFor,
@@ -38,6 +39,8 @@ import {
   OS_DOCUMENT_TEXT,
   PRIVATE_ANT_TEXT,
   PRIVATE_BEFORE_TEXT,
+  PRIVATE_LINK_NOTE,
+  PRIVATE_LINK_TEXT,
   PRIVATE_UPLOADED_TEXT,
   PUBLIC_BEFORE_TEXT,
   publicBeforeFilesText,
@@ -49,6 +52,8 @@ import {
   TOO_SMALL_TEXT,
   UNREADABLE_FILE_TEXT,
   UPLOAD_ALL_TEXT,
+  UPLOADED_PRIVATE_DONE_TEXT,
+  UPLOADED_PUBLIC_DONE_TEXT,
   VISIBILITY_NOTES,
 } from "components/apps/AutonomiAddFile/functions";
 import {
@@ -82,6 +87,7 @@ import {
   singleFileManifest,
   singleSourceOf,
 } from "utils/apps/antManifest";
+import { manifestBytesOf } from "utils/apps/autonomiLinks";
 import type * as AutonomiSource from "utils/apps/autonomiSource";
 import {
   answerListBackup,
@@ -1062,6 +1068,11 @@ const chooseInOs = async (path: string): Promise<void> => {
 const antPaths = (): string[] =>
   [...mockOsFiles.keys()].filter((path) => path.endsWith(".ant"));
 
+const copyLinks = (): HTMLButtonElement[] =>
+  [...container.querySelectorAll("button")].filter(
+    (element) => element.textContent?.trim() === COPY_LINK_TEXT
+  );
+
 const deletes = (): string[] =>
   mockFsLog.filter((entry) => entry.startsWith("delete"));
 
@@ -1707,6 +1718,30 @@ describe("the Add files to Autonomi window", () => {
       ]).toStrictEqual([undefined, true]);
     });
 
+    it("copies one private file's link from its row, the bytes of its Autonomi file, for that file alone", async () => {
+      await twoComputerFiles();
+      await click(field("Private"));
+      await click(button(UPLOAD_ALL_TEXT(2)));
+      await settleBatch();
+      await answerSnapshot("Pay");
+      await settleBatch();
+
+      expect(copyLinks()).toHaveLength(2);
+
+      await click(copyLinks()[0]);
+
+      expect(mockWriteText).toHaveBeenCalledTimes(1);
+      expect(manifestBytesOf(mockWriteText.mock.calls[0][0])).toStrictEqual(
+        new Uint8Array(
+          mockOsFiles.get(`${DESKTOP_PATH}/photo.jpg.ant`) as Buffer
+        )
+      );
+      expect([copyLinks().length, findButton("Copied")]).toStrictEqual([
+        1,
+        expect.anything(),
+      ]);
+    });
+
     it("keeps the record of a file of the OS among them and backs the list up once; Save Autonomi files writes the others' .ant files beside it", async () => {
       mockPutFile(OS_FILE, OS_BYTES);
       await render({ url: OS_FILE });
@@ -2335,6 +2370,32 @@ describe("the Add files to Autonomi window", () => {
   });
 
   describe("once uploaded", () => {
+    it("turns Upload to Autonomi off once the file went up private, and on again when Public is chosen, for a public copy", async () => {
+      await uploadOsFilePrivately();
+      await click(button("Pay"));
+
+      expect(button("Upload to Autonomi").disabled).toBe(true);
+      expect(container.textContent).toContain(UPLOADED_PRIVATE_DONE_TEXT);
+
+      await click(field("Public"));
+
+      expect(button("Upload to Autonomi").disabled).toBe(false);
+      expect(container.textContent).not.toContain(UPLOADED_PRIVATE_DONE_TEXT);
+    });
+
+    it("keeps Upload to Autonomi off once the file went up public, whichever is chosen, as nothing would change", async () => {
+      await uploadComputerFile();
+      await click(button("Pay"));
+
+      expect(button("Upload to Autonomi").disabled).toBe(true);
+      expect(container.textContent).toContain(UPLOADED_PUBLIC_DONE_TEXT);
+
+      await click(field("Private"));
+
+      expect(button("Upload to Autonomi").disabled).toBe(true);
+      expect(container.textContent).toContain(UPLOADED_PUBLIC_DONE_TEXT);
+    });
+
     it("shows the address, to select, with Copy and Open", async () => {
       await uploadComputerFile();
       await click(button("Pay"));
@@ -2419,21 +2480,57 @@ describe("the Add files to Autonomi window", () => {
       expect(container.textContent).toContain(PRIVATE_BEFORE_TEXT);
     });
 
-    it("says a private file was uploaded, with no address to show, copy or open, and offers its Autonomi file, which holds its key", async () => {
+    it("says a private file was uploaded, with no address, and offers its private link and its Autonomi file, which hold its key", async () => {
       await uploadOsFilePrivately();
       await click(button("Pay"));
 
-      expect(statusLine()).toContain(
-        `${PRIVATE_UPLOADED_TEXT}${PRIVATE_ANT_TEXT}`
+      const link = container.querySelector<HTMLInputElement>(
+        'input[aria-label="Private link"]'
       );
-      expect(container.querySelector("input.address")).toBeNull();
-      expect([findButton("Copy"), findButton("Open")]).toStrictEqual([
-        undefined,
-        undefined,
+
+      expect(statusLine()).toContain(
+        `${PRIVATE_UPLOADED_TEXT}${PRIVATE_ANT_TEXT}${PRIVATE_LINK_TEXT}CopyOpen${PRIVATE_LINK_NOTE}`
+      );
+      expect(
+        container.querySelector('input[aria-label="Autonomi address"]')
+      ).toBeNull();
+      expect([
+        link?.readOnly,
+        link?.value.startsWith("ant://manifest/"),
+      ]).toStrictEqual([true, true]);
+      expect(
+        decodeManifest(manifestBytesOf(link?.value) as Uint8Array).entries
+      ).toMatchObject([
+        {
+          path: "report.pdf",
+          size: OS_BYTES.length,
+          source: { kind: "embedded" },
+        },
       ]);
       expect(button(SAVE_ANT_TEXT).title).toBe(
         "Save a small file (.ant) that holds this file's key"
       );
+    });
+
+    it("copies a private file's link, which carries the bytes of its Autonomi file, and opens it in the Autonomi Browser", async () => {
+      await uploadOsFilePrivately();
+      await click(button("Pay"));
+
+      const link = container.querySelector<HTMLInputElement>(
+        'input[aria-label="Private link"]'
+      )?.value;
+
+      await click(button("Copy"));
+      await click(button("Open"));
+      await saveAnt();
+
+      expect(mockWriteText).toHaveBeenCalledWith(link);
+      expect(findButton("Copied")).toBeDefined();
+      expect(mockOpen).toHaveBeenCalledWith("AutonomiBrowser", { url: link });
+      expect(antPaths()).toHaveLength(1);
+      expect(
+        new Uint8Array(mockOsFiles.get(antPaths()[0]) as Buffer)
+      ).toStrictEqual(manifestBytesOf(link));
     });
 
     it("keeps a private file of the OS where it is, its key in its record in place of an address", async () => {

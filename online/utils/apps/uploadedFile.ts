@@ -1,7 +1,9 @@
 import {
+  type AntManifest,
   type AntSource,
   decodeDataMap,
   encodeDataMap,
+  portableAntName,
 } from "utils/apps/antManifest";
 
 
@@ -83,3 +85,22 @@ export const uploadedFileOfSource = (source: AntSource): UploadedFile =>
   source.kind === "public"
     ? { address: source.address }
     : privateUploadOf(encodeDataMap(source));
+
+export const uploadedFileManifest = (
+  name: string,
+  size: number,
+  uploaded: UploadedFile
+): AntManifest => {
+  const path =
+    portableAntName(name) ?? (isPrivateUpload(uploaded) ? "file" : undefined);
+
+  return {
+    entries: [
+      {
+        ...(path !== undefined && { path }),
+        size,
+        source: antSourceOf(uploaded),
+      },
+    ],
+  };
+};

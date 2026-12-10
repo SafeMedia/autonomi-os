@@ -19,6 +19,7 @@ import {
   LINK_TEXT,
   NOT_ADDRESS_TEXT,
   NOT_ANT_TEXT,
+  NOT_LINK_TEXT,
   notSavedText,
   OPEN_FOLDER_LABEL,
   PRIVATE_FILE_TEXT,
@@ -44,7 +45,7 @@ import type * as SessionContext from "contexts/session";
 import type * as IconModule from "styles/common/Icon";
 import defaultTheme from "styles/defaultTheme";
 import { encodeManifest, singleFileManifest } from "utils/apps/antManifest";
-import { shortAddress } from "utils/apps/autonomiLinks";
+import { manifestLinkOf, shortAddress } from "utils/apps/autonomiLinks";
 import type * as AutonomiSource from "utils/apps/autonomiSource";
 import {
   autonomiDownloadError,
@@ -459,6 +460,41 @@ describe("the Download from Autonomi window, and what it works out", () => {
         [NOT_ADDRESS_TEXT],
         0,
       ]);
+    });
+
+    it("takes a private link pasted in the field: the file it carries, by its key, under its name", async () => {
+      await mount();
+      await type(
+        addressField(),
+        ` ${manifestLinkOf(new Uint8Array(PRIVATE_ANT))} `
+      );
+
+      expect([
+        nameField().value,
+        chosen()?.includes(PRIVATE_FILE_TEXT),
+        chosen()?.includes(TYPED_TEXT),
+      ]).toStrictEqual(["secret.bin", true, true]);
+
+      await click(DOWNLOAD_LABEL);
+
+      const [[ref]] = mockDownload.mock.calls;
+
+      expect([
+        isPrivateFileRef(ref),
+        mockFiles.get(`${DOWNLOADS_FOLDER}/secret.bin`),
+      ]).toStrictEqual([true, Buffer.from(PNG)]);
+    });
+
+    it("says a private link cut short could not be read, and lets go of the file a link chose before", async () => {
+      await mount();
+      await type(addressField(), manifestLinkOf(new Uint8Array(PRIVATE_ANT)));
+      await type(addressField(), "ant://manifest/AQIDB");
+
+      expect([
+        chosen(),
+        alerts(),
+        addressField().getAttribute("aria-invalid"),
+      ]).toStrictEqual([undefined, [NOT_LINK_TEXT], "true"]);
     });
 
     it("opened by a link to the OS, starts at the file it names, under the name the link gives it", async () => {

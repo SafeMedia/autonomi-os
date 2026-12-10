@@ -1,7 +1,7 @@
 $ErrorActionPreference = "Stop"
-$Version = "0.1.1"
+$Version = "0.1.3"
 $Base = if ($env:AUTONOMI_OS_BASE) { $env:AUTONOMI_OS_BASE } else { "https://safemedia.com/downloads" }
-$Hashes = @{ "windows-x64" = "c5297729f83f9cfa1dbfe802b8281ecb67ae8fc7f8919deeabec57341eaf10a2"; "windows-arm64" = "7123de89e27bf3ab8ea7fb55003d37786a5de9eeba1cc1874db8e6e4de232b53" }
+$Hashes = @{ "windows-x64" = "91b7bcca1d814e5a35ea6bfc1080d2c894d9d426b9866a36f24261251881647f"; "windows-arm64" = "b2df1bada6d538b3497d05acdd2632aa7c8142caee2af8fe156abc664845995e" }
 $Platform = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "windows-arm64" } else { "windows-x64" }
 $Sha = $Hashes[$Platform]
 if (-not $Version -or -not $Sha) { throw "There is no build for $Platform yet. The online version is at https://safemedia.com/autonomi-os/" }

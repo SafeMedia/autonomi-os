@@ -34,6 +34,7 @@ import {
   NAME_PLACEHOLDER,
   NOT_ADDRESS_TEXT,
   NOT_ANT_TEXT,
+  NOT_LINK_TEXT,
   ONE_FILE_TEXT,
   OPEN_FOLDER_LABEL,
   PRIVATE_FILE_TEXT,
@@ -48,6 +49,7 @@ import {
   type ComputerHow,
   downloadAndSave,
   type DownloadStep,
+  fileOfManifestLink,
   nameProblemOf,
   PRIVATE_NAME,
   readComputerAntFile,
@@ -68,7 +70,11 @@ import { useProcess, useProcessesActions } from "contexts/process";
 import { useForegroundId } from "contexts/session";
 import Icon from "styles/common/Icon";
 import { ANT_EXTENSION, isAntFile } from "utils/apps/antManifest";
-import { autonomiAddressOf, shortAddress } from "utils/apps/autonomiLinks";
+import {
+  autonomiAddressOf,
+  isManifestLink,
+  shortAddress,
+} from "utils/apps/autonomiLinks";
 import { isAppDataPath } from "utils/apps/fileHandles";
 import { type LaunchLink } from "utils/apps/protocol";
 import { isPrivateUpload, type UploadedFile } from "utils/apps/uploadedFile";
@@ -278,6 +284,10 @@ const AutonomiDownload: FC<ComponentProcessProps> = ({ id }) => {
       if (controllerRef.current) return;
 
       const named = addressFieldOf(value);
+      const linked = named || !isManifestLink(value) ? undefined : value.trim();
+      const read = linked ? fileOfManifestLink(linked) : undefined;
+
+      if (read && "text" in read) setProblem(read.text);
 
       if (named) {
         if (named.address === namedRef.current) return;
@@ -288,6 +298,11 @@ const AutonomiDownload: FC<ComponentProcessProps> = ({ id }) => {
           from: { kind: "typed" },
           ...(named.name && { name: named.name }),
         });
+      } else if (linked && read && !("text" in read)) {
+        if (linked === namedRef.current) return;
+
+        namedRef.current = linked;
+        choose({ file: read.file, from: { kind: "typed" }, name: read.name });
       } else if (namedRef.current) {
         namedRef.current = undefined;
         setSource((current) =>
@@ -451,7 +466,9 @@ const AutonomiDownload: FC<ComponentProcessProps> = ({ id }) => {
 
       const dragged = dataTransfer.getData("text/plain");
 
-      if (addressFieldOf(dragged)) takeText(dragged.trim());
+      if (addressFieldOf(dragged) || isManifestLink(dragged)) {
+        takeText(dragged.trim());
+      }
     },
     [chooseComputerAnt, chooseOsAnt, takeText]
   );
@@ -592,7 +609,11 @@ const AutonomiDownload: FC<ComponentProcessProps> = ({ id }) => {
           <input
             ref={addressRef}
             aria-describedby={`${fieldsId}-address-note`}
-            aria-invalid={problem === NOT_ADDRESS_TEXT ? true : undefined}
+            aria-invalid={
+              problem === NOT_ADDRESS_TEXT || problem === NOT_LINK_TEXT
+                ? true
+                : undefined
+            }
             disabled={busy}
             id={`${fieldsId}-address`}
             onChange={({ target }) => takeText(target.value)}

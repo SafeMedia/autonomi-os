@@ -11,6 +11,24 @@ import Uploads, {
   START_NEW_LIST,
   UPLOADS_PAGE,
 } from "components/apps/Uploads";
+import {
+  filesCountText,
+  LINK_REFUSED_TEXT,
+  UNREAD_TEXTS,
+  uploadedFromText,
+} from "components/apps/Uploads/MyFileRow";
+import {
+  FIND_LABEL,
+  LINK_NOTE,
+  LOOK_AGAIN_MS,
+  LOOKING_TEXT,
+  MY_FILES_EMPTY_TEXT,
+  MY_FILES_PAGE,
+  MY_FILES_TITLE,
+  noMatchText,
+  NONE_SHOWN_TEXTS,
+  REFRESH_TEXT,
+} from "components/apps/Uploads/MyFiles";
 import useOpenUploads from "components/apps/Uploads/useOpenUploads";
 import {
   PRIVATE_TEXT,
@@ -21,10 +39,34 @@ import type * as ProcessContext from "contexts/process";
 import processDirectory from "contexts/process/directory";
 import type * as SessionContext from "contexts/session";
 import defaultTheme from "styles/defaultTheme";
-import { CHUNK_RECORD_LENGTH, encodeDataMap } from "utils/apps/antManifest";
-import { shortAddress } from "utils/apps/autonomiLinks";
+import {
+  CHUNK_RECORD_LENGTH,
+  decodeManifest,
+  encodeDataMap,
+  encodeManifest,
+  singleSourceOf,
+} from "utils/apps/antManifest";
+import {
+  manifestBytesOf,
+  manifestLinkOf,
+  privateLinkOf,
+  shortAddress,
+} from "utils/apps/autonomiLinks";
 import type * as AutonomiUpload from "utils/apps/autonomiUpload";
-import { privateUploadOf } from "utils/apps/uploadedFile";
+import {
+  recordUploaded,
+  resetSyncRecords,
+  setSyncStorage,
+  type SyncRecord,
+} from "utils/apps/fileSync";
+import type * as PrivateAntFiles from "utils/apps/privateAntFiles";
+import { type ListedAntFile } from "utils/apps/privateAntFiles";
+import {
+  privateUploadOf,
+  type UploadedFile,
+  uploadedFileManifest,
+  uploadedFileOfSource,
+} from "utils/apps/uploadedFile";
 import {
   AUTONOMI_UPLOADS_HISTORY,
   finishUpload,
@@ -89,6 +131,19 @@ jest.mock<Partial<typeof AutonomiUpload>>("utils/apps/autonomiUpload", () => ({
     ...args: Parameters<typeof AutonomiUpload.resumeLeftUpload>
   ) => mockResumeLeftUpload(...args),
 }));
+const mockListAntFiles = jest.fn<
+  ReturnType<typeof PrivateAntFiles.listAntFiles>,
+  Parameters<typeof PrivateAntFiles.listAntFiles>
+>();
+
+jest.mock<Partial<typeof PrivateAntFiles>>(
+  "utils/apps/privateAntFiles",
+  () => ({
+    ...jest.requireActual<typeof PrivateAntFiles>("utils/apps/privateAntFiles"),
+    listAntFiles: (...args: Parameters<typeof PrivateAntFiles.listAntFiles>) =>
+      mockListAntFiles(...args),
+  })
+);
 jest.mock<Partial<typeof FileSystemContext>>("contexts/fileSystem", () => ({
   useFileSystemActions: () =>
     ({
@@ -273,24 +328,46 @@ const historyOf = (count: number): string =>
     }))
   );
 
+const distinctHistoryOf = (count: number): string =>
+  JSON.stringify(
+    Array.from({ length: count }, (_, index) => ({
+      address: index.toString(16).padStart(64, "0"),
+      finishedAt: T0 - 100_000 + index,
+      id: `d${index}`,
+      name: `${index}.png`,
+      size: 10,
+      source: "Paint",
+      startedAt: T0 - 200_000,
+      state: "uploaded",
+      statusText: "Uploaded.",
+    }))
+  );
+
+const memoryStorage = (): UploadsStorage => ({
+  exists: (path) => Promise.resolve(mockFiles.has(path)),
+  mkdirRecursive: () => Promise.resolve(),
+  readFile: (path) => Promise.resolve(Buffer.from(mockFiles.get(path) ?? "")),
+  updateFolder: () => Promise.resolve(),
+  writeFile: (path, data) => {
+    mockFiles.set(path, data.toString());
+
+    return Promise.resolve(true);
+  },
+});
+
+const giveStorage = (): void => {
+  const storage = memoryStorage();
+
+  setUploadsStorage(storage);
+  setSyncStorage(storage);
+};
+
 const keptHistory = async (
   count: number,
   text = historyOf(count)
 ): Promise<void> => {
-  const storage: UploadsStorage = {
-    exists: (path) => Promise.resolve(mockFiles.has(path)),
-    mkdirRecursive: () => Promise.resolve(),
-    readFile: (path) => Promise.resolve(Buffer.from(mockFiles.get(path) ?? "")),
-    updateFolder: () => Promise.resolve(),
-    writeFile: (path, data) => {
-      mockFiles.set(path, data.toString());
-
-      return Promise.resolve(true);
-    },
-  };
-
   mockFiles.set(AUTONOMI_UPLOADS_HISTORY, text);
-  setUploadsStorage(storage);
+  giveStorage();
   await act(() => loadUploadsHistory());
 };
 
@@ -349,6 +426,201 @@ const choose = async (file: File): Promise<void> => {
   await settle();
 };
 
+const PHOTO = "/Users/Public/Pictures/photo.jpg";
+const SECRET = "/Users/Public/Documents/secret.pdf";
+const PHOTO_ANT = "/Users/Public/Desktop/photo.jpg.ant";
+const NOTES_ANT = "/Users/Public/Desktop/notes.txt.ant";
+const ALBUM_ANT = "/Users/Public/Music/album.ant";
+const HUGE_ANT = "/Users/Public/Downloads/huge.ant";
+const OTHER_ADDRESS = "0be1a7e5".repeat(8);
+const NOTES_DATA_MAP = privateUploadOf(
+  encodeDataMap({
+    chunks: new Uint8Array(CHUNK_RECORD_LENGTH).fill(7),
+    kind: "embedded",
+  })
+).dataMap;
+const PHOTO_ANT_BYTES = encodeManifest(
+  uploadedFileManifest("photo.jpg", 2048, { address: ADDRESS })
+);
+const NOTES_ANT_BYTES = encodeManifest(
+  uploadedFileManifest("notes.txt", 30, { dataMap: NOTES_DATA_MAP })
+);
+const ALBUM_ANT_BYTES = encodeManifest({
+  entries: [
+    {
+      path: "one.mp3",
+      size: 1,
+      source: { address: "1".repeat(64), kind: "public" },
+    },
+    {
+      path: "two.mp3",
+      size: 2,
+      source: { address: "2".repeat(64), kind: "public" },
+    },
+  ],
+  name: "Album",
+});
+const ANT_FILES: ListedAntFile[] = [
+  { bytes: ALBUM_ANT_BYTES, path: ALBUM_ANT, size: ALBUM_ANT_BYTES.length },
+  { bytes: NOTES_ANT_BYTES, path: NOTES_ANT, size: NOTES_ANT_BYTES.length },
+  { bytes: PHOTO_ANT_BYTES, path: PHOTO_ANT, size: PHOTO_ANT_BYTES.length },
+  { path: HUGE_ANT, size: 2 * 1024 * 1024 },
+];
+
+const recordOf = (
+  path: string,
+  name: string,
+  size: number,
+  uploaded: UploadedFile
+): SyncRecord => ({
+  ...uploaded,
+  blake3: "ab".repeat(32),
+  contentType: "application/octet-stream",
+  mtimeMs: T0 - 2000,
+  name,
+  path,
+  size,
+  uploadedAt: T0 - 1000,
+});
+
+const keepFiles = async (): Promise<void> => {
+  giveStorage();
+  await act(() =>
+    recordUploaded(recordOf(PHOTO, "photo.jpg", 2048, { address: ADDRESS }))
+  );
+  await act(() =>
+    recordUploaded(recordOf(SECRET, "secret.pdf", 100, { dataMap: DATA_MAP }))
+  );
+};
+
+const uploadedFrom = async (
+  name: string,
+  address: string,
+  path?: string
+): Promise<void> => {
+  let id = "";
+
+  act(() => {
+    ({ id } = startTrackedUpload(
+      { name, ...(path && { path }), size: 10, source: "Paint" },
+      {}
+    ));
+  });
+  await act(() => finishUpload(id, { address, status: "uploaded" }));
+};
+
+const tabs = (): HTMLElement[] => [
+  ...container.querySelectorAll<HTMLElement>('[role="tab"]'),
+];
+
+const tabNamed = (name: string): HTMLElement => {
+  const found = tabs().find((tab) => tab.textContent === name);
+
+  if (!found) throw new Error(`No tab "${name}"`);
+
+  return found;
+};
+
+const panel = (): HTMLElement => {
+  const found = container.querySelector<HTMLElement>('[role="tabpanel"]');
+
+  if (!found) throw new Error("No tab panel");
+
+  return found;
+};
+
+const press = (element: Element, key: string): void => {
+  act(() => {
+    element.dispatchEvent(
+      new KeyboardEvent("keydown", { bubbles: true, cancelable: true, key })
+    );
+  });
+};
+
+const openMyFiles = async (): Promise<void> => {
+  render();
+  await click(tabNamed(MY_FILES_TITLE));
+};
+
+const fileRows = (): HTMLElement[] => [
+  ...container.querySelectorAll<HTMLElement>("li.my-file"),
+];
+
+const fileNames = (): string[] =>
+  fileRows().map((row) => row.querySelector(".name")?.textContent ?? "");
+
+const fileRow = (name: string): HTMLElement => {
+  const found = fileRows().find(
+    (row) => row.querySelector(".name")?.textContent === name
+  );
+
+  if (!found) throw new Error(`No row "${name}"`);
+
+  return found;
+};
+
+const placesOf = (row: HTMLElement): string[] =>
+  [...row.querySelectorAll(".places .where")].map(
+    (place) => place.textContent ?? ""
+  );
+
+const pill = (name: string): HTMLButtonElement => {
+  const found = [
+    ...container.querySelectorAll<HTMLButtonElement>(".kinds button"),
+  ].find((element) => element.firstChild?.textContent === name);
+
+  if (!found) throw new Error(`No pill "${name}"`);
+
+  return found;
+};
+
+const pills = (): string[][] =>
+  [...container.querySelectorAll<HTMLButtonElement>(".kinds button")].map(
+    (element) => [
+      element.firstChild?.textContent ?? "",
+      element.querySelector(".count")?.textContent ?? "",
+    ]
+  );
+
+const pressedPills = (): string[] =>
+  [...container.querySelectorAll<HTMLButtonElement>(".kinds button")]
+    .filter((element) => element.getAttribute("aria-pressed") === "true")
+    .map((element) => element.firstChild?.textContent ?? "");
+
+const tabState = (): {
+  focused?: null | string;
+  panelOf?: null | string;
+  selected: (null | string)[];
+} => ({
+  focused: tabs().find((tab) => tab === document.activeElement)?.textContent,
+  panelOf: tabs().find(
+    (tab) => tab.id === panel().getAttribute("aria-labelledby")
+  )?.textContent,
+  selected: tabs()
+    .filter((tab) => tab.getAttribute("aria-selected") === "true")
+    .map((tab) => tab.textContent),
+});
+
+const lookState = (): {
+  empty?: null | string;
+  looking?: null | string;
+  refreshOff: boolean;
+} => ({
+  empty: container.querySelector(".empty")?.textContent,
+  looking: container.querySelector(".looking")?.textContent,
+  refreshOff: button(REFRESH_TEXT).disabled,
+});
+
+const typeInto = (input: HTMLInputElement, text: string): void => {
+  act(() => {
+    Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value"
+    )?.set?.call(input, text);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+};
+
 describe("the Uploads window", () => {
   beforeAll(() => {
     (
@@ -382,6 +654,7 @@ describe("the Uploads window", () => {
     localStorage.clear();
     sessionStorage.clear();
     resetUploads();
+    resetSyncRecords();
     jest.clearAllMocks();
     jest.restoreAllMocks();
   });
@@ -752,9 +1025,9 @@ describe("the Uploads window", () => {
       render();
 
       expect(rows("Earlier")).toHaveLength(UPLOADS_PAGE);
-      expect(observers[0]?.options).toMatchObject({
-        root: container.querySelector(".list"),
-      });
+      expect(observers[0]?.options?.root).toBe(
+        container.querySelector(".list")
+      );
       expect(observers[0]?.targets).toStrictEqual([
         container.querySelector("li.more"),
       ]);
@@ -877,6 +1150,398 @@ describe("the Uploads window", () => {
       expect(container.querySelector(".notice")).toBeNull();
     });
   });
+
+  describe("its tab My files on Autonomi", () => {
+    beforeEach(() => {
+      mockListAntFiles.mockResolvedValue([]);
+    });
+
+    it("is the second tab, after Uploads, which the window opens on; the arrow keys move between them", async () => {
+      render();
+
+      const [uploads, files] = tabs();
+
+      expect(tabs().map((tab) => tab.textContent)).toStrictEqual([
+        "Uploads",
+        MY_FILES_TITLE,
+      ]);
+      expect({
+        ...tabState(),
+        empty: container.querySelector(".empty")?.textContent,
+      }).toStrictEqual({
+        empty: EMPTY_TEXT,
+        focused: undefined,
+        panelOf: "Uploads",
+        selected: ["Uploads"],
+      });
+
+      await click(files);
+
+      expect({
+        ...tabState(),
+        bar: container.querySelector(".files-bar") !== null,
+      }).toStrictEqual({
+        bar: true,
+        focused: undefined,
+        panelOf: MY_FILES_TITLE,
+        selected: [MY_FILES_TITLE],
+      });
+
+      press(files, "ArrowLeft");
+
+      expect(tabState()).toStrictEqual({
+        focused: "Uploads",
+        panelOf: "Uploads",
+        selected: ["Uploads"],
+      });
+
+      press(uploads, "End");
+      await settle();
+
+      expect(tabState()).toStrictEqual({
+        focused: MY_FILES_TITLE,
+        panelOf: MY_FILES_TITLE,
+        selected: [MY_FILES_TITLE],
+      });
+    });
+
+    it("lists each file on the network once, by name, from the OS's records, its uploads and the Autonomi files of the user's folders", async () => {
+      await keepFiles();
+      await uploadedFrom("photo.jpg", ADDRESS, PHOTO);
+      await uploadedFrom("old.png", OTHER_ADDRESS);
+      mockListAntFiles.mockResolvedValue(ANT_FILES);
+      await openMyFiles();
+
+      expect(fileNames()).toStrictEqual([
+        "Album",
+        "huge",
+        "notes.txt",
+        "old.png",
+        "photo.jpg",
+        "secret.pdf",
+      ]);
+      expect({
+        notes: placesOf(fileRow("notes.txt")),
+        photo: placesOf(fileRow("photo.jpg")),
+        secret: placesOf(fileRow("secret.pdf")),
+      }).toStrictEqual({
+        notes: [NOTES_ANT],
+        photo: [PHOTO, PHOTO_ANT],
+        secret: [SECRET],
+      });
+      expect(fileRow("photo.jpg").querySelector("p.where")).toBeNull();
+      expect(
+        fileRow("photo.jpg").querySelector(".details")?.textContent
+      ).toContain("Paint");
+    });
+
+    it("has a public file's address with Copy and Open, and Open folder for each place that is it", async () => {
+      await keepFiles();
+      mockListAntFiles.mockResolvedValue(ANT_FILES);
+      await openMyFiles();
+
+      const photo = fileRow("photo.jpg");
+
+      expect({
+        privateTag: photo.querySelector(".private") !== null,
+        short: photo.querySelector(".short")?.textContent,
+      }).toStrictEqual({ privateTag: false, short: shortAddress(ADDRESS) });
+
+      await click(button("Copy the address of photo.jpg", photo));
+
+      expect(mockWriteText).toHaveBeenCalledWith(ADDRESS);
+      expect(button("Copy the address of photo.jpg", photo).textContent).toBe(
+        "Copied"
+      );
+
+      await click(button("Open photo.jpg", photo));
+
+      expect(mockOpen).toHaveBeenLastCalledWith("AutonomiBrowser", {
+        url: ADDRESS,
+      });
+
+      await click(button(`Open the folder of ${PHOTO}`, photo));
+      await click(button(`Open the folder of ${PHOTO_ANT}`, photo));
+
+      expect(mockOpen.mock.calls.slice(-2)).toStrictEqual([
+        ["FileExplorer", { url: "/Users/Public/Pictures" }],
+        ["FileExplorer", { url: "/Users/Public/Desktop" }],
+      ]);
+    });
+
+    it("has a private file's Copy link, the link of the Autonomi file Save Autonomi file writes, and shows its key nowhere", async () => {
+      await keepFiles();
+      await openMyFiles();
+
+      const secret = fileRow("secret.pdf");
+      const link = privateLinkOf("secret.pdf", 100, { dataMap: DATA_MAP });
+
+      expect({
+        copyAddress: findButton("Copy the address of secret.pdf"),
+        kind: secret.dataset.kind,
+        note: container.querySelector(".note")?.textContent,
+        privateTag: secret.querySelector(".private")?.textContent,
+        rowClass: secret.className,
+        short: secret.querySelector(".short") !== null,
+      }).toStrictEqual({
+        copyAddress: undefined,
+        kind: "private",
+        note: LINK_NOTE,
+        privateTag: PRIVATE_TEXT,
+        rowClass: "upload my-file",
+        short: false,
+      });
+
+      await click(button("Copy the link of secret.pdf", secret));
+
+      expect(mockWriteText).toHaveBeenCalledWith(link);
+
+      const bytes = manifestBytesOf(link);
+      const source = bytes && singleSourceOf(decodeManifest(bytes));
+
+      expect(source && uploadedFileOfSource(source)).toStrictEqual({
+        dataMap: DATA_MAP,
+      });
+      expect(
+        [DATA_MAP, link].filter((text) => container.innerHTML.includes(text))
+      ).toStrictEqual([]);
+
+      await click(button("Open secret.pdf", secret));
+
+      expect(mockOpen).toHaveBeenLastCalledWith("AutonomiBrowser", {
+        url: link,
+      });
+    });
+
+    it("copies an Autonomi file's own bytes as the link of the private file it alone holds the key of, and opens that file", async () => {
+      mockListAntFiles.mockResolvedValue(ANT_FILES);
+      await openMyFiles();
+
+      const notes = fileRow("notes.txt");
+
+      expect(notes.querySelector(".private")?.textContent).toBe(PRIVATE_TEXT);
+
+      await click(button("Copy the link of notes.txt", notes));
+
+      expect(mockWriteText).toHaveBeenCalledWith(
+        manifestLinkOf(NOTES_ANT_BYTES)
+      );
+
+      await click(button("Open notes.txt", notes));
+
+      expect(mockOpen).toHaveBeenLastCalledWith("AutonomiBrowser", {
+        url: NOTES_ANT,
+      });
+    });
+
+    it("says how many files an Autonomi file of several lists, and that Open reads one too large to read here", async () => {
+      mockListAntFiles.mockResolvedValue(ANT_FILES);
+      await openMyFiles();
+
+      const album = fileRow("Album");
+
+      expect({
+        count: album.querySelector(".head .count")?.textContent,
+        short: album.querySelector(".short") !== null,
+      }).toStrictEqual({ count: filesCountText(2), short: false });
+
+      await click(button("Copy the link of Album", album));
+
+      expect(mockWriteText).toHaveBeenCalledWith(
+        manifestLinkOf(ALBUM_ANT_BYTES)
+      );
+
+      const huge = fileRow("huge");
+
+      expect({
+        copyLink: findButton("Copy the link of huge"),
+        unread: huge.querySelector(".unread")?.textContent,
+      }).toStrictEqual({ copyLink: undefined, unread: UNREAD_TEXTS.large });
+
+      await click(button("Open huge", huge));
+
+      expect(mockOpen).toHaveBeenLastCalledWith("AutonomiBrowser", {
+        url: HUGE_ANT,
+      });
+    });
+
+    it("says where a public file was uploaded from when no file of the OS is it now", async () => {
+      giveStorage();
+      await uploadedFrom(
+        "old.png",
+        OTHER_ADDRESS,
+        "/Users/Public/Pictures/old.png"
+      );
+      await openMyFiles();
+
+      const old = fileRow("old.png");
+
+      expect(old.querySelector("p.where")?.textContent).toBe(
+        uploadedFromText("/Users/Public/Pictures/old.png")
+      );
+      expect(old.querySelector(".places")).toBeNull();
+      expect(old.querySelector(".details")?.textContent).toContain("Paint");
+    });
+
+    it("shows all the files, the public ones, the private ones, or those an Autonomi file stands for, each pill with its count", async () => {
+      await keepFiles();
+      await uploadedFrom("old.png", OTHER_ADDRESS);
+      mockListAntFiles.mockResolvedValue(ANT_FILES);
+      await openMyFiles();
+
+      expect({ pills: pills(), pressed: pressedPills() }).toStrictEqual({
+        pills: [
+          ["All", "6"],
+          ["Public", "3"],
+          ["Private", "2"],
+          ["Autonomi files (.ant)", "4"],
+        ],
+        pressed: ["All"],
+      });
+
+      await click(pill("Private"));
+
+      expect({ names: fileNames(), pressed: pressedPills() }).toStrictEqual({
+        names: ["notes.txt", "secret.pdf"],
+        pressed: ["Private"],
+      });
+
+      await click(pill("Autonomi files (.ant)"));
+
+      expect(fileNames()).toStrictEqual([
+        "Album",
+        "huge",
+        "notes.txt",
+        "photo.jpg",
+      ]);
+
+      await click(pill("Public"));
+
+      expect(fileNames()).toStrictEqual(["Album", "old.png", "photo.jpg"]);
+    });
+
+    it("has a Find box from more than ten files, which keeps those whose name or place holds what is typed", async () => {
+      await keptHistory(10, distinctHistoryOf(10));
+      await openMyFiles();
+
+      expect(container.querySelector(".find")).toBeNull();
+
+      await click(pill("Private"));
+
+      expect(container.querySelector(".empty")?.textContent).toBe(
+        NONE_SHOWN_TEXTS.private
+      );
+
+      await click(pill("All"));
+      await uploadedFrom("extra.png", "e".repeat(64));
+
+      const find = container.querySelector<HTMLInputElement>("input.find");
+
+      if (!find) throw new Error("No Find box");
+
+      expect(find.getAttribute("aria-label")).toBe(FIND_LABEL);
+
+      typeInto(find, "EXTRA");
+
+      expect(fileNames()).toStrictEqual(["extra.png"]);
+
+      typeInto(find, "zzz");
+
+      expect({
+        empty: container.querySelector(".empty")?.textContent,
+        names: fileNames(),
+      }).toStrictEqual({ empty: noMatchText("zzz"), names: [] });
+    });
+
+    it("says it looks for Autonomi files while it does, then how files come to it when there are none", async () => {
+      let found: ((files: ListedAntFile[]) => void) | undefined;
+
+      mockListAntFiles.mockReturnValue(
+        new Promise((resolve) => {
+          found = resolve;
+        })
+      );
+      await openMyFiles();
+
+      expect(lookState()).toStrictEqual({
+        empty: undefined,
+        looking: LOOKING_TEXT,
+        refreshOff: true,
+      });
+
+      act(() => found?.([]));
+      await settle();
+
+      expect(lookState()).toStrictEqual({
+        empty: MY_FILES_EMPTY_TEXT,
+        looking: undefined,
+        refreshOff: false,
+      });
+    });
+
+    it("looks for the Autonomi files again on Refresh, and a moment after an upload ends", async () => {
+      giveStorage();
+      await openMyFiles();
+
+      expect(mockListAntFiles).toHaveBeenCalledTimes(1);
+
+      await click(button(REFRESH_TEXT));
+
+      expect(mockListAntFiles).toHaveBeenCalledTimes(2);
+
+      mockListAntFiles.mockResolvedValue(ANT_FILES);
+      await uploadedFrom("notes.txt", OTHER_ADDRESS);
+
+      expect(mockListAntFiles).toHaveBeenCalledTimes(2);
+
+      await act(
+        () =>
+          new Promise((resolve) => {
+            setTimeout(resolve, LOOK_AGAIN_MS + 100);
+          })
+      );
+      await settle();
+
+      expect(mockListAntFiles).toHaveBeenCalledTimes(3);
+      expect(fileNames()).toContain("Album");
+    });
+
+    it(`draws ${MY_FILES_PAGE} files at a time, the next as the end of the list comes near`, async () => {
+      await keptHistory(120, distinctHistoryOf(120));
+      await openMyFiles();
+
+      expect(fileRows()).toHaveLength(MY_FILES_PAGE);
+      expect(
+        [...observers].reverse().find(({ disconnected }) => !disconnected)
+          ?.options?.root
+      ).toBe(panel().querySelector(".list"));
+
+      await scrollNearEnd();
+
+      expect(fileRows()).toHaveLength(2 * MY_FILES_PAGE);
+
+      await scrollNearEnd();
+
+      expect(fileRows()).toHaveLength(120);
+    });
+
+    it("shows the link to copy by hand where copying is refused", async () => {
+      mockListAntFiles.mockResolvedValue(ANT_FILES);
+      await openMyFiles();
+      mockWriteText.mockRejectedValueOnce(new Error("Refused"));
+
+      const notes = fileRow("notes.txt");
+
+      await click(button("Copy the link of notes.txt", notes));
+
+      expect(notes.querySelector(".refused")?.textContent).toBe(
+        `${LINK_REFUSED_TEXT} ${manifestLinkOf(NOTES_ANT_BYTES)}`
+      );
+      expect(notes.querySelector(".refused .full")?.textContent).toBe(
+        manifestLinkOf(NOTES_ANT_BYTES)
+      );
+    });
+  });
 });
 
 const Opener = ({
@@ -966,7 +1631,7 @@ describe("the Uploads app", () => {
 
     expect({ ...InternetShortcut }).toStrictEqual({
       BaseURL: "Uploads",
-      Comment: "Your uploads to the Autonomi network, under way and earlier",
+      Comment: "Your uploads to the Autonomi network, and all your files on it",
       IconFile: "/System/Icons/uploads.webp",
     });
   });

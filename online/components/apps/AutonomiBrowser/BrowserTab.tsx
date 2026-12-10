@@ -40,6 +40,7 @@ import {
   historyKey,
   isCatalogPath,
   LASTING_NOTE_TEXT,
+  LINKED_FILE_NAME,
   onlineImagesText,
   privateFileText,
   progressText,
@@ -72,7 +73,11 @@ import Button from "styles/common/Button";
 import Icon from "styles/common/Icon";
 import { antDisplayName, isAntFile } from "utils/apps/antManifest";
 import { autoMusicProcess } from "utils/apps/autoMusicApp";
-import { autonomiAddressOf, autonomiLink } from "utils/apps/autonomiLinks";
+import {
+  autonomiAddressOf,
+  autonomiLink,
+  isManifestLink,
+} from "utils/apps/autonomiLinks";
 import { invalidAutonomiAddressError } from "utils/apps/autonomiSource";
 import { autoTubeProcess } from "utils/apps/autoTubeApp";
 import {
@@ -222,6 +227,7 @@ const BrowserTab: FC<BrowserTabProps> = ({
 
     if (!address) {
       if (isAntFile(entry)) return antDisplayName(entry);
+      if (isManifestLink(entry)) return LINKED_FILE_NAME;
       if (isBuiltInUrl(entry)) return builtInTitle(entry);
       if (isCatalogPath(entry)) return basename(entry);
 
@@ -277,7 +283,9 @@ const BrowserTab: FC<BrowserTabProps> = ({
   );
   const search = useCallback(
     (text: string): void => {
-      const address = autonomiAddressOf(text);
+      const address =
+        autonomiAddressOf(text) ??
+        (isManifestLink(text) ? text.trim() : undefined);
 
       if (address) {
         goTo(address);
@@ -403,7 +411,9 @@ const BrowserTab: FC<BrowserTabProps> = ({
     [behindFrom, bookmarks, contextMenu, openBookmark]
   );
   const submitAddress = useCallback((): void => {
-    const address = autonomiAddressOf(addressText);
+    const address =
+      autonomiAddressOf(addressText) ??
+      (isManifestLink(addressText) ? addressText.trim() : undefined);
     const ownPage = address ? undefined : typedBuiltInUrl(addressText);
 
     if (ownPage) {
@@ -553,7 +563,7 @@ const BrowserTab: FC<BrowserTabProps> = ({
   }, [url]);
 
   useEffect(() => {
-    if (!isAntFile(url)) return;
+    if (!isAntFile(url) && !isManifestLink(url)) return;
 
     if (shownAddress) {
       setAddressText(shownAddress);

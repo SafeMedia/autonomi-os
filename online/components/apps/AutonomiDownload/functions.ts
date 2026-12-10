@@ -10,6 +10,7 @@ import {
   LOCATING_TEXT,
   NOT_ANT_TEXT,
   NOT_DOWNLOADED_TEXT,
+  NOT_LINK_TEXT,
   NOT_SAVED_TEXT,
   notSavedText,
   SAVE_CANCELLED_TEXT,
@@ -30,7 +31,7 @@ import {
   isAntFile,
   MAX_MANIFEST_BYTES,
 } from "utils/apps/antManifest";
-import { autonomiAddressOf } from "utils/apps/autonomiLinks";
+import { autonomiAddressOf, manifestBytesOf } from "utils/apps/autonomiLinks";
 import {
   downloadFromAutonomi,
   isAutonomiDownloadError,
@@ -86,6 +87,20 @@ export const readComputerAntFile = async (
       decodeManifest(new Uint8Array(await file.arrayBuffer())),
       file.name
     );
+  } catch (error) {
+    return { text: antReadFailureText(error) };
+  }
+};
+
+const LINKED_ANT_NAME = "linked-file.ant";
+
+export const fileOfManifestLink = (link: string): AutonomiFileRead => {
+  const bytes = manifestBytesOf(link);
+
+  if (!bytes) return { text: NOT_LINK_TEXT };
+
+  try {
+    return fileOfManifest(decodeManifest(bytes), LINKED_ANT_NAME);
   } catch (error) {
     return { text: antReadFailureText(error) };
   }

@@ -1,14 +1,14 @@
 #!/bin/sh
 set -eu
-VERSION="0.1.1"
+VERSION="0.1.3"
 BASE="${AUTONOMI_OS_BASE:-https://safemedia.com/downloads}"
 INSTALL_DIR="${INSTALL_DIR:-$HOME/.local/bin}"
 os=$(uname -s); arch=$(uname -m)
 case "$os-$arch" in
-  Darwin-arm64) platform=macos-arm64; sha="30837b2cf71c6c677dab879f72d145c4262164340986e5ce5f54b1db7d1dde23" ;;
-  Darwin-x86_64) platform=macos-x64; sha="e330ca0b65ecd4d5f0a91bf2b1394206c3e49f1b26a154b3938b152f1da67c12" ;;
-  Linux-x86_64) platform=linux-x64; sha="52c9f5fde8aabe48e561db5629b75bc4f80f9c49fee3313786ffc7eb4b3327c9" ;;
-  Linux-aarch64|Linux-arm64) platform=linux-arm64; sha="4fedfba176b0190646bcdd1836ba1c338e6a383e19ac7c1512b6659558325ac1" ;;
+  Darwin-arm64) platform=macos-arm64; sha="0e23f9e4e2a04343c2d29f3f2d0dbed65ac824eba15507fa5ea169a8794cd988" ;;
+  Darwin-x86_64) platform=macos-x64; sha="f3a4cb7afab769db0289555a0009e14a03326fb10b1997660f1be5f3d784e853" ;;
+  Linux-x86_64) platform=linux-x64; sha="a4175fe074c72ce7b464f54aa8ea1b3b1b86a57d53282c760b9846ab1a1954a8" ;;
+  Linux-aarch64|Linux-arm64) platform=linux-arm64; sha="f2161f9df4136b5f9364b0a6e81dd175625fc05d491efce12a7a15211b2cbc23" ;;
   *) echo "There is no build of Autonomi OS for $os on $arch." >&2; exit 1 ;;
 esac
 if [ -z "$VERSION" ] || [ -z "$sha" ]; then

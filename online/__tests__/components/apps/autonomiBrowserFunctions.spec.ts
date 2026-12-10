@@ -42,6 +42,7 @@ import {
   LASTING_UNREAD_TEXT,
   lastingFailureText,
   lastingReadFailureText,
+  LINKED_FILE_NAME,
   linkName,
   onlineImagesText,
   playbackFailureText,
@@ -56,6 +57,7 @@ import {
   tooLargeText,
   unloadMedia,
 } from "components/apps/AutonomiBrowser/functions";
+import { tabLabel } from "components/apps/AutonomiBrowser/tabs";
 import { AUTONOMI_LINK_ATTRIBUTE } from "components/apps/Marked/functions";
 import { getFormattedSize } from "utils/functions";
 import { sniffMedia } from "utils/mediaSignature";
@@ -282,6 +284,14 @@ describe("the Autonomi Browser's pieces", () => {
         barText(BOOKMARKS_URL),
         barText(""),
       ]).toStrictEqual(["", "", "", ""]);
+    });
+
+    it("never show a manifest link in the bar or on its tab, as it may hold a private file's key", () => {
+      const link = "ant://manifest/AQIDBA";
+
+      expect([barText(link), tabLabel({ id: "tab", url: link })]).toStrictEqual(
+        ["", LINKED_FILE_NAME]
+      );
     });
 
     it("include AutoSearch, at the empty url and at about:search, and its results at about:search?q= with the words", () => {

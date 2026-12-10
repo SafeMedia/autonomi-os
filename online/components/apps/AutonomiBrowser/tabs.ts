@@ -4,9 +4,16 @@ import {
   isBuiltInUrl,
   SEARCH_TITLE,
 } from "components/apps/AutonomiBrowser/builtInPages";
-import { isCatalogPath } from "components/apps/AutonomiBrowser/functions";
+import {
+  isCatalogPath,
+  LINKED_FILE_NAME,
+} from "components/apps/AutonomiBrowser/functions";
 import { antDisplayName, isAntFile } from "utils/apps/antManifest";
-import { autonomiAddressOf, shortAddress } from "utils/apps/autonomiLinks";
+import {
+  autonomiAddressOf,
+  isManifestLink,
+  shortAddress,
+} from "utils/apps/autonomiLinks";
 
 
 export type FileRename = { address: string; name: string };
@@ -227,6 +234,7 @@ export const tabLabel = ({ title, url }: Tab): string => {
 
   if (address) return shortAddress(address);
   if (isAntFile(url)) return antDisplayName(url);
+  if (isManifestLink(url)) return LINKED_FILE_NAME;
   if (isBuiltInUrl(url)) return builtInTitle(url);
   if (isCatalogPath(url)) return basename(url);
 

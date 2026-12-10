@@ -107,6 +107,7 @@ import {
   NEW_TAB_LABEL,
 } from "components/apps/AutonomiBrowser/TabStrip";
 import {
+  NOT_A_MANIFEST_LINK_TEXT,
   NOT_AN_AUTONOMI_FILE_TEXT,
   UNNAMED_PRIVATE_TEXT,
   UNREADABLE_AUTONOMI_FILE_TEXT,
@@ -145,7 +146,7 @@ import {
   MAX_MANIFEST_BYTES,
   singleFileManifest,
 } from "utils/apps/antManifest";
-import { autonomiLink } from "utils/apps/autonomiLinks";
+import { autonomiLink, manifestLinkOf } from "utils/apps/autonomiLinks";
 import type * as AutonomiMedia from "utils/apps/autonomiMedia";
 import type * as AutonomiSource from "utils/apps/autonomiSource";
 import { autonomiDownloadError } from "utils/apps/autonomiSource";
@@ -3898,6 +3899,57 @@ describe("the Autonomi Browser", () => {
       expect(document.body.textContent).not.toContain(
         Buffer.from(encodeDataMap(dataMap)).toString("base64")
       );
+    });
+
+    it("opens the private file a link carries, by its DataMap, named by it, the bar showing no key", async () => {
+      const dataMap = {
+        chunks: new Uint8Array(68).fill(9),
+        kind: "embedded" as const,
+      };
+      const privateLink = manifestLinkOf(
+        encodeManifest({
+          entries: [{ path: "holiday.jpg", size: 8000, source: dataMap }],
+        })
+      );
+
+      await render(privateLink);
+
+      expect(mockDownloads.map(({ file }) => file)).toStrictEqual([
+        { dataMap: encodeDataMap(dataMap) },
+      ]);
+
+      await arrive(JPEG);
+
+      expect(mockPrependFileToTitle).toHaveBeenLastCalledWith("holiday.jpg");
+      expect(addressInput().value).toBe(privateFileText("holiday.jpg"));
+    });
+
+    it("opens a private link typed in the bar, as one handed to the window", async () => {
+      const dataMap = {
+        chunks: new Uint8Array(68).fill(5),
+        kind: "embedded" as const,
+      };
+
+      await render(OTHER);
+      await typeAddress(
+        `  ${manifestLinkOf(
+          encodeManifest({
+            entries: [{ path: "notes.txt", size: 50, source: dataMap }],
+          })
+        )}  `
+      );
+
+      expect(mockDownloads.at(-1)?.file).toStrictEqual({
+        dataMap: encodeDataMap(dataMap),
+      });
+    });
+
+    it("says a link cut short could not be read, asking nothing of the network", async () => {
+      await render("ant://manifest/AQIDB");
+
+      expect(heading()).toBe("This link could not be opened");
+      expect(query("section p")?.textContent).toBe(NOT_A_MANIFEST_LINK_TEXT);
+      expect(mockDownloadFromAutonomi).not.toHaveBeenCalled();
     });
 
     it("asks first when an app without internet access made it, asking nothing of the network", async () => {

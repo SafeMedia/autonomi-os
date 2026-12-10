@@ -37,6 +37,7 @@ import {
   isPlayable,
   lastingFailureText,
   lastingReadFailureText,
+  LINKED_FILE_NAME,
   playbackFailureText,
   PRIVATE_FILE_TEXT,
   type RenderedPage,
@@ -56,13 +57,18 @@ import {
   antDisplayName,
   type AntEntry,
   type AntManifest,
+  decodeManifest,
   encodeDataMap,
   isAntFile,
   isAntManifestError,
   readAntManifest,
   singleSourceOf,
 } from "utils/apps/antManifest";
-import { autonomiAddressOf } from "utils/apps/autonomiLinks";
+import {
+  autonomiAddressOf,
+  isManifestLink,
+  manifestBytesOf,
+} from "utils/apps/autonomiLinks";
 import {
   AUTONOMI_STREAM_MAX_BYTES,
   type AutonomiStream,
@@ -647,6 +653,8 @@ const sameFile = (page: PageFile): PageFile =>
 export const NOT_AN_AUTONOMI_FILE_TEXT = "This is not a valid Autonomi file.";
 export const UNREADABLE_AUTONOMI_FILE_TEXT =
   "The Autonomi file could not be read.";
+export const NOT_A_MANIFEST_LINK_TEXT =
+  "This link could not be read: part of it may have been lost when it was copied.";
 export const CATALOG_FILE_NOT_READ_TEXT =
   "The catalog's file could not be read.";
 export const UNNAMED_PRIVATE_TEXT = "A private file with no name";
@@ -667,7 +675,7 @@ const manifestPageEntry = ({
 
 const antTargetOf = (
   manifest: AntManifest,
-  path: string
+  name: string
 ): AntTarget | PageContent => {
   const source = singleSourceOf(manifest);
 
@@ -675,7 +683,7 @@ const antTargetOf = (
     return {
       entries: manifest.entries.map(manifestPageEntry),
       kind: "manifest",
-      title: manifest.name ?? antDisplayName(path),
+      title: manifest.name ?? name,
     };
   }
 
@@ -684,7 +692,25 @@ const antTargetOf = (
       source.kind === "public"
         ? source.address
         : { dataMap: encodeDataMap(source) },
-    name: manifest.entries[0].path ?? antDisplayName(path),
+    name: manifest.entries[0].path ?? name,
+  };
+};
+
+const linkedAntTarget = (link: string): AntTarget | PageContent => {
+  const bytes = manifestBytesOf(link);
+
+  if (bytes) {
+    try {
+      return antTargetOf(decodeManifest(bytes), LINKED_FILE_NAME);
+    } catch {
+      // empty
+    }
+  }
+
+  return {
+    heading: "This link could not be opened",
+    kind: "message",
+    text: NOT_A_MANIFEST_LINK_TEXT,
   };
 };
 
@@ -911,7 +937,7 @@ const useAutonomiPage = (
       try {
         return antTargetOf(
           await readAntManifest({ readFile, stat }, path),
-          path
+          antDisplayName(path)
         );
       } catch (error) {
         return {
@@ -995,6 +1021,17 @@ const useAutonomiPage = (
       if (!file && approved) {
         ({ file } = approved);
         fileNameRef.current = approved.name;
+      } else if (!file && isManifestLink(target)) {
+        const linked = linkedAntTarget(target);
+
+        if ("kind" in linked) {
+          show(linked);
+
+          return;
+        }
+
+        ({ file } = linked);
+        fileNameRef.current = linked.name;
       } else if (!file && isAntFile(target)) {
         const [antFile, madeBy] = await Promise.all([
           readAntFile(target),

@@ -14,11 +14,14 @@ import { type RootFileSystem } from "contexts/fileSystem/useAsyncFs";
 import { encodeManifest, singleFileManifest } from "utils/apps/antManifest";
 import {
   type AntFilesStorage,
+  findAntFiles,
   holdsPrivateKey,
   type KeptAntFile,
+  listAntFiles,
   MAX_ANT_FILE_BYTES,
   MAX_ANT_FILES,
   MAX_ANT_FILES_BYTES,
+  MAX_LISTED_ANT_FILES,
   MAX_SCAN_ENTRIES,
   mergeAntFiles,
   privateAntFiles,
@@ -619,6 +622,82 @@ describe("the Autonomi files that hold a private file's key", () => {
         sameAntFiles([files[0]], files),
         sameAntFiles(files, []),
       ]).toStrictEqual([false, false, false, false, false]);
+    });
+  });
+
+  describe("listed for My files on Autonomi", () => {
+    it("are every Autonomi file of the user's folders, public and large ones too, empty ones aside, by path", async () => {
+      await put(
+        `${HOME}/Downloads/huge.ant`,
+        new Uint8Array(MAX_ANT_FILE_BYTES + 1).fill(1)
+      );
+      await put(`${DOCS}/secret.pdf.ant`, privateAnt(2));
+      await put(`${DESKTOP}/photo.jpg.ant`, publicAnt(1));
+      await put(`${DOCS}/empty.ant`, "");
+      await put(`${DOCS}/notes.txt`, "not one");
+
+      await expect(findAntFiles(storage())).resolves.toStrictEqual([
+        { path: `${DESKTOP}/photo.jpg.ant`, size: publicAnt(1).length },
+        { path: `${DOCS}/secret.pdf.ant`, size: privateAnt(2).length },
+        { path: `${HOME}/Downloads/huge.ant`, size: MAX_ANT_FILE_BYTES + 1 },
+      ]);
+    });
+
+    it("are read whole up to MAX_ANT_FILE_BYTES each: a larger one, or one that cannot be read, is listed without its bytes", async () => {
+      const full = privateAntOfSize(MAX_ANT_FILE_BYTES);
+
+      await put(
+        `${HOME}/Downloads/huge.ant`,
+        new Uint8Array(MAX_ANT_FILE_BYTES + 1).fill(1)
+      );
+      await put(`${DOCS}/full.ant`, full);
+      await put(`${DESKTOP}/photo.jpg.ant`, publicAnt(1));
+      await put(`${DESKTOP}/lost.ant`, publicAnt(2));
+
+      await expect(
+        listAntFiles({
+          readFile: (path) =>
+            path.endsWith("lost.ant")
+              ? Promise.reject(new Error("EIO"))
+              : readFile(path),
+          rootFs: os.rootFs,
+        })
+      ).resolves.toStrictEqual([
+        { path: `${DESKTOP}/lost.ant`, size: publicAnt(2).length },
+        {
+          bytes: publicAnt(1),
+          path: `${DESKTOP}/photo.jpg.ant`,
+          size: publicAnt(1).length,
+        },
+        { bytes: full, path: `${DOCS}/full.ant`, size: MAX_ANT_FILE_BYTES },
+        { path: `${HOME}/Downloads/huge.ant`, size: MAX_ANT_FILE_BYTES + 1 },
+      ]);
+    });
+
+    it("are MAX_LISTED_ANT_FILES at most, the first by path", async () => {
+      const names = Array.from(
+        { length: MAX_LISTED_ANT_FILES + 1 },
+        (_, index) => `${String(index).padStart(5, "0")}.ant`
+      );
+      const bytes = Buffer.from(publicAnt(1));
+      const listed = await listAntFiles({
+        readFile: () => Promise.resolve(bytes),
+        rootFs: flatRoot(names, []),
+      });
+
+      expect(listed.map(({ path }) => path)).toStrictEqual(
+        names.slice(0, MAX_LISTED_ANT_FILES).map((name) => `${HOME}/${name}`)
+      );
+    });
+
+    it("are none until the desktop gives the OS's file system", async () => {
+      await put(`${DESKTOP}/photo.jpg.ant`, publicAnt(1));
+
+      await expect(listAntFiles()).resolves.toStrictEqual([]);
+
+      setAntFilesStorage(storage());
+
+      await expect(listAntFiles()).resolves.toHaveLength(1);
     });
   });
 

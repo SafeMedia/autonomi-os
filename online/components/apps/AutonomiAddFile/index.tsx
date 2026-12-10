@@ -25,6 +25,7 @@ import {
   contentTypeOf,
   COPIED_ALL_TEXT,
   COPY_ALL_TEXT,
+  COPY_LINK_TEXT,
   DEFAULT_CONTENT_TYPE,
   DROP_NOTE,
   DROP_TEXT,
@@ -44,6 +45,8 @@ import {
   OS_DOCUMENT_TEXT,
   PRIVATE_ANT_TEXT,
   PRIVATE_BEFORE_TEXT,
+  PRIVATE_LINK_NOTE,
+  PRIVATE_LINK_TEXT,
   PRIVATE_UPLOADED_TEXT,
   PUBLIC_BEFORE_TEXT,
   publicBeforeFilesText,
@@ -61,6 +64,8 @@ import {
   UNREADABLE_FILE_TEXT,
   UP_TO_NOTE,
   UPLOAD_ALL_TEXT,
+  UPLOADED_PRIVATE_DONE_TEXT,
+  UPLOADED_PUBLIC_DONE_TEXT,
   type UploadedFileKept,
   VISIBILITIES,
   VISIBILITY_LABELS,
@@ -88,6 +93,7 @@ import {
   antComponentProblem,
   portableAntName,
 } from "utils/apps/antManifest";
+import { privateLinkOf } from "utils/apps/autonomiLinks";
 import {
   type UploadCost,
   type UploadVisibility,
@@ -219,19 +225,27 @@ const AntLine: FC<{
 
 const UploadStatus: FC<{
   antOnComputer?: boolean;
+  copyLink: () => void;
   flow: AutonomiUploadFlow;
   keeping?: Keeping;
   keptAt?: number;
+  linkCopy?: "copied" | "refused";
   openFolder: (folder: string) => void;
+  openLink: () => void;
+  privateLink?: string;
   save: () => void;
   saving?: Saving;
   visibility: UploadVisibility;
 }> = ({
   antOnComputer,
+  copyLink,
   flow,
   keeping,
   keptAt,
+  linkCopy,
   openFolder,
+  openLink,
+  privateLink,
   save,
   saving,
   visibility,
@@ -280,6 +294,36 @@ const UploadStatus: FC<{
             <>
               <p>{PRIVATE_UPLOADED_TEXT}</p>
               <p>{PRIVATE_ANT_TEXT}</p>
+              {privateLink && (
+                <>
+                  <div className="row">
+                    <p>{PRIVATE_LINK_TEXT}</p>
+                    <StyledButton onClick={copyLink} type="button">
+                      {linkCopy === "copied" ? "Copied" : "Copy"}
+                    </StyledButton>
+                    <StyledButton
+                      onClick={openLink}
+                      title="Open it in the Autonomi Browser"
+                      type="button"
+                    >
+                      Open
+                    </StyledButton>
+                  </div>
+                  <input
+                    aria-label="Private link"
+                    className="address"
+                    onFocus={selectAll}
+                    spellCheck={false}
+                    type="text"
+                    value={privateLink}
+                    readOnly
+                  />
+                  <p className="note">{PRIVATE_LINK_NOTE}</p>
+                  {linkCopy === "refused" && (
+                    <p role="alert">{COPY_REFUSED_TEXT}</p>
+                  )}
+                </>
+              )}
               {keptAt !== undefined && (
                 <SnapshotNote
                   antPaths={
@@ -418,6 +462,28 @@ const AutonomiAddFile: FC<ComponentProcessProps> = ({ id }) => {
   }, [several, sources]);
   const [reading, setReading] = useState(false);
   const [antJob, setAntJob] = useState<AntJob>();
+  const privateLink = useMemo(
+    () =>
+      status.state === "uploaded" && antJob && isPrivateUpload(status)
+        ? privateLinkOf(antJob.name, antJob.size, uploadedFileOf(status))
+        : undefined,
+    [antJob, status]
+  );
+  const [linkCopy, setLinkCopy] = useState<{
+    link: string;
+    outcome: "copied" | "refused";
+  }>();
+  const copyLink = useCallback((): void => {
+    if (!privateLink) return;
+
+    navigator.clipboard
+      .writeText(privateLink)
+      .then(() => setLinkCopy({ link: privateLink, outcome: "copied" }))
+      .catch(() => setLinkCopy({ link: privateLink, outcome: "refused" }));
+  }, [privateLink]);
+  const openLink = useCallback((): void => {
+    if (privateLink) open("AutonomiBrowser", { url: privateLink });
+  }, [open, privateLink]);
   const [saving, setSaving] = useState<Saving>();
   const [keeping, setKeeping] = useState<Keeping>();
   const [keptAt, setKeptAt] = useState<number>();
@@ -473,7 +539,18 @@ const AutonomiAddFile: FC<ComponentProcessProps> = ({ id }) => {
     changeableFolderOf(url) ??
     DESKTOP_PATH;
   const sizeText = single ? sizeProblem(single.size) : undefined;
-  const whyNot = sizeText ?? (single && !fileName ? NO_NAME_TEXT : undefined);
+  const uploadedAs =
+    single && flow.status.state === "uploaded"
+      ? visibilityOf(flow.status)
+      : undefined;
+  const whyNot =
+    sizeText ??
+    (single && !fileName ? NO_NAME_TEXT : undefined) ??
+    (uploadedAs === "public"
+      ? UPLOADED_PUBLIC_DONE_TEXT
+      : uploadedAs === "private" && visibility === "private"
+        ? UPLOADED_PRIVATE_DONE_TEXT
+        : undefined);
   const locked = busy || held || reading || running;
   const recordedCount = useMemo(
     () =>
@@ -1356,6 +1433,20 @@ const AutonomiAddFile: FC<ComponentProcessProps> = ({ id }) => {
               {copied === source.key ? "Copied" : "Copy"}
             </StyledButton>
           )}
+          {result && isPrivateUpload(result.uploaded) && (
+            <StyledButton
+              onClick={() =>
+                copy(
+                  source.key,
+                  privateLinkOf(result.name, result.size, result.uploaded)
+                )
+              }
+              title={`Copy the private link of ${source.name}: whoever has it can read the file`}
+              type="button"
+            >
+              {copied === source.key ? "Copied" : COPY_LINK_TEXT}
+            </StyledButton>
+          )}
           {canSave && result && (
             <StyledButton
               disabled={saved?.state === "saving"}
@@ -1706,10 +1797,16 @@ const AutonomiAddFile: FC<ComponentProcessProps> = ({ id }) => {
                 saving?.state === "saved" &&
                 Boolean(getMountUrl(dirname(saving.path), rootFs?.mntMap ?? {}))
               }
+              copyLink={copyLink}
               flow={flow}
               keeping={keeping}
               keptAt={keptAt}
+              linkCopy={
+                linkCopy?.link === privateLink ? linkCopy?.outcome : undefined
+              }
               openFolder={openFolder}
+              openLink={openLink}
+              privateLink={privateLink}
               save={saveAnt}
               saving={saving}
               visibility={visibility}

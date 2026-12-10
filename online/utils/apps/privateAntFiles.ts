@@ -20,6 +20,11 @@ export const MAX_SCAN_ENTRIES = 20_000;
 export const MAX_ANT_FILES = 2000;
 export const MAX_ANT_FILE_BYTES = 1024 * 1024;
 export const MAX_ANT_FILES_BYTES = 4 * 1024 * 1024;
+export const MAX_LISTED_ANT_FILES = 5000;
+
+export type FoundAntFile = { path: string; size: number };
+
+export type ListedAntFile = FoundAntFile & { bytes?: Uint8Array };
 
 const ENTRIES_PER_IDLE = 64;
 const IDLE_TIMEOUT_MS = 1000;
@@ -73,14 +78,14 @@ export const holdsPrivateKey = (bytes: Uint8Array): boolean => {
   }
 };
 
-export const privateAntFiles = async (
+export const findAntFiles = async (
   given: AntFilesStorage | undefined = storage
-): Promise<KeptAntFile[]> => {
+): Promise<FoundAntFile[]> => {
   const layer = given && writableLayerOf(given.rootFs);
 
   if (!given || !layer) return [];
 
-  const candidates: { path: string; size: number }[] = [];
+  const found: FoundAntFile[] = [];
   const folders = [HOME];
   let entries = 0;
 
@@ -112,20 +117,58 @@ export const privateAntFiles = async (
           stats?.isFile() &&
           isAntFile(path) &&
           !isProtectedPath(path) &&
-          stats.size > 0 &&
-          stats.size <= MAX_ANT_FILE_BYTES
+          stats.size > 0
         ) {
-          candidates.push({ path, size: stats.size });
+          found.push({ path, size: stats.size });
         }
       }
     }
   }
 
+  return found.sort((a, b) => byName(a.path, b.path));
+};
+
+export const listAntFiles = async (
+  given: AntFilesStorage | undefined = storage
+): Promise<ListedAntFile[]> => {
+  if (!given) return [];
+
+  const listed: ListedAntFile[] = [];
+
+  for (const file of (await findAntFiles(given)).slice(
+    0,
+    MAX_LISTED_ANT_FILES
+  )) {
+    let bytes: Uint8Array | undefined;
+
+    if (file.size <= MAX_ANT_FILE_BYTES) {
+      try {
+        // eslint-disable-next-line no-await-in-loop
+        const read = Uint8Array.from(await given.readFile(file.path));
+
+        if (read.length > 0 && read.length <= MAX_ANT_FILE_BYTES) bytes = read;
+      } catch {
+        // empty
+      }
+    }
+    listed.push(bytes ? { ...file, bytes } : file);
+    // eslint-disable-next-line no-await-in-loop
+    if (listed.length % ENTRIES_PER_IDLE === 0) await idle();
+  }
+
+  return listed;
+};
+
+export const privateAntFiles = async (
+  given: AntFilesStorage | undefined = storage
+): Promise<KeptAntFile[]> => {
+  if (!given) return [];
+
   const kept: KeptAntFile[] = [];
   let total = 0;
 
-  for (const { path, size } of candidates.sort((a, b) =>
-    byName(a.path, b.path)
+  for (const { path, size } of (await findAntFiles(given)).filter(
+    (file) => file.size <= MAX_ANT_FILE_BYTES
   )) {
     if (kept.length >= MAX_ANT_FILES) break;
     if (total + size <= MAX_ANT_FILES_BYTES) {

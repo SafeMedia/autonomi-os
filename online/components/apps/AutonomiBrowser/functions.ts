@@ -21,6 +21,7 @@ import {
 import {
   autonomiAddressOf,
   isAutonomiScheme,
+  isManifestLink,
   shortAddress,
 } from "utils/apps/autonomiLinks";
 import {
@@ -207,7 +208,10 @@ export const historyKey = (url: string): string =>
   autonomiAddressOf(url) ?? url;
 
 export const barText = (url: string): string =>
-  autonomiAddressOf(url) ?? (isBuiltInUrl(url) ? "" : url);
+  autonomiAddressOf(url) ??
+  (isBuiltInUrl(url) || isManifestLink(url) ? "" : url);
+
+export const LINKED_FILE_NAME = "Linked file";
 
 export const isCatalogPath = (url: string): boolean =>
   url.startsWith("/") && url.toLowerCase().endsWith(".json");
